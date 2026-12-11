@@ -62,8 +62,12 @@ section{padding:60px 0}
 .log::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--line)}
 .item{position:relative;padding-bottom:30px}
 .item:last-child{padding-bottom:0}
-.item::before{content:"";position:absolute;left:-33px;top:7px;width:16px;height:16px;background:var(--pink);box-shadow:0 0 0 4px var(--bg)}
-.item.cur::before{background:var(--rose)}
+.item::before{content:"";position:absolute;left:-35px;top:6px;width:21px;height:18px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z' fill='%23f28cad'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:0 0 0 3px var(--bg)}
+.item.cur::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z' fill='%23d4577f'/%3E%3C/svg%3E")}
+.pix{display:inline-block;vertical-align:middle;image-rendering:pixelated}
+.title h2 .pix{width:22px;margin-left:10px;animation:float 4s ease-in-out infinite}
+.peek{display:block;width:74px;margin:0 auto 6px}
+footer .pix{width:20px;margin:0 4px}
 .item .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
 .item h3{font-family:"Pixelify Sans";font-weight:500;font-size:20px;line-height:1.35}
 .item .date{font-size:12.5px;color:var(--rose);white-space:nowrap;background:var(--soft);border-radius:6px;padding:0 8px}
@@ -124,7 +128,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
 </header>
 
 <section id="about"><div class="wrap">
-  <div class="title"><small class="c">// get to know me</small><h2>about</h2></div>
+  <div class="title"><small class="c">// get to know me</small><h2>about<svg class="pix" data-px="heart"></svg></h2></div>
   <div class="about">
     <div>
       <p>I am an Information Technology undergraduate with a foundation in software development, web development, database management and UI/UX design.</p>
@@ -175,7 +179,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
   <div class="win feature">
     <a href="https://alleeyacookies.com" target="_blank" rel="noopener"><img src="assets/alleeya-home.jpg" alt="Alleeya Cookies website"></a>
     <div class="txt">
-      <h3>Alleeya Cookies Customer</h3>
+      <h3>Alleeya Cookies Customer <svg class="pix" data-px="cookie" style="width:26px"></svg></h3>
       <div class="c" style="font-size:13px">Final Year Project · Ongoing</div>
       <p style="color:var(--body);margin-top:10px;font-size:13.5px">A web-based system for managing customer orders and products for a cookie business, with administrative functions for product, stock and order management.</p>
       <div class="btns" style="margin-top:18px"><a class="btn fill" href="https://alleeyacookies.com" target="_blank" rel="noopener">&gt; view_live_site</a></div>
@@ -189,7 +193,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="title"><small class="c">// technical, design &amp; core skills</small><h2>skills</h2></div>
+  <div class="title"><small class="c">// technical, design &amp; core skills</small><h2>skills<svg class="pix" data-px="star" style="animation-delay:-2s"></svg></h2></div>
   <div class="skills">
     <div class="card"><h3>Programming</h3><div class="pills"><span class="pill">PHP</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span></div></div>
     <div class="card"><h3>Web &amp; Mobile</h3><div class="pills"><span class="pill">Laravel</span><span class="pill">Bootstrap</span><span class="pill">Flutter</span><span class="pill">Dart</span><span class="pill">Android Studio</span></div></div>
@@ -220,7 +224,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
 <section id="contact" class="contact"><div class="wrap"><div class="box">
   <svg class="spark" style="left:8%;top:24%;width:22px" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v5H2zM0 2h5v1H0z" fill="#f28cad"/></svg>
   <svg class="spark" style="right:9%;bottom:26%;width:18px;animation-delay:-2s" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v5H2zM0 2h5v1H0z" fill="#c7b0ef"/></svg>
-  <div class="c" style="font-size:13px">// get in touch</div>
+  <svg class="peek" data-px="bunny"></svg><div class="c" style="font-size:13px">// get in touch</div>
   <h2>contact</h2>
   <p>Open to internships, junior web developer roles and design work.</p>
   <div class="btns">
@@ -230,7 +234,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
   </div>
 </div></div></section>
 
-<footer>© 2026 Juita Eiysah binti Suhaini</footer>
+<footer>made with <svg class="pix" data-px="heart"></svg> by Juita Eiysah binti Suhaini · 2026</footer>
 
 <script>
 // pixel bunny with a bow, drawn from a grid
@@ -249,11 +253,24 @@ const G=[
 "dppppppkkppppppd",
 ".dppppppppppppd.",
 "..dddddddddddd.."];
-const C={d:"#c2577c",p:"#ffc4d6",w:"#fff3f7",k:"#5a2a3a",r:"#ff8fb3",b:"#c8a8f5",B:"#a57de6"};
-const svg=document.getElementById('bunny');let s='';
-G.forEach((row,y)=>[...row].forEach((ch,x)=>{if(C[ch])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[ch]}"/>`}));
-s+='<rect x="4" y="8" width=".5" height=".5" fill="#fff"/><rect x="12" y="8" width=".5" height=".5" fill="#fff"/>';
-svg.innerHTML=s;
+// same bunny with closed eyes, for blinking
+const GB=G.slice();GB[8]="dppppppppppppppd";GB[9]="dppkkppppppkkppd";
+const C={d:"#c2577c",p:"#ffc4d6",w:"#fff3f7",k:"#5a2a3a",r:"#ff8fb3",b:"#c8a8f5",B:"#a57de6",
+  h:"#f28cad",H:"#ffd0de",y:"#f6c88f",c:"#e8b07a",o:"#c98a52",x:"#7a4a32"};
+const ART={
+  heart:[".hh.hh.","hHhhhhh","hhhhhhh",".hhhhh.","..hhh..","...h..."],
+  star:["..y..","..y..","yyyyy","..y..","..y.."],
+  cookie:["..oooo..",".occxco.","occccccx","oxccccco","occcxcco","occccccx",".ocxcco.","..oooo.."]};
+function paint(svg,grid,eyes){
+  let s='';grid.forEach((row,y)=>[...row].forEach((ch,x)=>{if(C[ch])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[ch]}"/>`}));
+  if(eyes)s+='<rect x="4" y="8" width=".5" height=".5" fill="#fff"/><rect x="12" y="8" width=".5" height=".5" fill="#fff"/>';
+  svg.innerHTML=s;}
+const bunnies=[document.getElementById('bunny'),...document.querySelectorAll('[data-px=bunny]')];
+bunnies.forEach(b=>{if(b.id!=='bunny')b.setAttribute('viewBox','-1 -1 18 16');b.setAttribute('shape-rendering','crispEdges');paint(b,G,true)});
+// blink every few seconds
+setInterval(()=>{bunnies.forEach(b=>paint(b,GB,false));setTimeout(()=>bunnies.forEach(b=>paint(b,G,true)),160)},3800);
+document.querySelectorAll('[data-px]').forEach(el=>{const a=ART[el.dataset.px];if(!a)return;
+  el.setAttribute('viewBox',`0 0 ${a[0].length} ${a.length}`);el.setAttribute('shape-rendering','crispEdges');paint(el,a,false)});
 </script>
 </body>
 </html>
