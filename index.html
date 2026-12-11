@@ -4,42 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juita Eiysah · Portfolio</title>
-<meta name="description" content="Juita Eiysah binti Suhaini, Information Technology student at UTHM. Web systems, Laravel and UI/UX design.">
+<meta name="description" content="Juita Eiysah binti Suhaini, Information Technology undergraduate at UTHM. Web development, databases and UI/UX design.">
 <meta property="og:title" content="Juita Eiysah · Portfolio">
-<meta property="og:description" content="Information Technology student at UTHM. Web systems, Laravel and UI/UX design.">
+<meta property="og:description" content="Information Technology undergraduate at UTHM. Web development, databases and UI/UX design.">
 <meta property="og:image" content="https://juita-eiysah.github.io/assets/banner.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path d='M1 0h1v3H1zM6 0h1v3H6zM0 3h8v4H0z' fill='%23f28cad'/><path d='M2 4h1v1H2zM5 4h1v1H5z' fill='%234a2f3a'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#4a2f3a;--muted:#93788a;--pink:#f28cad;--rose:#d4577f;--soft:#ffe4ee;--bg:#fff7fa;--line:#f8cfdd;--lav:#b18be8}
+:root{--ink:#4a2f3a;--body:#6d5260;--muted:#93788a;--pink:#f28cad;--rose:#d4577f;--soft:#ffe4ee;--bg:#fff7fa;--line:#f8cfdd}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--ink);background:var(--bg);line-height:1.8;font-size:14.5px;overflow-x:hidden;
+body{font-family:"JetBrains Mono",monospace;color:var(--ink);background:var(--bg);line-height:1.8;font-size:14.5px;overflow-x:hidden;
   background-image:radial-gradient(#f9d5e2 1.2px,transparent 1.2px);background-size:24px 24px}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:880px;margin:0 auto;padding:0 28px;position:relative}
-.px{font-family:"Pixelify Sans",sans-serif;font-weight:600}
-.c{color:var(--muted)}            /* comment */
-.k{color:var(--rose)}             /* keyword */
-.s{color:#8a63c9}                 /* string */
-.n{color:#e08a2e}                 /* number */
-nav{padding:26px 0}
+.c{color:var(--muted)}.k{color:var(--rose)}.s{color:#8a63c9}
+nav{padding:26px 0;position:sticky;top:0;z-index:5;background:rgba(255,247,250,.92);backdrop-filter:blur(6px)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center}
 .logo{font-family:"Pixelify Sans";font-weight:600;font-size:22px;color:var(--rose)}
-.logo span{color:var(--muted)}
-nav ul{display:flex;gap:24px;list-style:none;font-size:13.5px}
+nav ul{display:flex;gap:20px;list-style:none;font-size:13px;align-items:center}
 nav ul a{color:var(--muted);transition:color .2s}
 nav ul a:hover{color:var(--rose)}
-nav ul a::before{content:"./";color:var(--pink)}
+nav ul a.cv{color:var(--rose);border:1.5px solid var(--pink);border-radius:8px;padding:3px 12px;background:#fff}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes blink{50%{opacity:0}}
 .spark{position:absolute;pointer-events:none;animation:float 5s ease-in-out infinite}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:64px 28px 84px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:56px 28px 80px}
 .hero .hi{color:var(--muted);font-size:14px}
-.hero h1{font-family:"Pixelify Sans";font-weight:600;font-size:clamp(44px,7.5vw,66px);line-height:1.05;margin:12px 0 18px;color:var(--ink)}
-.hero h1 .cur{display:inline-block;width:.45em;height:.12em;background:var(--pink);margin-left:6px;animation:blink 1s steps(1) infinite;vertical-align:baseline}
-.hero p{color:var(--muted);max-width:430px}
+.hero h1{font-family:"Pixelify Sans";font-weight:600;font-size:clamp(42px,7vw,62px);line-height:1.05;margin:12px 0 16px}
+.hero h1 .cur{display:inline-block;width:.45em;height:.12em;background:var(--pink);margin-left:6px;animation:blink 1s steps(1) infinite}
+.hero p{color:var(--muted);max-width:440px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{padding:9px 18px;border-radius:10px;font-size:14px;font-weight:500;border:2px solid var(--pink);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
@@ -47,13 +42,12 @@ nav ul a::before{content:"./";color:var(--pink)}
 .btn.line{color:var(--rose);background:#fff}
 .mascot{position:relative;display:flex;justify-content:center}
 .mascot .blob{position:absolute;inset:6% 4%;background:var(--soft);border-radius:46% 54% 50% 50%/55% 45% 55% 45%}
-#bunny{position:relative;width:min(290px,100%);animation:float 6s ease-in-out infinite}
-section{padding:64px 0}
-.title{margin-bottom:34px}
-.title small{display:block;color:var(--muted);font-size:13.5px}
-.title h2{font-family:"Pixelify Sans";font-weight:600;font-size:34px;color:var(--ink)}
+#bunny{position:relative;width:min(280px,100%);animation:float 6s ease-in-out infinite}
+section{padding:60px 0}
+.title{margin-bottom:30px}
+.title small{display:block;color:var(--muted);font-size:13px}
+.title h2{font-family:"Pixelify Sans";font-weight:600;font-size:32px}
 .title h2::before{content:"#";color:var(--pink);margin-right:10px}
-/* code window */
 .win{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--soft)}
 .win .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--soft);font-size:12.5px;color:var(--muted)}
 .win .bar i{width:11px;height:11px;border-radius:50%;background:#f7a1bb;display:inline-block}
@@ -61,56 +55,61 @@ section{padding:64px 0}
 .win .bar span{margin-left:8px}
 .win pre{font-family:inherit;padding:18px 20px;font-size:13.5px;line-height:1.9;overflow-x:auto}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.about p{color:var(--body)}
 .about p+p{margin-top:14px}
-.about p{color:#6d5260}
-/* timeline: simple git log */
-.log{position:relative;padding-left:34px;max-width:720px}
-.log::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.commit{position:relative;padding-bottom:30px}
-.commit:last-child{padding-bottom:0}
-.commit::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;background:var(--pink);box-shadow:0 0 0 4px var(--bg)}
-.commit.now::before{background:var(--rose);animation:blink 1.4s steps(1) infinite}
-.commit .yr{font-size:13px;color:var(--rose);font-weight:500}
-.commit h3{font-family:"Pixelify Sans";font-weight:500;font-size:20px;line-height:1.3;margin:2px 0 2px}
-.commit p{color:var(--muted);font-size:13.5px}
+/* timeline */
+.log{position:relative;padding-left:34px}
+.log::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--line)}
+.item{position:relative;padding-bottom:30px}
+.item:last-child{padding-bottom:0}
+.item::before{content:"";position:absolute;left:-33px;top:7px;width:16px;height:16px;background:var(--pink);box-shadow:0 0 0 4px var(--bg)}
+.item.cur::before{background:var(--rose)}
+.item .head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.item h3{font-family:"Pixelify Sans";font-weight:500;font-size:20px;line-height:1.35}
+.item .date{font-size:12.5px;color:var(--rose);white-space:nowrap;background:var(--soft);border-radius:6px;padding:0 8px}
+.item .org{font-size:13.5px;color:var(--muted)}
+.item ul{margin-top:6px;padding-left:18px;color:var(--body);font-size:13.5px}
+.item li::marker{color:var(--pink)}
 /* projects */
-.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;margin-bottom:22px}
-.feature img{width:100%;display:block}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;margin-bottom:20px}
+.feature img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .feature .txt{padding:20px 22px}
-.feature h3{font-family:"Pixelify Sans";font-weight:600;font-size:26px}
+.feature h3{font-family:"Pixelify Sans";font-weight:600;font-size:24px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{font-family:"Pixelify Sans";font-weight:500;font-size:19px}
+.card h3{font-family:"Pixelify Sans";font-weight:500;font-size:19px;line-height:1.35}
 .card .at{color:var(--rose);font-size:12.5px}
-.card p{color:#6d5260;font-size:13.5px;margin-top:6px}
-/* skills */
+.card p{color:var(--body);font-size:13.5px;margin-top:6px}
 .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pill{border:1.5px solid var(--pink);color:var(--rose);border-radius:8px;padding:1px 10px;font-size:13px;background:#fff}
-.contact{padding:80px 0 60px}
-.contact .box{background:var(--soft);border-radius:24px;padding:50px 28px;text-align:center;position:relative;overflow:hidden}
-.contact h2{font-family:"Pixelify Sans";font-weight:600;font-size:36px}
+.langs{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.langs .card{flex:1;min-width:200px}
+.contact{padding:70px 0 60px}
+.contact .box{background:var(--soft);border-radius:24px;padding:48px 28px;text-align:center;position:relative;overflow:hidden}
+.contact h2{font-family:"Pixelify Sans";font-weight:600;font-size:32px}
 .contact p{color:var(--muted);margin-top:6px}
 .contact .btns{justify-content:center}
 footer{text-align:center;font-size:12.5px;color:var(--muted);padding:0 0 40px}
-footer span{color:var(--pink)}
 @media (max-width:760px){
-  nav ul{display:none}.hero{grid-template-columns:1fr;padding:24px 28px 50px}.mascot{order:-1}#bunny{width:190px}
-  .about,.feature,.skills{grid-template-columns:1fr}.grid{grid-template-columns:1fr}section{padding:48px 0}.title h2{font-size:28px}}
+  nav ul li:not(:last-child){display:none}.hero{grid-template-columns:1fr;padding:20px 28px 48px}.mascot{order:-1}#bunny{width:180px}
+  .about,.feature,.skills{grid-template-columns:1fr}.grid{grid-template-columns:1fr}section{padding:44px 0}.title h2{font-size:27px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#">juita<span>.dev</span></a><ul><li><a href="#about">about</a></li><li><a href="#journey">journey</a></li><li><a href="#projects">projects</a></li><li><a href="#skills">skills</a></li><li><a href="#contact">contact</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="logo" href="#">juitaeiysah</a><ul>
+  <li><a href="#about">about</a></li><li><a href="#education">education</a></li><li><a href="#experience">experience</a></li><li><a href="#projects">projects</a></li><li><a href="#skills">skills</a></li><li><a href="#activities">activities</a></li>
+  <li><a class="cv" href="assets/Juita-Eiysah-Resume.pdf" download>resume ↓</a></li></ul></div></nav>
 
 <header class="wrap hero">
   <svg class="spark" style="left:4px;top:30px;width:18px" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v5H2zM0 2h5v1H0z" fill="#f6c88f"/></svg>
   <svg class="spark" style="left:46%;top:46px;width:14px;animation-delay:-2s" viewBox="0 0 3 3" shape-rendering="crispEdges"><path d="M1 0h1v3H1zM0 1h3v1H0z" fill="#c7b0ef"/></svg>
   <div>
-    <div class="hi"><span class="c">// hello world, I'm</span></div>
+    <div class="hi c">// hello world, I'm</div>
     <h1>Juita Eiysah<span class="cur"></span></h1>
-    <p>Information Technology student at UTHM. I build web systems with Laravel, and make pretty designs on the side.</p>
+    <p>Information Technology undergraduate at Universiti Tun Hussein Onn Malaysia, with an interest in web development, databases and UI/UX design.</p>
     <div class="btns">
-      <a class="btn fill" href="#projects">&gt; view_projects</a>
+      <a class="btn fill" href="assets/Juita-Eiysah-Resume.pdf" download>&gt; download_resume</a>
       <a class="btn line" href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">linkedin</a>
       <a class="btn line" href="https://github.com/juita-eiysah" target="_blank" rel="noopener">github</a>
     </div>
@@ -128,76 +127,110 @@ footer span{color:var(--pink)}
   <div class="title"><small class="c">// get to know me</small><h2>about</h2></div>
   <div class="about">
     <div>
-      <p>I'm doing my Bachelor of Information Technology at UTHM, after finishing my diploma there too. Most of what I build are web systems, and I like it best when real people end up using them.</p>
-      <p>I also take freelance design jobs, so I care about how things look and feel, not just whether they work.</p>
+      <p>I am an Information Technology undergraduate with a foundation in software development, web development, database management and UI/UX design.</p>
+      <p>I enjoy building practical, user-friendly systems, and I apply visual design principles so that what I build is clear and pleasant to use. I am detail-oriented, adaptable and always willing to learn new technologies.</p>
     </div>
     <div class="win">
       <div class="bar"><i></i><i></i><i></i><span>juita.js</span></div>
 <pre><span class="k">const</span> juita = {
-  study: <span class="s">"IT @ UTHM"</span>,
-  cgpa: <span class="n">3.91</span>,
-  diploma: <span class="s">"First Class"</span>,
-  internship: <span class="s">"MBIP, 6 months"</span>,
+  role: <span class="s">"IT undergraduate"</span>,
+  focus: [<span class="s">"web development"</span>,
+          <span class="s">"databases"</span>, <span class="s">"UI/UX"</span>],
   stack: [<span class="s">"Laravel"</span>, <span class="s">"PHP"</span>, <span class="s">"MySQL"</span>],
-  sideQuest: <span class="s">"freelance design"</span>,
+  languages: [<span class="s">"Malay"</span>, <span class="s">"English"</span>],
+  openTo: <span class="s">"internships & junior roles"</span>,
 };</pre>
     </div>
   </div>
 </div></section>
 
-<section id="journey"><div class="wrap">
-  <div class="title"><small class="c">// git log --my-journey</small><h2>journey</h2></div>
+<section id="education"><div class="wrap">
+  <div class="title"><small class="c">// education</small><h2>education</h2></div>
   <div class="log">
-    <div class="commit now"><div class="yr">now</div><h3>Final year project: Alleeya Cookies</h3><p>Building an ordering system for a home bakery, and getting ready for my viva.</p></div>
-    <div class="commit"><div class="yr">2026</div><h3>Top Coders 2026, UTHM</h3><p>Programming, AI and problem-solving programme.</p></div>
-    <div class="commit"><div class="yr">2025</div><h3>Started my Bachelor of IT</h3><p>UTHM, and began freelancing as a designer.</p></div>
-    <div class="commit"><div class="yr">2024</div><h3>IT Intern at MBIP</h3><p>Worked on the council's web systems and built myMemo.</p></div>
-    <div class="commit"><div class="yr">2022</div><h3>Diploma in IT</h3><p>UTHM. Graduated with First Class.</p></div>
+    <div class="item cur"><div class="head"><h3>Bachelor of Information Technology with Honours</h3><span class="date">Mar 2025 – Present</span></div>
+      <div class="org">Universiti Tun Hussein Onn Malaysia (UTHM)</div><ul><li>Current CGPA: 3.91</li></ul></div>
+    <div class="item"><div class="head"><h3>Diploma in Information Technology</h3><span class="date">2022 – 2025</span></div>
+      <div class="org">Universiti Tun Hussein Onn Malaysia (UTHM)</div><ul><li>First Class Graduate</li></ul></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="title"><small class="c">// work experience</small><h2>experience</h2></div>
+  <div class="log">
+    <div class="item cur"><div class="head"><h3>Freelance Designer</h3><span class="date">2025 – Present</span></div>
+      <div class="org">Self-employed</div>
+      <ul><li>Design digital posters, promotional materials and social media visuals based on client requirements.</li>
+          <li>Apply UI/UX and visual design principles: layout, typography, colour and visual hierarchy.</li>
+          <li>Work directly with clients to gather requirements, manage revisions and deliver on time.</li></ul></div>
+    <div class="item"><div class="head"><h3>Information Technology Intern</h3><span class="date">Jul 2024 – Jan 2025</span></div>
+      <div class="org">Majlis Bandaraya Iskandar Puteri (MBIP)</div>
+      <ul><li>Contributed to the development and enhancement of web-based information systems.</li>
+          <li>Assisted in web development and system design, including interface improvements and new features.</li>
+          <li>Assisted with database management, system testing and troubleshooting.</li></ul></div>
   </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="title"><small class="c">// things I made</small><h2>projects</h2></div>
+  <div class="title"><small class="c">// project experience</small><h2>projects</h2></div>
   <div class="win feature">
     <a href="https://alleeyacookies.com" target="_blank" rel="noopener"><img src="assets/alleeya-home.jpg" alt="Alleeya Cookies website"></a>
     <div class="txt">
-      <h3>Alleeya Cookies</h3>
-      <div class="c" style="font-size:13px">// final year project · Laravel + MySQL</div>
-      <p style="color:#6d5260;margin-top:10px">A web system for a home bakery selling Raya cookies. Customers order online in English or Malay, and the owner manages orders, payments, products and stock.</p>
-      <div class="btns" style="margin-top:18px"><a class="btn fill" href="https://alleeyacookies.com" target="_blank" rel="noopener">&gt; open_live_site</a></div>
+      <h3>Alleeya Cookies Customer</h3>
+      <div class="c" style="font-size:13px">Final Year Project · Ongoing</div>
+      <p style="color:var(--body);margin-top:10px;font-size:13.5px">A web-based system for managing customer orders and products for a cookie business, with administrative functions for product, stock and order management.</p>
+      <div class="btns" style="margin-top:18px"><a class="btn fill" href="https://alleeyacookies.com" target="_blank" rel="noopener">&gt; view_live_site</a></div>
     </div>
   </div>
   <div class="grid">
-    <div class="card"><h3>myMemo</h3><div class="at">internship · MBIP</div><p>Create and manage official memos and letters, with search and records.</p></div>
-    <div class="card"><h3>UTHM Event Portal</h3><div class="at">diploma FYP</div><p>Event registration, booking, QR attendance and feedback. Built as a team.</p></div>
-    <div class="card"><h3>NUMA</h3><div class="at">research project</div><p>A student mental wellness app. I worked on the research and findings.</p></div>
+    <div class="card"><h3>myMemo</h3><div class="at">Internship Project · MBIP</div><p>A web-based system for creating and managing official memos and Surat Rasmi, with document generation, records, search and pagination.</p></div>
+    <div class="card"><h3>UTHM Event Portal App</h3><div class="at">Diploma Final Year Project</div><p>An event management platform with event registration, booking, QR attendance and feedback, built as a team.</p></div>
+    <div class="card"><h3>NUMA</h3><div class="at">Academic Research Project</div><p>A student mental wellness mobile app. Contributed to research, data collection and analysis of findings.</p></div>
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="title"><small class="c">// my toolbox</small><h2>skills</h2></div>
+  <div class="title"><small class="c">// technical, design &amp; core skills</small><h2>skills</h2></div>
   <div class="skills">
-    <div class="card"><h3>languages</h3><div class="pills"><span class="pill">PHP</span><span class="pill">JavaScript</span><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">C++</span><span class="pill">HTML</span><span class="pill">CSS</span></div></div>
-    <div class="card"><h3>frameworks</h3><div class="pills"><span class="pill">Laravel</span><span class="pill">Bootstrap</span><span class="pill">Flutter</span><span class="pill">Dart</span></div></div>
-    <div class="card"><h3>data &amp; tools</h3><div class="pills"><span class="pill">MySQL</span><span class="pill">Firebase</span><span class="pill">Git</span><span class="pill">VS Code</span><span class="pill">Laragon</span></div></div>
-    <div class="card"><h3>design</h3><div class="pills"><span class="pill">UI/UX</span><span class="pill">Graphic design</span><span class="pill">Posters</span><span class="pill">Canva</span></div></div>
+    <div class="card"><h3>Programming</h3><div class="pills"><span class="pill">PHP</span><span class="pill">C++</span><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span></div></div>
+    <div class="card"><h3>Web &amp; Mobile</h3><div class="pills"><span class="pill">Laravel</span><span class="pill">Bootstrap</span><span class="pill">Flutter</span><span class="pill">Dart</span><span class="pill">Android Studio</span></div></div>
+    <div class="card"><h3>Database &amp; Tools</h3><div class="pills"><span class="pill">MySQL</span><span class="pill">phpMyAdmin</span><span class="pill">Firebase</span><span class="pill">VS Code</span><span class="pill">IntelliJ IDEA</span><span class="pill">XAMPP</span><span class="pill">Laragon</span></div></div>
+    <div class="card"><h3>Design &amp; Creative</h3><div class="pills"><span class="pill">UI/UX Design</span><span class="pill">Graphic Design</span><span class="pill">Poster Design</span><span class="pill">Presentation Design</span><span class="pill">Canva</span></div></div>
+  </div>
+  <div class="langs">
+    <div class="card"><h3>Professional Skills</h3><p>Communication, teamwork, leadership, problem-solving, creativity, time management, adaptability, attention to detail.</p></div>
+    <div class="card"><h3>Languages</h3><p>Malay (Native) · English (Intermediate)</p></div>
+  </div>
+</div></section>
+
+<section id="activities"><div class="wrap">
+  <div class="title"><small class="c">// activities &amp; engagement</small><h2>activities</h2></div>
+  <div class="log">
+    <div class="item"><div class="head"><h3>Top Coders 2026 – UTHM Edition</h3><span class="date">May 2026</span></div>
+      <div class="org">Participant</div>
+      <ul><li>A technology programme covering programming fundamentals, Artificial Intelligence and problem-solving.</li></ul></div>
+    <div class="item"><div class="head"><h3>Bridging the Digital Divide (BDD) Programme</h3><span class="date">2024</span></div>
+      <div class="org">Facilitator · Majlis Bandaraya Iskandar Puteri (MBIP)</div>
+      <ul><li>Introduced basic HTML and PHP to STPM students and guided them through hands-on sessions.</li></ul></div>
+    <div class="item"><div class="head"><h3>SULAM Programme</h3><span class="date">2024</span></div>
+      <div class="org">Facilitator · Universiti Tun Hussein Onn Malaysia (UTHM)</div>
+      <ul><li>Supported participants and programme activities in a Service-Learning Malaysia programme.</li></ul></div>
   </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap"><div class="box">
   <svg class="spark" style="left:8%;top:24%;width:22px" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v5H2zM0 2h5v1H0z" fill="#f28cad"/></svg>
   <svg class="spark" style="right:9%;bottom:26%;width:18px;animation-delay:-2s" viewBox="0 0 5 5" shape-rendering="crispEdges"><path d="M2 0h1v5H2zM0 2h5v1H0z" fill="#c7b0ef"/></svg>
-  <div class="c" style="font-size:13px">// say hi</div>
-  <h2>let's connect ♡</h2>
+  <div class="c" style="font-size:13px">// get in touch</div>
+  <h2>contact</h2>
   <p>Open to internships, junior web developer roles and design work.</p>
   <div class="btns">
-    <a class="btn fill" href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">linkedin</a>
-    <a class="btn line" href="mailto:eiysahjuita@gmail.com">email</a>
-    <a class="btn line" href="https://github.com/juita-eiysah" target="_blank" rel="noopener">github</a>
+    <a class="btn fill" href="mailto:eiysahjuita@gmail.com">email</a>
+    <a class="btn line" href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">linkedin</a>
+    <a class="btn line" href="assets/Juita-Eiysah-Resume.pdf" download>resume (pdf)</a>
   </div>
 </div></div></section>
 
-<footer>&lt;/&gt; with <span>♥</span> by Juita Eiysah binti Suhaini · 2026</footer>
+<footer>© 2026 Juita Eiysah binti Suhaini</footer>
 
 <script>
 // pixel bunny with a bow, drawn from a grid
