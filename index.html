@@ -8,135 +8,206 @@
 <meta property="og:title" content="Juita Eiysah · Portfolio">
 <meta property="og:description" content="Information Technology student at UTHM. Web systems, Laravel and UI/UX design.">
 <meta property="og:image" content="https://juita-eiysah.github.io/assets/banner.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='32' fill='%23f4c6d3'/><text x='32' y='41' font-family='Georgia' font-size='24' fill='%23a3405f' text-anchor='middle'>je</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4l7 19 19 2-15 12 5 20-16-11-16 11 5-20L6 25l19-2z' fill='%23f28cad'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Pacifico&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2427;--muted:#8a7d82;--pink:#d9839c;--deep:#a3405f;--blush:#fdf3f5;--line:#f2e3e7}
+:root{--ink:#4a2f3a;--muted:#8f7480;--pink:#f28cad;--rose:#d4577f;--soft:#ffe4ee;--bg:#fff7fa;--card:#ffffff;--line:#fbd3e1;--lav:#e9dcff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"DM Sans",sans-serif;font-weight:300;color:var(--ink);background:#fffdfd;line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:Quicksand,sans-serif;font-weight:500;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;overflow-x:hidden;
+  background-image:radial-gradient(#f9d5e2 1.2px,transparent 1.2px);background-size:26px 26px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:680px;margin:0 auto;padding:0 28px}
-nav{padding:36px 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 28px;position:relative}
+h2,h3,.btn{font-family:Fredoka,sans-serif;font-weight:600}
+nav{padding:26px 0}
 nav .wrap{display:flex;justify-content:space-between;align-items:center}
-nav .logo{font-family:"DM Serif Display",serif;font-size:22px;color:var(--deep)}
-nav ul{display:flex;gap:28px;list-style:none}
-nav ul a{font-size:14px;color:var(--muted);transition:color .2s}
-nav ul a:hover{color:var(--deep)}
-header{padding:96px 0 120px}
-.hello{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:400}
-h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(44px,8vw,68px);line-height:1.08;margin:18px 0 26px;letter-spacing:-.5px}
-h1 span,.dot{color:var(--pink)}
-.lead{font-size:18px;color:var(--muted);max-width:480px}
-.links{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;font-size:15px;font-weight:400}
-.links a{color:var(--deep);border-bottom:1px solid var(--pink);padding-bottom:2px;transition:opacity .2s}
-.links a:hover{opacity:.6}
-section{padding:72px 0}
-.label{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);font-weight:400;margin-bottom:36px;display:flex;align-items:center;gap:14px}
-.label::after{content:"";flex:1;height:1px;background:var(--line)}
-p{color:#5a4f53}
-p+p{margin-top:18px}
-.facts{display:flex;gap:48px;margin-top:44px;flex-wrap:wrap}
-.facts b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;color:var(--deep);line-height:1.2}
-.facts span{font-size:13.5px;color:var(--muted)}
-.row{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:22px 0}
-.row+.row{border-top:1px solid var(--line)}
-.row .when{font-size:13.5px;color:var(--muted);padding-top:3px}
-.row h3{font-weight:500;font-size:16.5px}
-.row .at{font-size:14.5px;color:var(--pink)}
-.row p{font-size:15px;margin-top:6px}
-.feature{background:var(--blush);border-radius:22px;padding:14px;margin-bottom:34px}
-.feature img{width:100%;display:block;border-radius:14px}
-.feature .txt{padding:22px 14px 10px}
-.feature h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:26px}
-.feature .at{font-size:14px;color:var(--pink);margin-bottom:8px}
-.feature .links{margin-top:18px}
-.skills{display:grid;grid-template-columns:130px 1fr;row-gap:14px;column-gap:24px;font-size:15px}
-.skills dt{color:var(--muted);font-size:13.5px;padding-top:2px}
-.skills dd{color:#5a4f53}
-.contact{text-align:center;padding:110px 0 80px}
-.contact h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:40px;margin-bottom:14px}
-.contact p{color:var(--muted)}
-.contact .links{justify-content:center}
-footer{text-align:center;font-size:13px;color:var(--muted);padding:0 0 48px}
-@media (max-width:640px){nav ul{display:none}header{padding:56px 0 80px}.row,.skills{grid-template-columns:1fr;gap:4px}.skills dd{margin-bottom:12px}.facts{gap:32px}section{padding:56px 0}}
+.logo{font-family:Pacifico,cursive;font-size:26px;color:var(--rose)}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--rose)}
+.spark{position:absolute;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(8deg)}}
+.spark{animation:float 5s ease-in-out infinite}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:70px 0 90px}
+.hi{display:inline-block;background:var(--soft);color:var(--rose);border-radius:999px;padding:4px 16px;font-weight:600;font-size:14px}
+.hero h1{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(42px,7vw,62px);line-height:1.1;margin:18px 0 18px}
+.hero h1 em{font-family:Pacifico,cursive;font-style:normal;font-weight:400;color:var(--pink);font-size:.82em}
+.hero p{color:var(--muted);font-size:17.5px;max-width:440px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:11px 24px;border-radius:999px;font-size:15.5px;border:2px solid var(--pink);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill{background:var(--pink);color:#fff;box-shadow:0 6px 0 #e7769a}
+.btn.line{color:var(--rose);background:#fff}
+.mascot{position:relative;display:flex;justify-content:center}
+.mascot .blob{position:absolute;inset:6% 4%;background:var(--soft);border-radius:46% 54% 50% 50%/55% 45% 55% 45%}
+#bunny{position:relative;width:min(300px,100%);animation:float 6s ease-in-out infinite}
+section{padding:70px 0}
+.title{text-align:center;margin-bottom:46px}
+.title small{display:block;font-family:Pacifico,cursive;color:var(--pink);font-size:19px;margin-bottom:2px}
+.title h2{font-size:34px}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:start}
+.about p{color:#6d5260}
+.about p+p{margin-top:16px}
+.stats{display:grid;gap:14px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.stat .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--soft);flex:none}
+.stat b{font-family:Fredoka;font-size:22px;color:var(--rose);display:block;line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+/* timeline */
+.tl{position:relative;max-width:760px;margin:0 auto}
+.tl::before{content:"";position:absolute;left:41px;top:20px;bottom:20px;border-left:3px dashed var(--line)}
+.ev{display:grid;grid-template-columns:84px 1fr;gap:22px;margin-bottom:24px;position:relative}
+.yr{width:84px;height:84px;border-radius:50%;background:var(--pink);color:#fff;font-family:Fredoka;font-weight:600;font-size:18px;display:grid;place-items:center;border:6px solid var(--bg);box-shadow:0 0 0 3px var(--line);z-index:1}
+.ev:nth-child(3n+2) .yr{background:#c8a8f5}
+.ev:nth-child(3n) .yr{background:#f6b26b}
+.ev.now .yr{background:var(--rose);font-size:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 24px;position:relative}
+.ev .card::before{content:"";position:absolute;left:-11px;top:30px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.card h3{font-size:18px}
+.card .at{color:var(--rose);font-size:14.5px;font-weight:600}
+.card p{color:#6d5260;font-size:15px;margin-top:6px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 12px;margin:10px 6px 0 0;background:var(--soft);color:var(--rose)}
+.tag.l{background:var(--lav);color:#7a4fc0}
+/* projects */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:18px;margin-bottom:22px}
+.feature img{width:100%;display:block;border-radius:18px}
+.feature h3{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid .card .em{font-size:28px;line-height:1}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{border:1.5px solid var(--pink);color:var(--rose);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:600;background:#fff}
+.contact{text-align:center;padding:90px 0 70px}
+.contact .box{background:var(--soft);border-radius:34px;padding:54px 28px;position:relative;overflow:hidden}
+.contact h2{font-size:36px}
+.contact p{color:var(--muted);margin:8px auto 0;max-width:460px}
+.contact .btns{justify-content:center}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:0 0 40px}
+footer span{color:var(--pink)}
+@media (max-width:760px){
+  nav ul{display:none}.hero{grid-template-columns:1fr;padding:30px 0 50px;text-align:center}.hero p{margin:0 auto}.btns{justify-content:center}
+  .mascot{order:-1}#bunny{width:200px}.about,.feature,.skills{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+  .tl::before{left:31px}.ev{grid-template-columns:64px 1fr;gap:16px}.yr{width:64px;height:64px;font-size:15px}.ev.now .yr{font-size:13px}section{padding:50px 0}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a class="logo" href="#">je<span class="dot">.</span></a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<nav><div class="wrap"><a class="logo" href="#">juitaeiysah</a><ul><li><a href="#about">About</a></li><li><a href="#journey">Journey</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
-<header><div class="wrap">
-  <div class="hello">Hello, I'm</div>
-  <h1>Juita Eiysah<span>.</span></h1>
-  <p class="lead">Information Technology student at UTHM. I build web systems, mostly with Laravel, and do design work on the side.</p>
-  <div class="links">
-    <a href="#projects">Projects</a>
-    <a href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/juita-eiysah" target="_blank" rel="noopener">GitHub</a>
+<header class="wrap hero">
+  <svg class="spark" style="left:-6px;top:30px;width:22px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f6b26b"/></svg>
+  <svg class="spark" style="left:46%;top:40px;width:16px;animation-delay:-2s" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#c8a8f5" stroke-width="4"/></svg>
+  <div>
+    <span class="hi">✿ hello there!</span>
+    <h1>I'm Juita Eiysah <em>~</em></h1>
+    <p>An Information Technology student at UTHM who builds web systems with Laravel, and makes pretty designs on the side.</p>
+    <div class="btns">
+      <a class="btn fill" href="#projects">See my projects</a>
+      <a class="btn line" href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn line" href="https://github.com/juita-eiysah" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
-</div></header>
+  <div class="mascot">
+    <div class="blob"></div>
+    <svg id="bunny" viewBox="-3 -3 22 22" shape-rendering="crispEdges" aria-label="Pixel bunny"></svg>
+    <svg class="spark" style="right:6%;top:4%;width:30px;animation-delay:-1s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f28cad"/></svg>
+    <svg class="spark" style="left:4%;bottom:12%;width:22px;animation-delay:-3s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#c8a8f5"/></svg>
+    <svg class="spark" style="right:2%;bottom:20%;width:18px;animation-delay:-4s" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="#f6b26b"/></svg>
+  </div>
+</header>
 
 <section id="about"><div class="wrap">
-  <div class="label">About</div>
-  <p>I'm doing my Bachelor of Information Technology at UTHM, after finishing my diploma there too. Most of my projects are web systems, and I like it best when they end up being used by real people.</p>
-  <p>I also take freelance design jobs, so I care about how things look and how easy they are to use, not just whether they work.</p>
-  <div class="facts">
-    <div><b>3.91</b><span>CGPA, degree</span></div>
-    <div><b>First Class</b><span>Diploma in IT</span></div>
-    <div><b>6 months</b><span>Internship at MBIP</span></div>
+  <div class="title"><small>get to know me</small><h2>About Me</h2></div>
+  <div class="about">
+    <div>
+      <p>I'm doing my Bachelor of Information Technology at UTHM, after finishing my diploma there too. Most of what I build are web systems, and I like it best when they end up being used by real people.</p>
+      <p>I also take freelance design jobs, so I care a lot about how things look and feel, not just whether they work. When a system is both useful and pretty, I'm happy.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="ic">🎓</div><div><b>3.91</b><span>current CGPA, degree</span></div></div>
+      <div class="stat"><div class="ic">🏅</div><div><b>First Class</b><span>Diploma in IT, UTHM</span></div></div>
+      <div class="stat"><div class="ic">💼</div><div><b>6 months</b><span>IT internship at MBIP</span></div></div>
+    </div>
   </div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <div class="label">Experience</div>
-  <div class="row"><div class="when">2025 – now</div><div><h3>Freelance Designer</h3><div class="at">Self-employed</div><p>Posters, promotional material and social media visuals for clients, from brief to final design.</p></div></div>
-  <div class="row"><div class="when">2024 – 2025</div><div><h3>IT Intern</h3><div class="at">Majlis Bandaraya Iskandar Puteri</div><p>Helped build and improve the council's web systems, with database work, testing and troubleshooting.</p></div></div>
+<section id="journey"><div class="wrap">
+  <div class="title"><small>so far</small><h2>My Journey</h2></div>
+  <div class="tl">
+    <div class="ev"><div class="yr">2022</div><div class="card"><h3>Diploma in Information Technology</h3><div class="at">UTHM</div><p>Where it all started. Graduated with First Class, and built the UTHM Event Portal as my final year project.</p><span class="tag">First Class</span></div></div>
+    <div class="ev"><div class="yr">2024</div><div class="card"><h3>IT Intern</h3><div class="at">Majlis Bandaraya Iskandar Puteri</div><p>Helped build and improve the council's web systems, and made myMemo for official memos and letters. Also a facilitator for BDD and SULAM.</p><span class="tag">Jul 2024 – Jan 2025</span></div></div>
+    <div class="ev"><div class="yr">2025</div><div class="card"><h3>Bachelor of Information Technology</h3><div class="at">UTHM</div><p>Started my degree in March, and began taking freelance design jobs: posters, promos and social media visuals.</p><span class="tag">CGPA 3.91</span><span class="tag l">Freelance designer</span></div></div>
+    <div class="ev"><div class="yr">2026</div><div class="card"><h3>Top Coders 2026, UTHM</h3><div class="at">Participant · May</div><p>A programme on programming, AI and problem-solving.</p></div></div>
+    <div class="ev now"><div class="yr">now</div><div class="card"><h3>Final year project: Alleeya Cookies</h3><div class="at">Live at alleeyacookies.com</div><p>Building a full ordering system for a small home bakery, and getting ready for my viva.</p></div></div>
+  </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <div class="label">Projects</div>
+  <div class="title"><small>things I made</small><h2>Projects</h2></div>
   <div class="feature">
     <a href="https://alleeyacookies.com" target="_blank" rel="noopener"><img src="assets/alleeya-home.jpg" alt="Alleeya Cookies website"></a>
-    <div class="txt">
-      <h3>Alleeya Cookies</h3>
-      <div class="at">Final year project · Laravel, MySQL</div>
-      <p>A web system for a small home bakery selling Raya cookies. Customers order online in English or Malay, and the owner manages orders, payments, products and stock.</p>
-      <div class="links"><a href="https://alleeyacookies.com" target="_blank" rel="noopener">Visit the live site</a></div>
+    <div>
+      <h3>Alleeya Cookies 🍪</h3>
+      <div class="at" style="color:var(--rose);font-weight:600">Final year project</div>
+      <p style="color:#6d5260;margin-top:8px">A web system for a home bakery selling Raya cookies. Customers order online in English or Malay, and the owner manages orders, payments, products and stock.</p>
+      <span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag l">Live</span>
+      <div class="btns" style="margin-top:18px"><a class="btn fill" href="https://alleeyacookies.com" target="_blank" rel="noopener">Visit the site</a></div>
     </div>
   </div>
-  <div class="row"><div class="when">Internship</div><div><h3>myMemo</h3><p>A system for creating and managing official memos and letters, with search and records.</p></div></div>
-  <div class="row"><div class="when">Diploma FYP</div><div><h3>UTHM Event Portal</h3><p>University events with registration, booking, QR attendance and feedback. Built as a team.</p></div></div>
-  <div class="row"><div class="when">Research</div><div><h3>NUMA</h3><p>A student mental wellness app. I worked on the research, data collection and findings.</p></div></div>
+  <div class="grid">
+    <div class="card"><div class="em">📝</div><h3 style="margin-top:8px">myMemo</h3><div class="at">Internship · MBIP</div><p>Create and manage official memos and letters, with search and records.</p></div>
+    <div class="card"><div class="em">🎪</div><h3 style="margin-top:8px">UTHM Event Portal</h3><div class="at">Diploma FYP</div><p>Event registration, booking, QR attendance and feedback. Built as a team.</p></div>
+    <div class="card"><div class="em">🌷</div><h3 style="margin-top:8px">NUMA</h3><div class="at">Research project</div><p>A student mental wellness app. I worked on the research and findings.</p></div>
+  </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="label">Skills</div>
-  <dl class="skills">
-    <dt>Languages</dt><dd>PHP, JavaScript, SQL, Python, C++, HTML, CSS</dd>
-    <dt>Frameworks</dt><dd>Laravel, Bootstrap, Flutter</dd>
-    <dt>Data &amp; tools</dt><dd>MySQL, Firebase, Git, VS Code, Laragon</dd>
-    <dt>Design</dt><dd>UI/UX, graphic and poster design, Canva</dd>
-  </dl>
-</div></section>
-
-<section id="activities"><div class="wrap">
-  <div class="label">Activities</div>
-  <div class="row"><div class="when">2026</div><div><h3>Top Coders 2026, UTHM</h3><p>Participant in a programme on programming, AI and problem-solving.</p></div></div>
-  <div class="row"><div class="when">2024</div><div><h3>Bridging the Digital Divide</h3><p>Facilitator at MBIP, teaching STPM students basic HTML and PHP.</p></div></div>
-  <div class="row"><div class="when">2024</div><div><h3>SULAM Programme</h3><p>Facilitator in a UTHM service-learning programme.</p></div></div>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Let's talk<span class="dot">.</span></h2>
-  <p>Open to internships, junior web developer roles and design work.</p>
-  <div class="links">
-    <a href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:eiysahjuita@gmail.com">Email</a>
-    <a href="https://github.com/juita-eiysah" target="_blank" rel="noopener">GitHub</a>
+  <div class="title"><small>my toolbox</small><h2>Skills</h2></div>
+  <div class="skills">
+    <div class="card"><h3>💻 Programming</h3><div class="pills"><span class="pill">PHP</span><span class="pill">JavaScript</span><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">C++</span><span class="pill">HTML</span><span class="pill">CSS</span></div></div>
+    <div class="card"><h3>🧁 Frameworks</h3><div class="pills"><span class="pill">Laravel</span><span class="pill">Bootstrap</span><span class="pill">Flutter</span><span class="pill">Dart</span></div></div>
+    <div class="card"><h3>🗂️ Data &amp; tools</h3><div class="pills"><span class="pill">MySQL</span><span class="pill">Firebase</span><span class="pill">Git</span><span class="pill">VS Code</span><span class="pill">Laragon</span></div></div>
+    <div class="card"><h3>🎨 Design</h3><div class="pills"><span class="pill">UI/UX</span><span class="pill">Graphic design</span><span class="pill">Posters</span><span class="pill">Canva</span></div></div>
   </div>
 </div></section>
 
-<footer>© 2026 Juita Eiysah binti Suhaini</footer>
+<section id="contact" class="contact"><div class="wrap"><div class="box">
+  <svg class="spark" style="left:8%;top:22%;width:26px" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#f28cad"/></svg>
+  <svg class="spark" style="right:9%;bottom:24%;width:20px;animation-delay:-2s" viewBox="0 0 24 24"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#c8a8f5"/></svg>
+  <h2>Let's be friends! ♡</h2>
+  <p>Open to internships, junior web developer roles and design work.</p>
+  <div class="btns">
+    <a class="btn fill" href="https://www.linkedin.com/in/juita-eiysah-627360297/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn line" href="mailto:eiysahjuita@gmail.com">Email</a>
+    <a class="btn line" href="https://github.com/juita-eiysah" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></div></section>
+
+<footer>made with <span>♥</span> by Juita Eiysah binti Suhaini · 2026</footer>
+
+<script>
+// pixel bunny with a bow, drawn from a grid
+const G=[
+"...dd......dd...",
+"..dppd....dppd..",
+"..dpwd....dwpd..",
+"..dpwd....dwpd..",
+"..dpwd...bbdbb..",
+".ddppddddbbBbbd.",
+"dppppppppbbpbbpd",
+"dppppppppppppppd",
+"dppkkppppppkkppd",
+"dppkkppppppkkppd",
+"drrpppkppkppprrd",
+"dppppppkkppppppd",
+".dppppppppppppd.",
+"..dddddddddddd.."];
+const C={d:"#c2577c",p:"#ffc4d6",w:"#fff3f7",k:"#5a2a3a",r:"#ff8fb3",b:"#c8a8f5",B:"#a57de6"};
+const svg=document.getElementById('bunny');let s='';
+G.forEach((row,y)=>[...row].forEach((ch,x)=>{if(C[ch])s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[ch]}"/>`}));
+s+='<rect x="4" y="8" width=".5" height=".5" fill="#fff"/><rect x="12" y="8" width=".5" height=".5" fill="#fff"/>';
+svg.innerHTML=s;
+</script>
 </body>
 </html>
