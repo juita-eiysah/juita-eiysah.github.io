@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Cara main Little Lull</title>
+<meta name="claude:search" content="A cozy how-to-play page for Little Lull, a small 3D island game for resting. Visitors watch short loops, tap the pictures on a real phone screen to learn what each one does, see how to rest, build and save, then go into the game. In Malay, with an English switch. Night sea, dawn and teal colours, low-poly art.">
+<meta name="description" content="Pulau kecil untuk berehat. Tengok cara mainnya, lepas tu masuk.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#232a5c">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Cara main Little Lull"><meta property="og:description" content="Pulau kecil untuk berehat. Tengok cara mainnya, lepas tu masuk.">
+<meta property="og:url" content="https://juita-eiysah.github.io/little-lull/cara-main/"><meta property="og:image" content="https://juita-eiysah.github.io/little-lull/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+/* the page follows the boat ride: night, dawn, day, dusk, night again */
+@font-face{font-family:Fig;font-weight:500;src:url(m/f500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;font-weight:600;src:url(m/f600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--night:#232a5c;--sea:#8ed3cd;--dawn:#f7bd9f;--dusk:#514a7c;--ink:#33264a;--milk:#fffaf0;--sun:#ffd66b}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.55 Fig,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(32px,5vw,50px)}h3{font-size:20px;font-weight:600;line-height:1.25}
+a{color:inherit}img,video{display:block;max-width:100%;height:auto}
+section{padding:clamp(64px,9vw,120px) max(5vw,18px)}.in{max-width:1120px;margin:0 auto}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:18px;background:var(--milk);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none}.go.d{background:var(--ink);color:var(--milk)}
+.ln{min-height:56px;display:inline-flex;align-items:center;padding:0 8px;font-weight:600;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px max(4vw,14px);pointer-events:none}nav>*{pointer-events:auto}
+nav .lg{display:flex;background:#fffaf0e8;border-radius:14px;padding:3px}nav button{min-width:46px;height:40px;border:0;border-radius:11px;background:none;color:var(--ink);font:600 15px Fig,sans-serif;cursor:pointer}nav button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+nav a{height:46px;display:flex;align-items:center;padding:0 20px;border-radius:14px;background:var(--sun);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none}
+</style>
+<nav><div class="lg" role="group" aria-label="Bahasa / Language"><button id="l-ms" aria-pressed="true">BM</button><button id="l-en" aria-pressed="false">EN</button></div><a href="https://juita-eiysah.github.io/little-lull/" data-en="Play now">Main sekarang</a></nav>
+
+<style>
+#top{position:relative;min-height:100svh;display:grid;align-items:end;padding-bottom:clamp(36px,7vh,80px);color:var(--milk);overflow:hidden;background:var(--night)}
+#top video,#end video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#top::after{content:"";position:absolute;inset:0;background:linear-gradient(#232a5c00 34%,#1b2150d9 86%)}
+#top .in{position:relative;z-index:1;width:100%;display:grid;gap:18px;justify-items:start}
+#top .logo{width:min(300px,56vw)}#top h1{font-size:clamp(38px,6.4vw,68px)}#top p{max-width:32ch;font-size:19px}#top .r{display:flex;flex-wrap:wrap;gap:6px 14px}
+@media(min-aspect-ratio:11/10){#top video{left:0;width:132%;max-width:none}#top::after{background:linear-gradient(90deg,#1b2150e0,#1b215099 26%,#1b215000 52%)}}
+</style>
+<section id="top"><video id="hero" muted loop playsinline aria-hidden="true" poster="m/bot.jpg"></video>
+<div class="in"><img class="logo" src="m/logo.webp" alt="Little Lull" width="900" height="588"><h1 data-en="Long day?">Penat hari ni?</h1><p data-en="Little Lull is a small island for resting. Here is how it works. It takes two minutes.">Little Lull ialah pulau kecil untuk berehat. Ni cara mainnya, dua minit je.</p>
+<div class="r"><a class="go" href="#mula" data-en="Show me how">Tunjuk caranya</a><a class="ln" href="https://juita-eiysah.github.io/little-lull/" data-en="Go straight in">Terus masuk</a></div></div></section>
+
+<style>
+#mula{background:var(--dawn)}#mula .in{display:grid;gap:36px}
+#mula ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}#mula li{display:grid;gap:14px;align-content:start}
+.clip{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;background:#2b3a5c}
+#mula li p{max-width:34ch}#mula .day{object-position:50% 0;background:var(--sea)}
+@media(max-width:720px){#mula ol{grid-template-columns:minmax(0,1fr);gap:34px}.clip{aspect-ratio:1/1}}
+</style>
+<section id="mula"><div class="in"><h2 data-en="You arrive by boat">Awak sampai naik bot</h2>
+<ol><li><video class="clip" data-v="botp" style="object-position:50% 62%"></video><h3 data-en="Press Come in">Tekan Come in</h3><p data-en="A short boat ride brings you over. Too tired to choose? Sit by the sea first. The three quiet pictures on the front page open right away.">Bot bawa awak ke pulau. Penat sangat? Duduk tepi laut dulu. Tiga gambar kat muka depan terus boleh ditekan.</p></li>
+<li><video class="clip" data-v="bilik"></video><h3 data-en="Say who you are">Beritahu siapa awak</h3><p data-en="Pick a name, then your hair and clothes. You can change it all later under Me.">Isi nama, pilih rambut dan baju. Nanti boleh tukar bila-bila kat Me.</p></li>
+<li><img class="clip day" src="m/ui-day.webp" loading="lazy" alt="Aina: How was your day? Tiring, Heavy, Good"><h3 data-en="Tell a neighbour about your day">Jiran tanya hari awak</h3><p data-en="Tiring takes you to the sea. Heavy lets you write it down and float it away. Good, and she shows you around.">Tiring bawa awak ke laut. Heavy bagi awak tulis apa yang berat, lepas tu hanyutkan. Good, dia ajak pusing pulau.</p></li></ol></div></section>
+
+<style>
+#ikon{background:var(--sea)}#ikon .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:clamp(28px,6vw,90px);align-items:center}
+#ikon .t{display:grid;gap:20px}#ikon .t>p{max-width:44ch}
+#tell{background:var(--milk);border-radius:24px;padding:20px 22px;display:grid;gap:4px;min-height:132px;align-content:center}#tell b{font-size:22px;font-weight:600}#tell small{font-size:15px;color:#6b5b7e}
+#ges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}#ges li{display:grid;gap:4px;align-content:start;font-size:15px;line-height:1.4}#ges svg{width:54px;height:54px}
+#ph{position:relative;width:100%;max-width:390px;margin:0 auto;border-radius:44px;padding:10px;background:var(--ink)}#ph div{position:relative;border-radius:34px;overflow:hidden}#ph img{width:100%;aspect-ratio:390/760}
+#ph button{position:absolute;border:0;padding:0;border-radius:14px;background:#fffaf000;cursor:pointer;animation:gl 2.8s ease-in-out infinite}#ph button.done{animation:none}#ph button[aria-pressed=true]{animation:none;box-shadow:0 0 0 3px #f0a53a;background:#fffaf066}@keyframes gl{50%{background:#fffaf07a}}
+#ph .note{position:absolute;overflow:visible;border-radius:20px;left:4%;right:4%;bottom:2.4%;background:var(--milk);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;box-shadow:0 8px 24px #2b254040}#ph .note.up{bottom:auto;top:20%}#ph .note button{position:static;flex:none;height:46px;padding:0 20px;background:var(--ink);color:var(--milk);font:600 16px Fig,sans-serif;animation:none}
+@media(max-width:860px){#ikon .in{grid-template-columns:minmax(0,1fr)}#ikon .w{display:contents}#tell{position:sticky;top:70px;z-index:2;min-height:112px;box-shadow:0 10px 26px #2b254033}#tell.sub{position:static}}
+</style>
+<section id="ikon"><div class="in"><div class="t"><h2 data-en="Try the pictures. Nothing breaks.">Cuba tekan. Tak ada yang rosak.</h2><p data-en="This is the real screen. Tap anything that glows, and it tells you what it does.">Ni skrin sebenar dalam game. Tekan mana-mana yang bercahaya, dia akan cakap fungsinya.</p>
+<ul id="ges"><li><svg viewBox="0 0 54 54" fill="none" stroke="#33264a" stroke-width="3" stroke-linecap="round"><circle cx="27" cy="27" r="7" fill="#fffaf0"/><path d="M27 9v5M27 40v5M9 27h5M40 27h5"/></svg><span data-en="Tap the grass to walk there">Tekan rumput untuk berjalan</span></li><li><svg viewBox="0 0 54 54" fill="none" stroke="#33264a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="27" r="7" fill="#fffaf0"/><path d="M31 27h15M40 21l6 6-6 6"/></svg><span data-en="Slide on the sea to look around">Leret atas laut untuk pusing pandangan</span></li><li><svg viewBox="0 0 54 54" fill="none" stroke="#33264a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="33" r="6" fill="#fffaf0"/><circle cx="33" cy="21" r="6" fill="#fffaf0"/><path d="M13 41l-5 5M8 40v6h6M41 13l5-5M46 14V8h-6"/></svg><span data-en="Two fingers to come closer">Dua jari untuk dekatkan</span></li></ul></div>
+<div class="w"><div id="tell" aria-live="polite"><b id="tn">Mula dengan Rest</b><span id="tx">Butang gelap kat bawah tu paling penting. Cuba tekan.</span><small id="tc"></small></div><br>
+<div id="ph"><div><img id="scr" src="m/ui-main.webp" alt="Skrin Little Lull dengan ikon atas, ikon bawah, Rest dan Build"><span id="hot"></span></div></div></div></div></section>
+
+<style>
+#rehat{background:var(--dusk);color:var(--milk)}#rehat .in{display:grid;gap:34px}#rehat .h{display:grid;gap:14px}#rehat .h p{max-width:52ch}
+#rl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}#rl figure{margin:0;display:grid;gap:10px;align-content:start}#rl video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:#2b2f57}#rl figure:nth-child(1),#rl figure:nth-child(2){grid-column:span 2}#rl figure:nth-child(1) video,#rl figure:nth-child(2) video{aspect-ratio:4/3}
+#rl b{font-weight:600;font-size:18px;line-height:1.25}#rl span{font-size:15px;line-height:1.4;color:#e4def2}
+@media(max-width:720px){#rl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="rehat"><div class="in"><div class="h"><h2 data-en="Press Rest when the day is heavy">Tekan Rest bila hari terasa berat</h2><p data-en="There are 29 places in there. You do not need to finish any of them. These are a good start.">Ada 29 tempat dalam tu. Tak ada yang perlu dihabiskan. Mula dengan yang ni pun dah cukup.</p></div><div id="rl"></div></div></section>
+
+<style>
+#bina{background:var(--dawn)}#bina .in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}#bina video{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:30px}
+#bina .t{display:grid;gap:24px}#bina ol{margin:0;padding:0;list-style:none;display:grid}#bina li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:2px solid #33264a26}#bina li:last-child{border-bottom:2px solid #33264a26}#bina svg{width:46px;height:46px}
+@media(max-width:760px){#bina .in{grid-template-columns:minmax(0,1fr)}#bina video{aspect-ratio:1/1}}
+</style>
+<section id="bina"><div class="in"><video data-v="bina"></video><div class="t"><h2 data-en="Build, if your hands want to">Bina, kalau tangan rasa nak buat sesuatu</h2>
+<ol><li><svg viewBox="0 0 46 46"><path d="M7 21 23 8l16 13v17H7z" fill="#fffaf0"/><path d="M3 22 23 5l20 17" fill="none" stroke="#e8705c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 38V27h8v11z" fill="#b98662"/></svg><span data-en="Press Build, and choose a tab: Land, Trees, Flowers, Garden or Home.">Tekan Build, pilih tab: Land, Trees, Flowers, Garden atau Home.</span></li>
+<li><svg viewBox="0 0 46 46"><path d="M23 40V24" stroke="#5f9f62" stroke-width="4" stroke-linecap="round"/><g fill="#fffaf0"><circle cx="23" cy="9" r="6"/><circle cx="31" cy="15" r="6"/><circle cx="28" cy="24" r="6"/><circle cx="18" cy="24" r="6"/><circle cx="15" cy="15" r="6"/></g><circle cx="23" cy="17" r="5" fill="#ffc33d"/></svg><span data-en="Pick something, then tap empty grass. There it is.">Pilih satu barang, lepas tu tekan rumput kosong. Terus jadi.</span></li>
+<li><svg viewBox="0 0 46 46" fill="none" stroke="#33264a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9 7 18l10 9M8 18h18a11 11 0 0 1 0 22h-6"/></svg><span data-en="Wrong spot? The curved arrow at the top takes it back.">Salah letak? Anak panah melengkung kat atas akan batalkan.</span></li>
+<li><svg viewBox="0 0 46 46"><rect x="9" y="5" width="28" height="36" rx="3" fill="#b98662"/><rect x="14" y="10" width="18" height="12" rx="2" fill="#ffe3a8"/><circle cx="32" cy="27" r="2.500" fill="#33264a"/></svg><span data-en="Tap your house: Go inside to come in, Style house to repaint it.">Tekan rumah awak: Go inside untuk masuk, Style house untuk tukar warna.</span></li></ol></div></div></section>
+
+<style>
+#kejut{background:var(--night);color:var(--milk)}#kejut .in{display:grid;gap:34px}#kejut .h{display:grid;gap:14px}#kejut .h p{max-width:54ch}
+#kl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}#kl figure{margin:0;display:grid;gap:10px;align-content:start}#kl video{width:100%;aspect-ratio:9/15;object-fit:cover;border-radius:20px;background:#1a2050}#kl b{font-weight:600;line-height:1.3;font-size:16px}
+@media(max-width:820px){#kl{grid-template-columns:repeat(6,minmax(0,1fr))}#kl figure{grid-column:span 2}#kl figure:nth-child(-n+2){grid-column:span 3}#kl figure:nth-child(-n+2) video{aspect-ratio:1/1}#kl b{font-size:15px}}
+</style>
+<section id="kejut"><div class="in"><div class="h"><h2 data-en="Some things just happen">Ada benda jadi sendiri</h2><p data-en="Stay a while without doing anything. A neighbour may wave you over, rain may start, or a festival may arrive on its own day. There is no button for it.">Duduk je dulu, tak payah buat apa-apa. Kadang jiran panggil, kadang hujan turun, kadang perayaan sampai ikut tarikhnya. Tak ada butang untuk ni.</p></div><div id="kl"></div></div></section>
+
+<style>
+#simpan{background:var(--sea)}#simpan .in{display:grid;gap:36px}#simpan .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}#simpan .g>div{display:grid;gap:10px;align-content:start}#simpan ol{margin:0;padding-left:1.2em;display:grid;gap:6px}#simpan img{width:84px;height:84px;border-radius:20px}#simpan .n{background:var(--milk);border-radius:20px;padding:16px 20px;max-width:70ch}
+@media(max-width:820px){#simpan .g{grid-template-columns:minmax(0,1fr);gap:34px}}
+</style>
+<section id="simpan"><div class="in"><h2 data-en="Keep your island safe">Simpan pulau awak</h2><div class="g">
+<div><h3 data-en="Keep a copy">Simpan satu salinan</h3><p data-en="Your island lives in your own browser. Press the down arrow at the top, then Save to a file. On a new phone, use Open a saved file.">Pulau awak tinggal dalam browser awak sendiri. Tekan anak panah ke bawah kat atas, pilih Save to a file. Kat telefon baru, guna Open a saved file.</p></div>
+<div><h3 data-en="Android home screen">Skrin utama Android</h3><ol><li data-en="Open the game in Chrome">Buka game dalam Chrome</li><li data-en="Press the three dots">Tekan tiga titik</li><li data-en="Choose Add to Home screen">Pilih Add to Home screen</li></ol></div>
+<div><h3 data-en="iPhone home screen">Skrin utama iPhone</h3><ol><li data-en="Save your island to a file first">Simpan pulau ke fail dulu</li><li data-en="In Safari, press Share, then Add to Home Screen">Dalam Safari, tekan Share, pilih Add to Home Screen</li><li data-en="Open it, then Open a saved file">Buka dari ikon, pilih Open a saved file</li></ol></div></div>
+<p class="n" data-en="On an iPhone, the home screen keeps its own separate island. That is why the file matters.">Kat iPhone, app di skrin utama simpan pulau yang berasingan. Sebab tu fail tu penting.</p></div></section>
+
+<style>
+#end{position:relative;min-height:92svh;display:grid;align-items:center;text-align:center;color:var(--milk);overflow:hidden;background:#141a44}#end::after{content:"";position:absolute;inset:0;background:#141a4499}#end .in{position:relative;z-index:1;display:grid;gap:20px;justify-items:center}#end p{max-width:36ch;font-size:19px}
+footer{background:#141a44;color:#cfcbe6;padding:22px max(5vw,18px) 34px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:15px}
+</style>
+<section id="end"><video data-v="tanglung"></video><div class="in"><h2 data-en="That is all you need to know">Tu je yang perlu tahu</h2><p data-en="There is no score and nothing to win. Free, no download, no sign-up.">Tak ada markah, tak ada menang kalah. Percuma, tak payah download atau daftar.</p><a class="go" href="https://juita-eiysah.github.io/little-lull/" data-en="Go to the island">Masuk ke pulau</a></div></section>
+<footer><span>Little Lull</span><a href="https://juita-eiysah.github.io/" data-en="More from the maker">Karya lain dari pembuat game ni</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),GAME='https://juita-eiysah.github.io/little-lull/';let L='ms',sel='',view='main';const seen=new Set();
+const REST=[['laut','By the sea','Duduk, dengar ombak','Sit and listen to the waves'],['kelip','Firefly river','Naik bot perlahan waktu malam','A slow boat at night'],['lepas','Let it go','Tulis apa yang berat, lipat jadi bot kertas','Write what is heavy, fold it into a boat'],['awan','Do nothing','Baring, tengok awan jadi bentuk','Lie down while clouds take shape'],['kucing','A hug','Peluk siapa-siapa yang dekat','Hold whoever is close by'],['selam','Map, then dive','Berenang dengan ikan','Swim with the fish']];
+const KEJ=[['kahwin','Jiran kahwin','A wedding by the water'],['penyu','Penyu menetas waktu malam','Turtles hatch at night'],['wayang','Wayang kulit','Shadow puppets'],['hujan','Hujan, dan teh panas','Rain, and hot tea'],['singa','Tarian singa','A lion dance']];
+/* name, x, y, width, height on a 390 by 760 screen, Malay, English */
+const HOT=[['Me',6,52,38,44,'Tukar nama, rambut dan baju awak.','Change your name, hair and clothes.'],['Neighbours',44,52,38,44,'Semua jiran dan haiwan yang awak dah jumpa.','Everyone you have met, and all the animals.'],['Time',82,52,71,44,'Pagi, senja atau malam. Auto biar hari berjalan sendiri.','Morning, sunset or night. Auto lets the day pass by itself.'],['Weather',153,52,38,44,'Hujan, salji atau cerah. Musim pun kat sini.','Rain, snow or clear sky. The seasons too.'],['Sound',191,52,38,44,'Senyapkan atau hidupkan bunyi.','Turn the sound off or on.'],['Save',229,52,38,44,'Simpan salinan pulau, supaya tak hilang.','Keep a copy, so your island is never lost.'],
+['Basket',12,636,40,44,'Makanan, hadiah dan barang yang awak kutip.','Food, gifts and things you picked up.'],['Arrange',52,636,40,44,'Alih banyak barang serentak, atau simpan susun atur.','Move many things at once, or keep a layout.'],['Map',92,636,40,44,'Naik bot ke pulau lain, menyelam, atau naik belon.','Sail to other islands, dive, or take the balloon.'],['Night sky',132,636,40,44,'Duduk, dongak, dan sambung bintang.','Sit down, look up, and join the stars.'],['Special days',172,636,40,44,'Hari jadi, perayaan dan pasar malam.','Birthdays, festivals and night markets.'],['Journal',212,636,40,44,'Perasaan awak, benda baik, dan surat dari jiran.','How you feel, good things, and letters.'],['Photo',252,636,40,44,'Ambil gambar.','Take a picture.'],
+['Rest',12,688,212,56,'Semua tempat untuk berehat, dalam satu skrin. Tekan Balik untuk sambung.','Every place to rest, on one screen. Press Back to go on.'],['Build',232,688,146,56,'Barang untuk bina pulau. Ikon paling kiri akan tutup menu ni semula.','Things to build with. The first icon on the left closes it again.']];
+const t=(a,b)=>L=='ms'?a:b;
+function tell(){const h=HOT.find(q=>q[0]==sel);$('tn').textContent=h?h[0]:t('Mula dengan Rest','Start with Rest');$('tx').textContent=h?t(h[5],h[6]):t('Butang gelap kat bawah tu paling penting. Cuba tekan.','The dark button at the bottom matters most. Try it.');const n=seen.size;$('tc').textContent=n?n==HOT.length?t('Dah jumpa semua!','That was all of them!'):t(n+' daripada '+HOT.length+' dah dicuba',n+' of '+HOT.length+' tried'):''}
+function hot(){const b=$('hot');b.replaceChildren();if(view!='main'){const k=document.createElement('button');k.id='back';k.textContent=t('Balik','Back');k.onclick=()=>show('main');const n=document.createElement('div'),p=document.createElement('span'),h=HOT.find(q=>q[0]==sel);n.className='note'+(view=='build'?' up':'');p.textContent=view=='rest'?t('Sekali tekan, terus sampai.','One tap, and you are there.'):t('Pilih satu, lepas tu tekan rumput.','Pick one, then tap the grass.');n.append(p,k);b.append(n);return}
+ HOT.forEach(([n,x,y,w,h])=>{const k=document.createElement('button');k.id='h-'+n.replace(/\W/g,'');k.setAttribute('aria-label',n);k.setAttribute('aria-pressed',n==sel);if(seen.has(n))k.className='done';Object.assign(k.style,{left:x/3.9+'%',top:y/7.6+'%',width:w/3.9+'%',height:h/7.6+'%'});k.onclick=()=>{sel=n;seen.add(n);tell();n=='Rest'?show('rest'):n=='Build'?show('build'):(hot(),$(k.id).focus({preventScroll:true}))};b.append(k)})}
+function show(v){view=v;$('tell').classList.toggle('sub',v!='main');$('scr').src='m/ui-'+v+'.webp';hot();const f=$('back')||$('h-'+sel.replace(/\W/g,''));f&&f.focus({preventScroll:true})}
+const fig=(l)=>l.map(([v,a,b,c])=>{const f=document.createElement('figure'),d=document.createElement('video'),h=document.createElement('b');d.dataset.v=v;f.append(d,h);if(c!==undefined){h.textContent=a;const s=document.createElement('span');s.textContent=t(b,c);f.append(s)}else h.textContent=t(a,b);return f});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,io=new IntersectionObserver(l=>l.forEach(({target:v,isIntersecting:on})=>{if(!on)return v.pause();if(!v.src)v.src='m/'+v.dataset.v+'.mp4';v.play().catch(()=>{})}),{rootMargin:'120px'});
+function wire(r){r.querySelectorAll('video[data-v]').forEach(v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';v.poster='m/'+v.dataset.v+'.jpg';still||io.observe(v)})}
+function lists(){$('rl').replaceChildren(...fig(REST));$('kl').replaceChildren(...fig(KEJ));wire($('rl'));wire($('kl'))}
+const en=[...document.querySelectorAll('[data-en]')];en.forEach(e=>e.dataset.ms=e.textContent);
+function lang(l){L=l;document.documentElement.lang=l;en.forEach(e=>e.textContent=e.dataset[l]);$('l-ms').setAttribute('aria-pressed',l=='ms');$('l-en').setAttribute('aria-pressed',l=='en');try{localStorage.setItem('ll-lang',l)}catch(e){}lists();tell();hot()}
+$('l-ms').onclick=()=>lang('ms');$('l-en').onclick=()=>lang('en');
+let s='ms';try{s=localStorage.getItem('ll-lang')||s}catch(e){}
+wire(document.querySelector('#mula'));wire(document.querySelector('#bina'));wire(document.querySelector('#end'));lang(s=='en'?'en':'ms');
+const H=$('hero'),tall=innerHeight>innerWidth;H.poster='m/'+(tall?'botp':'bot')+'.jpg';if(!still){H.src='m/'+(tall?'botp':'bot')+'.mp4';H.play().catch(()=>{})}
+}
+</script>
+</body>
+</html>
