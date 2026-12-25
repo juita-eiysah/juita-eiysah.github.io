@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Little Lull</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#8fcfca"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Little Lull">
 <meta name="description" content="A soft place for a heavy day. Sit by the sea, drift among fireflies, let a worry sail away. Free, in your browser.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Little Lull"><meta property="og:title" content="Little Lull"><meta property="og:description" content="A soft place for a heavy day. Sit by the sea, drift among fireflies, let a worry sail away.">
 <meta property="og:url" content="https://juita-eiysah.github.io/little-lull/"><meta property="og:image" content="https://juita-eiysah.github.io/little-lull/cover.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Little Lull: a small island at sunrise, with a cat sitting on the letters"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://juita-eiysah.github.io/little-lull/cover.jpg">
@@ -4655,7 +4656,7 @@ if(!S.ev.f)S.ev={...S.ev,f:dayKey()};
 const BEFORE=KEY+'-before';let keepBusy=false,keepNew=null;
 const hasBefore=()=>{try{return !!localStorage.getItem(BEFORE)}catch(e){return false}};
 function drawKeep(){$('bag').innerHTML=keepNew?`<p>Open ${plain(keepNew.d.name)}?</p><small>${keepNew.when?'Saved: '+plain(keepNew.when)+'. ':''}It takes the place of the island you have now. You can bring this one back from here afterwards.</small><button class="wide" data-kp="yes">Open it</button><button class="wide" data-kp="no">Keep what I have</button>`
- :`<p>Keep your island safe</p><small>Your island lives in this browser. Save it to a file now and then, so a new phone or a cleared browser cannot lose it. Letters, journal and photos come along, so keep the file somewhere private.</small><button class="wide" data-kp="save">Save to a file</button><button class="wide" data-kp="open">Open a saved file</button>${hasBefore()?'<button class="wide" data-kp="back">Bring back the island from before</button>':''}<p>${inside?'This room':'This island'}</p><button class="wide" data-kp="over">Start over</button>`}
+ :`<p>Keep your island safe</p><small>Your island lives in this browser. Save it to a file now and then, so it is never lost. Letters and photos come along, so keep that file private.</small><button class="wide" data-kp="save">Save to a file</button><button class="wide" data-kp="open">Open a saved file</button>${hasBefore()?'<button class="wide" data-kp="back">Bring back the island from before</button>':''}${pinOk()?`<p>Like an app</p>${pinHow?`<small>${pinText()}</small>`:'<button class="wide" data-kp="pin">Put it on my home screen</button>'}`:''}<p>${inside?'This room':'This island'}</p><button class="wide" data-kp="over">Start over</button>`}
 const photosOf=d=>[...d.album,...Object.values(d.caps).flatMap(q=>q.p)].filter((q,i,l)=>l.findIndex(z=>z.i==q.i)==i);
 const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
 async function keepSave(){if(keepBusy)return;keepBusy=true;say('Packing your island');try{const pics={};let lost=0;for(const q of photosOf(S))try{const u=await picOf(q);if(!u)throw 0;const r=memory[q.i]||await(await fetch(u)).blob();if(!/^image\/jpeg/.test(r.type))throw 0;pics[q.i]=await toData(r)}catch(e){lost++}
@@ -4670,10 +4671,16 @@ async function keepSwap(d,pics){if(keepBusy)return;keepBusy=true;const was=JSON.
  for(const q of photosOf(d)){const u=pics[q.i];if(typeof u=='string'&&/^data:image\/jpeg;base64,/.test(u))try{const w=atob(u.slice(23)),n=new Uint8Array(w.length);for(let i=0;i<w.length;i++)n[i]=w.charCodeAt(i);const b=new Blob([n],{type:'image/jpeg'});await shelve('readwrite',s=>s.put(b,q.i))}catch(e){}}
  clearTimeout(saveT);S=d;if(cloud)await Promise.race([push(),new Promise(r=>setTimeout(r,4000))]);
  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}location.reload()}
-function keepClick(d){const k=d.kp;if(!k)return;pluck();if(k=='save')return keepSave();if(k=='open')return keepOpen();if(k=='over'){shutBag();return askOver()}if(k=='no'){keepNew=null;return drawKeep()}if(k=='yes'&&keepNew)return keepSwap(keepNew.d,keepNew.pics);
+function keepClick(d){const k=d.kp;if(!k)return;pluck();if(k=='pin')return pinGo();if(k=='save')return keepSave();if(k=='open')return keepOpen();if(k=='over'){shutBag();return askOver()}if(k=='no'){keepNew=null;return drawKeep()}if(k=='yes'&&keepNew)return keepSwap(keepNew.d,keepNew.pics);
  if(k=='back')try{const b=valid(JSON.parse(localStorage.getItem(BEFORE)));if(b){keepNew={d:b,when:'',pics:{}};drawKeep()}}catch(e){}}
 Object.assign(NEWBAG,{keep:drawKeep});Object.assign(NEWCLK,{keep:keepClick});Object.assign(BAGN,{keep:'Keep or start over'});
-$('reset').onclick=()=>{wake();if(!$('bag').hidden&&book2=='keep')return shutBag();keepNew=null;openBag('keep')};
+/* ---------- a place on the home screen ---------- */
+let pinAsk=null,pinHow=false;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pinAsk=e});addEventListener('appinstalled',()=>{pinAsk=null;say('There is a small cat on your home screen now')});
+const isApple=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1;
+const pinOk=()=>window.top===window&&/github\.io$/.test(location.hostname)&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone&&(!!pinAsk||navigator.maxTouchPoints>0);
+const pinText=()=>isApple()?'Tap the Share button of your browser, then Add to Home Screen. An iPhone keeps a separate island in there, so save yours to a file first, and open that file in the new one.':'Open the menu of your browser, the three dots, then Add to Home screen. Your island comes along.';
+async function pinGo(){if(pinAsk){const p=pinAsk;pinAsk=null;try{p.prompt();await p.userChoice}catch(e){}return drawKeep()}pinHow=true;const y=$('bag').scrollTop;drawKeep();$('bag').scrollTop=y}
+$('reset').onclick=()=>{wake();pinHow=false;if(!$('bag').hidden&&book2=='keep')return shutBag();keepNew=null;openBag('keep')};
 
 /* ---------- quiet when you look away. Only a sleep timer plays on, and then stops on time ---------- */
 let awayT=0,awayQ=false;
