@@ -31,6 +31,8 @@ img,video{display:block;max-width:none}button{font:600 16px/1.2 Fig,sans-serif;c
 #how{min-height:48px;padding:0 14px;background:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
 @media(min-aspect-ratio:1/1){#home img{width:min(330px,42svh)}#home video{object-position:50% 40%}#home .b{grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left}#home .r{display:flex;flex-direction:row-reverse;align-items:center;gap:18px}}
 
+@media(max-height:620px) and (max-aspect-ratio:1/1){#home video{object-position:50% 100%}#home .b{padding-bottom:8px;gap:8px}#home .r{gap:0}}
+
 #isle{background:linear-gradient(var(--sky) 14%,var(--sea) 52%)}
 #isle .c{position:absolute;top:0;bottom:0;left:50%;translate:-50%;width:min(100%,430px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:14px 12px max(14px,env(safe-area-inset-bottom));gap:8px}
 #isle .hd{display:flex;align-items:center;justify-content:space-between;padding-left:4px}#isle .hd span{font-weight:600;font-size:26px;letter-spacing:-.02em}
