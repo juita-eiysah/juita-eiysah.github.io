@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How to play Little Lull</title>
-<meta name="claude:search" content="How to play Little Lull, a cozy 3D island game for resting. Full-screen calm scenes, a real game screen whose icons can be tapped to learn what they do, six quiet places to look at, how to save, and a button into the game. Sunset sand, teal sea and night blue; low-poly art.">
+<meta name="claude:search" content="How to play Little Lull, a cozy 3D island game for resting. One screen that never scrolls: a sunset beach, then a small island with the game's own icons. Tapping an icon opens the calm scene behind it and says what it does. A button goes into the game.">
 <meta name="description" content="A small island for heavy days. See how it works, then go in.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a08aa8">
@@ -12,114 +12,102 @@
 <meta property="og:url" content="https://juita-eiysah.github.io/little-lull/how-to-play/"><meta property="og:image" content="https://juita-eiysah.github.io/little-lull/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="m/klee.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* the beach runs into the sea, the sea into the night, the night into the boat */
+/* one screen, like the game: the picture fills it, a small card at the bottom does the talking */
 @font-face{font-family:Klee;font-weight:600;src:url(m/klee.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fig;font-weight:500;src:url(m/f500.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fig;font-weight:600;src:url(m/f600.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--sand:#f3b36f;--sky:#85c9d9;--sea:#7fd3cd;--night:#282c59;--ink:#33264a;--milk:#fffaf0;--pad:max(6vw,22px)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--ink);font:500 17px/1.6 Fig,system-ui,sans-serif;overflow-x:clip}
-h1,h2,p,figure,ul,ol{margin:0;padding:0}ul{list-style:none}h1,h2{font-family:Klee,Fig,sans-serif;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(28px,3.6vw,42px)}img,video{display:block;max-width:100%;height:auto}p{text-wrap:pretty}
-.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 38px;border-radius:28px;background:var(--ink);color:var(--milk);font-weight:600;font-size:18px;text-decoration:none;transition:transform .25s}.go.l{background:var(--milk);color:var(--ink)}.go:active{transform:scale(.97)}
-.ln{min-height:48px;display:inline-flex;align-items:center;font-weight:600;color:inherit;text-underline-offset:5px;text-decoration-thickness:1.5px}
-.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+:root{color-scheme:light;--sand:#f3b36f;--sky:#85c9d9;--sea:#7fd3cd;--night:#282c59;--ink:#33264a;--milk:#fffaf0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{position:relative;height:100svh;min-height:520px;overflow-x:clip;background:var(--sea);color:var(--ink);font:500 16px/1.45 Fig,system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-family:Klee,Fig,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,46px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance}@media(max-width:400px){h1{font-size:7.1vw}}h2{font:600 18px/1.3 Fig,sans-serif}p{text-wrap:pretty}
+img,video{display:block;max-width:none}button{font:600 16px/1.2 Fig,sans-serif;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 38px;border-radius:28px;background:var(--ink);color:var(--milk);font-weight:600;font-size:18px;text-decoration:none;transition:transform .25s}.go:active{transform:scale(.97)}.go.s{min-height:44px;padding:0 22px;font-size:16px;border-radius:22px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--milk)}
+.v{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}.v.on{opacity:1;visibility:visible;transition:opacity .8s}
+.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-#top{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--sand)}
-#top .logo{position:absolute;left:50%;top:max(5vh,24px);translate:-50%;width:min(290px,60vw,40vh)}
-#top .b{position:absolute;left:0;right:0;bottom:0;padding:0 var(--pad) max(4vh,26px);display:grid;gap:14px;justify-items:center;text-align:center}
-#top h1{font-size:clamp(28px,3.6vw,46px)}#top .r{display:grid;justify-items:center;gap:2px}
-@media(min-aspect-ratio:1/1){#top .logo{width:min(330px,42vh)}#top .full{object-position:50% 40%}#top .b{grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left}#top .r{display:flex;flex-direction:row-reverse;gap:26px}}
+#home{background:var(--sand)}#home img{position:absolute;left:50%;top:max(5svh,22px);translate:-50%;width:min(290px,60vw,38svh);height:auto}
+#home .b{position:absolute;left:0;right:0;bottom:0;padding:0 max(5vw,20px) max(3.4svh,20px);display:grid;gap:12px;justify-items:center;text-align:center}#home .r{display:grid;justify-items:center;gap:4px}
+#how{min-height:48px;padding:0 14px;background:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+@media(min-aspect-ratio:1/1){#home img{width:min(330px,42svh)}#home video{object-position:50% 40%}#home .b{grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left}#home .r{display:flex;flex-direction:row-reverse;align-items:center;gap:18px}}
 
-#sand{position:relative;background:var(--sand);padding:clamp(70px,11vw,130px) var(--pad) clamp(150px,17vw,220px)}
-#sand p{font-family:Klee,Fig,sans-serif;font-weight:600;font-size:clamp(23px,2.7vw,34px);line-height:1.55;max-width:23em;margin:0 auto;text-align:center;text-wrap:balance}#sand p+p{margin-top:1.1em}
-#sand svg{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,9vw,130px)}
-#sand .f{animation:wash 7s ease-in-out infinite alternate}@keyframes wash{to{transform:translateY(-9px)}}
+#isle{background:linear-gradient(var(--sky) 14%,var(--sea) 52%)}
+#isle .c{position:absolute;top:0;bottom:0;left:50%;translate:-50%;width:min(100%,430px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:14px 12px max(14px,env(safe-area-inset-bottom));gap:8px}
+#isle .hd{display:flex;align-items:center;justify-content:space-between;padding-left:4px}#isle .hd span{font-weight:600;font-size:26px;letter-spacing:-.02em}
+.bar{position:relative}.bar img{height:auto}#top{width:265px;margin-left:-6px}#top img,#low img{width:100%}#low{width:280px;margin-left:-2px}
+.hot{position:absolute;padding:0;background:none;border-radius:22px}.hot::after,#land::after,.big::after{content:"";position:absolute;inset:4px;border-radius:20px;background:var(--milk);opacity:0;animation:gl 3.6s ease-in-out infinite;pointer-events:none}@keyframes gl{50%{opacity:.34}}.done::after{animation:none!important}
+.hot[aria-pressed=true]{box-shadow:inset 0 0 0 2.500px var(--ink)}
+#mid{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;justify-items:center}
+#land{position:relative;width:100%;height:100%;background:none;padding:0;display:grid;place-items:center}#land::after{inset:auto;width:46px;height:46px;border-radius:50%;left:50%;top:52%;margin:-23px}#land img{position:absolute;inset:0;margin:auto;width:min(100%,330px);height:100%;max-height:340px;object-fit:contain;animation:bob 7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}
+#two{display:grid;grid-template-columns:212fr 146fr;gap:8px}.big{position:relative;height:58px;border-radius:19px;background:var(--milk);font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px}.big img{height:32px;width:auto}#rest{background:var(--ink);color:var(--milk)}#rest::after{border-radius:16px;background:#a58bbd}
+#shelf{width:100%;height:auto}
+.card{width:100%;background:var(--milk);border-radius:20px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:88px}.card button,.sheet .x{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--milk)}
 
-#play{background:linear-gradient(var(--sky),var(--sea) 420px);padding-top:26px}
-#play .in{display:grid;grid-template-columns:minmax(0,1fr) min(440px,calc((100svh - 30px)*.513));gap:6vw;align-items:center;max-width:1080px;margin:0 auto;padding:0 0 0 var(--pad)}
-#play .t{display:grid;gap:18px}#play .t p{max-width:30em}
-#ges{display:grid;gap:8px}
-#scrn{position:relative;aspect-ratio:390/760;width:100%}
-#scrn img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000);mask:linear-gradient(90deg,#0000,#000 5%,#000 95%,#0000)}#scrn img:not(.on){opacity:0}
-#hot button{position:absolute;border:0;padding:0;border-radius:50%;background:none;cursor:pointer}#hot button::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;background:#fffaf0;opacity:.0;animation:gl 3.6s ease-in-out infinite}
-#hot button.w{border-radius:16px}#hot button.w::after{left:0;top:0;width:100%;height:100%;margin:0;border-radius:16px}@keyframes gl{50%{opacity:.42}}
-#hot button.done::after{animation:none}#hot button[aria-pressed=true]::after{animation:none;opacity:0;box-shadow:none}#hot button[aria-pressed=true]{box-shadow:0 0 0 2.500px var(--ink)}
-#card{position:absolute;left:4%;right:4%;top:15.5%;min-height:92px;background:var(--milk);border-radius:20px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;line-height:1.4;font-size:16px}#card b{display:block;font-weight:600;font-size:18px}
-#card.low{top:auto;bottom:.8%;left:2%;right:2%}#card button{flex:none;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--ink);color:var(--milk);font:600 16px Fig,sans-serif;cursor:pointer}
-@media(max-width:860px){#play .in{grid-template-columns:minmax(0,1fr);padding:0;gap:22px}#play .t{padding:0 var(--pad)}#scrn{max-width:440px;margin:0 auto}}
-
-#restt{background:var(--sea);padding:clamp(60px,9vw,110px) var(--pad) clamp(44px,6vw,72px)}#restt div{max-width:980px;margin:0 auto;display:grid;gap:12px}
-#rest{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--sea)}
-#rest .full{opacity:0;transition:opacity 1.1s}#rest .full.on{opacity:1}
-#pick{position:absolute;left:50%;translate:-50%;bottom:max(2.6vh,16px);width:min(560px,calc(100% - 28px));background:var(--milk);border-radius:26px;padding:18px 14px 14px}
-#pick p{text-align:center;padding:0 8px 14px;min-height:42px}#pick div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#pick button{min-height:48px;border:0;border-radius:15px;background:none;color:var(--ink);font:600 15.500px/1.2 Fig,sans-serif;cursor:pointer;transition:background .3s}#pick button:hover{background:#33264a12}#pick button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
-
-@media(min-aspect-ratio:1/1){#pick{left:auto;translate:none;right:3vw;bottom:3vw;width:min(440px,40vw)}}
-#own{background:var(--night);color:var(--milk);padding-top:clamp(80px,11vw,140px)}
-#own .h,#keep .in{max-width:980px;margin:0 auto;display:grid;gap:14px}#own .h{padding:0 var(--pad)}#own .h p{max-width:34em}
-#three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,26px);max-width:980px;margin:36px auto 0;padding:0 var(--pad)}#three video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:clamp(14px,2vw,24px)}#three figcaption{font-size:15px;line-height:1.35;padding-top:10px}
-#keep{background:var(--night);color:var(--milk);padding:clamp(80px,11vw,140px) var(--pad) 60px}#keep details{border-top:1px solid #fffaf040}#keep details:last-child{border-bottom:1px solid #fffaf040}
-#keep summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:18px;cursor:pointer;list-style:none}#keep summary::-webkit-details-marker{display:none}#keep summary::after{content:"";width:9px;height:9px;margin:0 6px;border:solid;border-width:0 2px 2px 0;rotate:45deg;transition:rotate .3s}#keep details[open] summary::after{rotate:225deg}
-#keep details>*:not(summary){padding-bottom:22px;max-width:38em}#keep ol{padding-left:1.2em}#keep .q{margin-top:16px}
-
-#end{position:relative;height:100svh;min-height:600px;overflow:hidden;color:var(--milk);background:var(--night)}#end::before{content:"";position:absolute;z-index:1;top:0;left:0;right:0;height:22%;background:linear-gradient(var(--night),#282c5900)}
-#end .in{position:absolute;z-index:2;left:0;right:0;top:13vh;padding:0 var(--pad);display:grid;gap:22px;justify-items:center;text-align:center}
-footer{background:var(--night);color:#d8d4ea;padding:18px var(--pad) 30px;display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:space-between;align-items:center;font-size:15px}
+#scene{background:var(--night)}#scene video{opacity:0;transition:opacity 1s}#scene video.on{opacity:1}
+.sheet{position:absolute;left:50%;translate:-50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));background:var(--milk);border-radius:26px;padding:16px}
+.sheet .t{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
+#opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px -4px -4px}#opts button{min-height:46px;border-radius:15px;background:none;font-size:15px;transition:background .3s}#opts button:hover{background:#33264a12}#opts button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+@media(min-aspect-ratio:1/1){.sheet{left:auto;translate:none;right:3vw;bottom:3vw}}
+@media(min-aspect-ratio:1/1) and (min-width:900px){#isle .c{width:480px}#land img{width:480px;max-height:430px}}
 #dark{position:fixed;inset:0;z-index:9;background:var(--night);opacity:0;pointer-events:none;transition:opacity .7s}#dark.on{opacity:1}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<section id="top"><video class="full" data-s="sea"></video><img class="logo" src="m/logo.webp" alt="Little Lull" width="900" height="588">
-<div class="b"><h1>Long day? Come sit down.</h1><div class="r"><a class="go" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a><a class="ln" href="#sand">How it works</a></div></div></section>
+<main>
+<section class="v on" id="home"><video data-s="sea"></video><img src="m/logo.webp" alt="Little Lull" width="900" height="588">
+<div class="b"><h1>Long day? Come sit down.</h1><div class="r"><a class="go" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a><button id="how">How it works</button></div></div></section>
 
-<section id="sand"><p>You come over by boat. You say your name, and a neighbour asks how your day was.</p><p>You can tell her it was heavy.</p>
-<svg viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path class="f" fill="#fffaf0" d="M0 46C150 8 270 24 420 48S720 92 880 52 1100 14 1200 38V140H0Z"/><path fill="#85c9d9" d="M0 66C150 28 270 44 420 66S720 108 880 70 1100 34 1200 58V140H0Z"/></svg></section>
+<section class="v" id="isle"><div class="c">
+<div class="hd"><span>Little Lull</span><a class="go s" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a></div>
+<div class="bar" id="top"><img src="m/top.webp" alt="" width="530" height="80"></div>
+<div id="mid"><div class="card"><div aria-live="polite"><h2 id="ct"></h2><p id="cp"></p></div><button id="cb" hidden>Back</button></div><button id="land" aria-label="The island"><img src="m/island.webp" alt=""></button></div>
+<div class="bar" id="low"><img src="m/low.webp" alt="" width="560" height="72"></div>
+<div id="two"><button class="big" id="rest"><img src="m/i-rest.webp" alt="">Rest</button><button class="big" id="build"><img src="m/i-build.webp" alt="">Build</button></div>
+<img id="shelf" src="m/shelf.webp" alt="Things to build with, in tabs: Land, Trees, Flowers, Garden, Home" width="732" height="320" hidden>
+</div></section>
 
-<section id="play"><div class="in"><div class="t"><h2>Tap around. Nothing breaks.</h2><ul id="ges"><li>Tap the grass to walk there.</li><li>Slide on the sea to look around.</li><li>Use two fingers to come closer.</li></ul></div>
-<div id="scrn"><img id="s-main" class="on" src="m/ui-main.webp" alt="The Little Lull screen: small icons at the top and bottom, and two buttons, Rest and Build"><img id="s-rest" src="m/ui-rest.webp" alt="" loading="lazy"><img id="s-build" src="m/ui-build.webp" alt="" loading="lazy"><div id="hot"></div><div id="card"><span id="ct" aria-live="polite"></span><button id="bk" hidden>Back</button></div></div></div></section>
-
-<section id="restt"><div><h2>Rest is where the quiet places are</h2><p>There are 29 of them. You never have to finish any.</p></div></section>
-<section id="rest"><div id="sc"></div><div id="pick"><p id="pt" aria-live="polite"></p><div id="pb" role="group" aria-label="Quiet places"></div></div></section>
-
-<section id="own"><div class="h"><h2>Some things happen on their own</h2><p>Stay a while and do nothing. A neighbour might wave you over, or rain might start. Festivals come on their real days.</p></div>
-<div id="three"><figure><video data-s="turtles" data-one></video><figcaption>Turtles hatching</figcaption></figure><figure><video data-s="puppets" data-one></video><figcaption>Shadow puppets</figcaption></figure><figure><video data-s="wedding" data-one></video><figcaption>A wedding</figcaption></figure></div></section>
-
-<section id="keep"><div class="in"><h2>Keep your island</h2><p>It lives in your own browser, and stays until you clear it.</p><div class="q">
-<details><summary>Save a copy</summary><p>Press the down arrow at the top of the game, then Save to a file. On another phone, choose Open a saved file.</p></details>
-<details><summary>Put it on an Android home screen</summary><p>Open the game in Chrome, press the three dots, then Add to Home screen.</p></details>
-<details><summary>Put it on an iPhone home screen</summary><p>Save your island to a file first, because the home screen keeps a separate one. In Safari, press Share, then Add to Home Screen. Open it from there and choose Open a saved file.</p></details></div></div></section>
-
-<section id="end"><video class="full" data-s="boat"></video><div class="in"><h2>The boat is ready when you are</h2><a class="go l" data-go href="https://juita-eiysah.github.io/little-lull/">Go to the island</a></div></section>
-<footer><span>Free. Nothing to download or sign up for.</span><a class="ln" href="https://juita-eiysah.github.io/">More from the maker</a></footer>
+<section class="v" id="scene"><div id="vs"></div><div class="sheet"><div class="t"><div aria-live="polite"><h2 id="st"></h2><p id="sp"></p></div><button class="x" id="sb">Back</button></div><div id="opts" role="group" aria-label="Choose"></div></div></section>
+</main>
 <div id="dark"></div>
 
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p)=>Object.assign(document.createElement(t),p||{}),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-aspect-ratio:1/1)');
 /* phones get the tall film, computers the wide one */
-const file=v=>'v/'+v.dataset.s+('one' in v.dataset?'':wide.matches?'-w':'-p');
-const near=new Set(),run=v=>{if(still)return;if(near.has(v)&&!v.dataset.off){const f=file(v)+'.mp4';if(v.getAttribute('src')!=f)v.src=f;v.play().catch(()=>{})}else v.pause()};
-const io=new IntersectionObserver(l=>l.forEach(e=>{e.isIntersecting?near.add(e.target):near.delete(e.target);run(e.target)}),{rootMargin:'150px'});
-const wire=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';v.poster=file(v)+'.jpg';io.observe(v)};
+const file=v=>'v/'+v.dataset.s+(wide.matches?'-w':'-p');
+const mk=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';return v};
+const run=(v,on)=>{if(!on)return v.pause();v.poster=file(v)+'.jpg';if(still)return;const f=file(v)+'.mp4';if(v.getAttribute('src')!=f)v.src=f;v.play().catch(()=>{})};
+const sea=mk(document.querySelector('#home video')),films={};
+const film=s=>films[s]||(films[s]=mk(el('video')),films[s].dataset.s=s,$('vs').append(films[s]),films[s]);
 
-const REST=[['river','Firefly river','A slow boat ride at night.'],['paper','Let it go','Write what is heavy, fold it into a boat, and let it float away.'],['clouds','Do nothing','Lie down and watch the clouds turn into things.'],['hug','A hug','Hold whoever is close by.'],['stars','Night sky','Look up and join the stars. This one is the moon icon.'],['dive','Dive','Swim with the fish. Open the map, then choose the dive.']];
-REST.forEach(([s,n])=>{const v=el('video',{className:'full'});v.dataset.s=s;v.dataset.off=1;$('sc').append(v);wire(v);const b=el('button',{textContent:n});b.onclick=()=>pick(s);b.dataset.k=s;$('pb').append(b)});
-function pick(s){for(const v of $('sc').children){const on=v.dataset.s==s;v.classList.toggle('on',on);if(on)delete v.dataset.off;else v.dataset.off=1;run(v)}for(const b of $('pb').children)b.setAttribute('aria-pressed',b.dataset.k==s);$('pt').textContent=REST.find(q=>q[0]==s)[2]}
-pick('river');document.querySelectorAll('section>video,#three video').forEach(wire);
-wide.addEventListener('change',()=>document.querySelectorAll('video').forEach(v=>{v.poster=file(v)+'.jpg';run(v)}));
+/* what each icon opens: title, then [film, name, words] */
+const SC={rest:['Rest',[['river','Firefly river','A slow boat ride at night.'],['paper','Let it go','Write what is heavy. It floats away as a paper boat.'],['clouds','Do nothing','Lie down and watch the clouds turn into things.'],['sea','By the sea','Sit and listen to the waves.'],['hug','A hug','Hold whoever is close by.'],[0,'And more','29 quiet places in all. You never have to finish any.']]],
+sky:['Night sky',[['stars','','Sit down, look up, and join the stars.']]],map:['Map',[['dive','','Sail to other islands, take the balloon, or dive with the fish.']]],
+days:['Special days',[['turtles','Turtles','Some nights, they hatch on their own.'],['puppets','Puppets','Your neighbours come over for a shadow play.'],['wedding','A wedding','Somebody gets married. You are invited.']]],
+save:['Save',[['boat','A copy','Your island lives in this browser. Save to a file keeps a copy.'],['boat','Android','In Chrome, press the three dots, then Add to Home screen.'],['boat','iPhone','Save to a file first. In Safari, press Share, Add to Home Screen, then Open a saved file.']]]};
+/* name, x, width, words, scene */
+const TOP=[['Me',0,38,'Change your name, hair and clothes.'],['Neighbours',38,38,'Everyone you have met, and all the animals.'],['Time',76,71,'Morning, sunset or night. Auto lets the day pass by itself.'],['Weather',153,38,'Rain, snow or clear sky. The seasons too.'],['Sound',191,38,'Turn the sound off or on.'],['Save',228,38,'','save']],
+LOW=[['Basket',2,40,'Food, gifts and things you picked up.'],['Arrange',42,40,'Move many things at once, or keep a layout.'],['Map',82,40,'','map'],['Night sky',122,40,'','sky'],['Special days',162,40,'','days'],['Journal',202,40,'How you feel, good things, and letters.'],['Photo',242,40,'Take a picture.']];
+let from=null;const say=(t,p)=>{$('ct').textContent=t;$('cp').textContent=p};
+function mark(k){document.querySelectorAll('#isle [aria-pressed]').forEach(q=>q.setAttribute('aria-pressed',q==k));k.classList.add('done');from=k}
+const bar=(id,w,l)=>l.forEach(([n,x,q,t,g])=>{const k=el('button',{className:'hot'});k.setAttribute('aria-label',n);k.setAttribute('aria-pressed',false);Object.assign(k.style,{left:x/w*100+'%',width:q/w*100+'%',top:'50%',height:'44px',marginTop:'-22px'});k.onclick=()=>{mark(k);if(g)go(g);else say(n,t)};$(id).append(k)});
+bar('top',265,TOP);bar('low',280,LOW);
+$('land').onclick=()=>{mark($('land'));say('Your island','Tap the grass to walk. Slide on the sea to look around. Two fingers to come closer.')};
+$('rest').onclick=()=>{mark($('rest'));go('rest')};$('build').onclick=()=>{mark($('build'));go('build')};
 
-/* name, x, y, width, height on a 390 by 760 screen */
-const HOT=[['Me',6,52,38,44,'Change your name, hair and clothes.'],['Neighbours',44,52,38,44,'Everyone you have met, and all the animals.'],['Time',82,52,71,44,'Morning, sunset or night. Auto lets the day pass by itself.'],['Weather',153,52,38,44,'Rain, snow or clear sky. The seasons too.'],['Sound',191,52,38,44,'Turn the sound off or on.'],['Save',229,52,38,44,'Keep a copy, so your island is never lost.'],
-['Basket',12,636,40,44,'Food, gifts and things you picked up.'],['Arrange',52,636,40,44,'Move many things at once, or keep a layout.'],['Map',92,636,40,44,'Sail to other islands, dive, or take the balloon.'],['Night sky',132,636,40,44,'Sit down, look up, and join the stars.'],['Special days',172,636,40,44,'Birthdays, festivals and night markets.'],['Journal',212,636,40,44,'How you feel, good things, and letters.'],['Photo',252,636,40,44,'Take a picture.'],['Rest',12,688,212,56,'One tap, and you are there.'],['Build',232,688,146,56,'Pick something, then tap empty grass. The curved arrow takes it back.']];
-const btn={};function card(n,t){const b=el('b',{textContent:n});$('ct').replaceChildren(b,t)}
-HOT.forEach(([n,x,y,w,h,t])=>{const k=btn[n]=el('button');k.setAttribute('aria-label',n);if(w>60)k.className='w';Object.assign(k.style,{left:x/3.9+'%',top:y/7.6+'%',width:w/3.9+'%',height:h/7.6+'%',animationDelay:x+'ms'});k.onclick=()=>{for(const q in btn)btn[q].setAttribute('aria-pressed',q==n);k.classList.add('done');card(n,t);if(n=='Rest'||n=='Build')view(n.toLowerCase(),n)};$('hot').append(k)});
-function view(v,from){for(const q of ['main','rest','build'])$('s-'+q).classList.toggle('on',q==v);$('hot').hidden=v!='main';$('bk').hidden=v=='main';$('card').classList.toggle('low',v=='rest');(v=='main'?btn[from]:$('bk')).focus({preventScroll:true})}
-let last;$('bk').onclick=()=>{last=$('s-rest').classList.contains('on')?'Rest':'Build';view('main',last);card(last=='Rest'?'That was Rest':'That was Build',last=='Rest'?'Now try any of the small icons.':'It is there if your hands want something to do.')};
-card('Start with Rest','It is the big dark button. Try it.');
+function pick(k,i){const [t,l]=SC[k],q=l[i];$('st').textContent=q[1]&&l.length>1?q[1]:t;$('sp').textContent=q[2];[...$('opts').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));if(q[0]){const v=film(q[0]);for(const n in films)films[n].classList.toggle('on',films[n]==v),run(films[n],films[n]==v)}}
+/* the address keeps the place, so the phone's own back button works */
+const go=h=>{location.hash=h},views=['home','isle','scene'];let was='';
+function draw(){const h=location.hash.slice(1),s=SC[h],v=s?'scene':h=='island'||h=='build'?'isle':'home';
+ views.forEach(q=>$(q).classList.toggle('on',q==v));run(sea,v=='home');if(!s)for(const n in films)run(films[n],false);
+ if(s){$('opts').hidden=s[1].length<2;$('opts').replaceChildren(...s[1].map((q,i)=>{const b=el('button',{textContent:q[1]});b.onclick=()=>pick(h,i);return b}));pick(h,0)}
+ const b=h=='build';$('shelf').hidden=$('cb').hidden=!b;$('low').hidden=$('two').hidden=b;
+ if(b)say('Build','Pick something, then tap empty grass. It is there if your hands want something to do.');
+ else if(v=='isle')was=='home'||!was?say('This is your island','Tap any picture to see what it does. Rest is a good start.'):was!='isle'||from==$('build')?say('Try another one','Or press Play, and go for real.'):0;
+ if(was&&was!=v||b)(s?$('sb'):b?$('cb'):v=='isle'?from||$('rest'):$('how')).focus({preventScroll:true});was=v}
+$('how').onclick=()=>go('island');$('sb').onclick=$('cb').onclick=()=>go('island');
+addEventListener('hashchange',draw);wide.addEventListener('change',draw);draw();
 
 /* the page goes dark, then the game opens on the boat */
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{if(still||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();$('dark').classList.add('on');setTimeout(()=>location.href=a.href,720)}));
