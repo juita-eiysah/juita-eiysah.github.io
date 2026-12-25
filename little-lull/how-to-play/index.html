@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>How to play Little Lull</title>
-<meta name="claude:search" content="How to play Little Lull, a cozy 3D island game for resting. One screen that never scrolls: a sunset beach, then a small island with the game's own icons. Tapping an icon opens the calm scene behind it and says what it does. A button goes into the game.">
+<meta name="claude:search" content="How to play Little Lull, a cozy 3D island game for resting. Six short lessons on one screen that never scrolls: Rest, Walk, Look, Visit, Build and Icons. Each shows the real game with a hand pressing the right place, and one plain sentence. Next steps through them and ends at Play.">
 <meta name="description" content="A small island for heavy days. See how it works, then go in.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#a08aa8">
@@ -33,24 +33,17 @@ img,video{display:block;max-width:none}button{font:600 16px/1.2 Fig,sans-serif;c
 
 @media(max-height:620px) and (max-aspect-ratio:1/1){#home video{object-position:50% 100%}#home .b{padding-bottom:8px;gap:8px}#home .r{gap:0}}
 
-#isle{background:linear-gradient(var(--sky) 14%,var(--sea) 52%)}
-#isle .c{position:absolute;top:0;bottom:0;left:50%;translate:-50%;width:min(100%,430px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;padding:14px 12px max(14px,env(safe-area-inset-bottom));gap:8px}
-#isle .hd{display:flex;align-items:center;justify-content:space-between;padding-left:4px}#isle .hd span{font-weight:600;font-size:26px;letter-spacing:-.02em}
-.bar{position:relative}.bar img{height:auto}#top{width:265px;margin-left:-6px}#top img,#low img{width:100%}#low{width:280px;margin-left:-2px}
-.hot{position:absolute;padding:0;background:none;border-radius:22px}.hot::after,#land::after,.big::after{content:"";position:absolute;inset:4px;border-radius:20px;background:var(--milk);opacity:0;animation:gl 3.6s ease-in-out infinite;pointer-events:none}@keyframes gl{50%{opacity:.34}}.done::after{animation:none!important}
-.hot[aria-pressed=true]{box-shadow:inset 0 0 0 2.500px var(--ink)}
-#mid{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;justify-items:center}
-#land{position:relative;width:100%;height:100%;background:none;padding:0;display:grid;place-items:center}#land::after{inset:auto;width:46px;height:46px;border-radius:50%;left:50%;top:52%;margin:-23px}#land img{position:absolute;inset:0;margin:auto;width:min(100%,330px);height:100%;max-height:340px;object-fit:contain;animation:bob 7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-7px)}}
-#two{display:grid;grid-template-columns:212fr 146fr;gap:8px}.big{position:relative;height:58px;border-radius:19px;background:var(--milk);font-size:18px;display:flex;align-items:center;justify-content:center;gap:12px}.big img{height:32px;width:auto}#rest{background:var(--ink);color:var(--milk)}#rest::after{border-radius:16px;background:#a58bbd}
-#shelf{width:100%;height:auto}
-.card{width:100%;background:var(--milk);border-radius:20px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:88px}.card button,.sheet .x{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--milk)}
-
-#scene{background:var(--night)}#scene video{opacity:0;transition:opacity 1s}#scene video.on{opacity:1}
-.sheet{position:absolute;left:50%;translate:-50%;bottom:max(12px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));background:var(--milk);border-radius:26px;padding:16px}
-.sheet .t{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:66px}
-#opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px -4px -4px}#opts button{min-height:46px;border-radius:15px;background:none;font-size:15px;transition:background .3s}#opts button:hover{background:#33264a12}#opts button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
-@media(min-aspect-ratio:1/1){.sheet{left:auto;translate:none;right:3vw;bottom:3vw}}
-@media(min-aspect-ratio:1/1) and (min-width:900px){#isle .c{width:480px}#land img{width:480px;max-height:430px}}
+#learn{background:#f6c58c}
+#learn .c{height:100%;max-width:460px;margin:0 auto;padding:10px 16px max(12px,env(safe-area-inset-bottom));display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px}
+.hd{display:flex;align-items:center;justify-content:space-between}.hd h1{font-size:25px}.hd a{min-height:44px;display:flex;align-items:center;padding:0 4px;color:inherit;font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.5px}
+#show{position:relative;min-height:0;container-type:size;display:grid;place-items:center}#show .f{position:relative;width:min(100cqw - 10px,(100cqh - 10px)*.78);aspect-ratio:39/50;border-radius:26px;overflow:hidden;background:var(--sea);box-shadow:0 0 0 5px var(--milk)}
+#show video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}#show video.on{opacity:1}
+#list{position:absolute;inset:0;border-radius:26px;margin:0;padding:4px 14px;list-style:none;background:var(--milk);display:grid;grid-auto-rows:minmax(0,1fr)}#list li{display:grid;grid-template-columns:34px 100px minmax(0,1fr);gap:10px;align-items:center;font-size:clamp(12.500px,1.9svh,15px);line-height:1.2}#list i{width:32px;height:30px;background-repeat:no-repeat}#list b{font-weight:600}
+#say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;min-height:86px}#say h2{font-size:20px}#say p{font-size:16px;margin-top:2px}
+#next{min-height:54px;min-width:92px;padding:0 24px;border-radius:27px;background:var(--ink);color:var(--milk);font-size:18px;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:600}
+#tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;background:var(--milk);border-radius:18px;padding:4px}#tabs button{min-height:44px;padding:0;border-radius:14px;background:none;font-size:15px}#tabs button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+@media(min-aspect-ratio:1/1){#learn .c{max-width:1020px;grid-template:auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:20px 7vw;padding:max(4svh,16px) 4vw}#show{grid-area:1/1/5/2}.hd{grid-area:1/2}#say{grid-area:2/2;grid-template-columns:minmax(0,1fr);gap:22px;align-content:end;padding-top:14svh}#say h2{font-size:28px}#say p{font-size:19px;min-height:3em}#next,#next2{justify-self:start}#tabs{grid-area:3/2}}
+@media(min-aspect-ratio:1/1) and (max-height:600px){#say{padding-top:0;gap:12px}}
 #dark{position:fixed;inset:0;z-index:9;background:var(--night);opacity:0;pointer-events:none;transition:opacity .7s}#dark.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -58,58 +51,43 @@ img,video{display:block;max-width:none}button{font:600 16px/1.2 Fig,sans-serif;c
 <body>
 <main>
 <section class="v on" id="home"><video data-s="sea"></video><img src="m/logo.webp" alt="Little Lull" width="900" height="588">
-<div class="b"><h1>Long day? Come sit down.</h1><div class="r"><a class="go" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a><button id="how">How it works</button></div></div></section>
+<div class="b"><h1>Long day? Come sit down.</h1><div class="r"><a class="go" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a><button id="how">How to play</button></div></div></section>
 
-<section class="v" id="isle"><div class="c">
-<div class="hd"><span>Little Lull</span><a class="go s" data-go href="https://juita-eiysah.github.io/little-lull/">Play</a></div>
-<div class="bar" id="top"><img src="m/top.webp" alt="" width="530" height="80"></div>
-<div id="mid"><div class="card"><div aria-live="polite"><h2 id="ct"></h2><p id="cp"></p></div><button id="cb" hidden>Back</button></div><button id="land" aria-label="The island"><img src="m/island.webp" alt=""></button></div>
-<div class="bar" id="low"><img src="m/low.webp" alt="" width="560" height="72"></div>
-<div id="two"><button class="big" id="rest"><img src="m/i-rest.webp" alt="">Rest</button><button class="big" id="build"><img src="m/i-build.webp" alt="">Build</button></div>
-<img id="shelf" src="m/shelf.webp" alt="Things to build with, in tabs: Land, Trees, Flowers, Garden, Home" width="732" height="320" hidden>
+<section class="v" id="learn"><div class="c">
+<div class="hd"><h1>How to play</h1><a id="skip" data-go href="https://juita-eiysah.github.io/little-lull/">Skip and play</a></div>
+<div id="show"><div class="f"><div id="vs"></div></div><ul id="list" hidden></ul></div>
+<div id="say"><div aria-live="polite"><h2 id="st"></h2><p id="sp"></p></div><button id="next">Next</button><a id="next2" class="go" data-go href="https://juita-eiysah.github.io/little-lull/" hidden>Play</a></div>
+<div id="tabs" role="group" aria-label="Lessons"></div>
 </div></section>
-
-<section class="v" id="scene"><div id="vs"></div><div class="sheet"><div class="t"><div aria-live="polite"><h2 id="st"></h2><p id="sp"></p></div><button class="x" id="sb">Back</button></div><div id="opts" role="group" aria-label="Choose"></div></div></section>
 </main>
 <div id="dark"></div>
 
 <script>
 {
 const $=i=>document.getElementById(i),el=(t,p)=>Object.assign(document.createElement(t),p||{}),still=matchMedia('(prefers-reduced-motion:reduce)').matches,wide=matchMedia('(min-aspect-ratio:1/1)');
-/* phones get the tall film, computers the wide one */
-const file=v=>'v/'+v.dataset.s+(wide.matches?'-w':'-p');
 const mk=v=>{v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';return v};
-const run=(v,on)=>{if(!on)return v.pause();v.poster=file(v)+'.jpg';if(still)return;const f=file(v)+'.mp4';if(v.getAttribute('src')!=f)v.src=f;v.play().catch(()=>{})};
-const sea=mk(document.querySelector('#home video')),films={};
-const film=s=>films[s]||(films[s]=mk(el('video')),films[s].dataset.s=s,$('vs').append(films[s]),films[s]);
+/* a lesson always starts from its beginning; without motion it waits to be pressed */
+const run=(v,f,on,again)=>{if(!on)return v.pause();v.poster=f+'.jpg';if(v.getAttribute('src')!=f+'.mp4')v.src=f+'.mp4';if(again)v.currentTime=0;if(still&&again)return v.controls=true;if(!still)v.play().catch(()=>{})};
+const sea=mk(document.querySelector('#home video'));
 
-/* what each icon opens: title, then [film, name, words] */
-const SC={rest:['Rest',[['river','Firefly river','A slow boat ride at night.'],['paper','Let it go','Write what is heavy. It floats away as a paper boat.'],['clouds','Do nothing','Lie down and watch the clouds turn into things.'],['sea','By the sea','Sit and listen to the waves.'],['hug','A hug','Hold whoever is close by.'],[0,'And more','29 quiet places in all. You never have to finish any.']]],
-sky:['Night sky',[['stars','','Sit down, look up, and join the stars.']]],map:['Map',[['dive','','Sail to other islands, take the balloon, or dive with the fish.']]],
-days:['Special days',[['turtles','Turtles','Some nights, they hatch on their own.'],['puppets','Puppets','Your neighbours come over for a shadow play.'],['wedding','A wedding','Somebody gets married. You are invited.']]],
-save:['Save',[['boat','A copy','Your island lives in this browser. Save to a file keeps a copy.'],['boat','Android','In Chrome, press the three dots, then Add to Home screen.'],['boat','iPhone','Save to a file first. In Safari, press Share, Add to Home Screen, then Open a saved file.']]]};
-/* name, x, width, words, scene */
-const TOP=[['Me',0,38,'Change your name, hair and clothes.'],['Neighbours',38,38,'Everyone you have met, and all the animals.'],['Time',76,71,'Morning, sunset or night. Auto lets the day pass by itself.'],['Weather',153,38,'Rain, snow or clear sky. The seasons too.'],['Sound',191,38,'Turn the sound off or on.'],['Save',228,38,'','save']],
-LOW=[['Basket',2,40,'Food, gifts and things you picked up.'],['Arrange',42,40,'Move many things at once, or keep a layout.'],['Map',82,40,'','map'],['Night sky',122,40,'','sky'],['Special days',162,40,'','days'],['Journal',202,40,'How you feel, good things, and letters.'],['Photo',242,40,'Take a picture.']];
-let from=null;const say=(t,p)=>{$('ct').textContent=t;$('cp').textContent=p};
-function mark(k){document.querySelectorAll('#isle [aria-pressed]').forEach(q=>q.setAttribute('aria-pressed',q==k));k.classList.add('done');from=k}
-const bar=(id,w,l)=>l.forEach(([n,x,q,t,g])=>{const k=el('button',{className:'hot'});k.setAttribute('aria-label',n);k.setAttribute('aria-pressed',false);Object.assign(k.style,{left:x/w*100+'%',width:q/w*100+'%',top:'50%',height:'44px',marginTop:'-22px'});k.onclick=()=>{mark(k);if(g)go(g);else say(n,t)};$(id).append(k)});
-bar('top',265,TOP);bar('low',280,LOW);
-$('land').onclick=()=>{mark($('land'));say('Your island','Tap the grass to walk. Slide on the sea to look around. Two fingers to come closer.')};
-$('rest').onclick=()=>{mark($('rest'));go('rest')};$('build').onclick=()=>{mark($('build'));go('build')};
+const L=[['rest','Rest','Rest when you are tired','Press Rest, then choose a place. Go home brings you back.'],
+['walk','Walk','Walk around','Tap the grass. You walk there.'],
+['look','Look','Look around','Slide your finger on the sea. Use two fingers to come closer.'],
+['visit','Visit','Visit another island','Press the little boat, then Sail.'],
+['build','Build','Add something','Only if you like. Press Build, choose a thing, then tap the grass.'],
+['icons','Icons','The icons','What each small icon in the game is for.']];
+/* picture, middle of the icon in it, name, words */
+const I=[['top',25.5,'Me','Name, hair, clothes'],['top',63.5,'Neighbours','Friends and animals'],['top',99.5,'Time','Morning, sunset, night'],['top',172.5,'Weather','Rain, snow, seasons'],['top',211,'Sound','On or off'],['top',248.5,'Save','Keep a copy'],['low',22.5,'Basket','Food and gifts'],['low',62.5,'Arrange','Move many things'],['low',102.5,'Boat','Other islands'],['low',142.5,'Night sky','Join the stars'],['low',182.5,'Special days','Birthdays, festivals'],['low',222.5,'Journal','Feelings and letters'],['low',262.5,'Photo','Take a picture']];
+I.forEach(([f,x,n,t])=>{const l=el('li'),i=el('i');Object.assign(i.style,{backgroundImage:`url(m/${f}.webp)`,backgroundSize:(f=='top'?265:280)+'px auto',backgroundPosition:`${16-x}px ${15-(f=='top'?19.5:18)}px`});l.append(i,el('b',{textContent:n}),el('span',{textContent:t}));$('list').append(l)});
+const vid={};L.forEach(([k,n],i)=>{if(k!='icons'){vid[k]=mk(el('video'));$('vs').append(vid[k])}const b=el('button',{textContent:n});b.onclick=()=>go(k);$('tabs').append(b)});
 
-function pick(k,i){const [t,l]=SC[k],q=l[i];$('st').textContent=q[1]&&l.length>1?q[1]:t;$('sp').textContent=q[2];[...$('opts').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));if(q[0]){const v=film(q[0]);for(const n in films)films[n].classList.toggle('on',films[n]==v),run(films[n],films[n]==v)}}
 /* the address keeps the place, so the phone's own back button works */
-const go=h=>{location.hash=h},views=['home','isle','scene'];let was='';
-function draw(){const h=location.hash.slice(1),s=SC[h],v=s?'scene':h=='island'||h=='build'?'isle':'home';
- views.forEach(q=>$(q).classList.toggle('on',q==v));run(sea,v=='home');if(!s)for(const n in films)run(films[n],false);
- if(s){$('opts').hidden=s[1].length<2;$('opts').replaceChildren(...s[1].map((q,i)=>{const b=el('button',{textContent:q[1]});b.onclick=()=>pick(h,i);return b}));pick(h,0)}
- const b=h=='build';$('shelf').hidden=$('cb').hidden=!b;$('low').hidden=$('two').hidden=b;
- if(b)say('Build','Pick something, then tap empty grass. It is there if your hands want something to do.');
- else if(v=='isle')was=='home'||!was?say('This is your island','Tap any picture to see what it does. Rest is a good start.'):was!='isle'||from==$('build')?say('Try another one','Or press Play, and go for real.'):0;
- if(was&&was!=v||b)(s?$('sb'):b?$('cb'):v=='isle'?from||$('rest'):$('how')).focus({preventScroll:true});was=v}
-$('how').onclick=()=>go('island');$('sb').onclick=$('cb').onclick=()=>go('island');
-addEventListener('hashchange',draw);wide.addEventListener('change',draw);draw();
+const go=h=>{location.hash=h};let was=null;
+function draw(){const h=location.hash.slice(1),n=L.findIndex(q=>q[0]==h),on=n>=0;$('home').classList.toggle('on',!on);$('learn').classList.toggle('on',on);
+ run(sea,'v/sea-'+(wide.matches?'w':'p'),!on);for(const k in vid){vid[k].classList.toggle('on',k==h);run(vid[k],'v/how-'+k,k==h,k==h)}
+ if(on){$('st').textContent=L[n][2];$('sp').textContent=L[n][3];$('list').hidden=h!='icons';document.querySelector('#show .f').hidden=h=='icons';const end=n==L.length-1;$('next').hidden=end;$('next2').hidden=!end;$('next').onclick=()=>go(L[n+1][0]);[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==n));if(was===-1)$('next').focus({preventScroll:true})}
+ else if(was!=null)$('how').focus({preventScroll:true});was=n}
+$('how').onclick=()=>go('rest');addEventListener('hashchange',draw);wide.addEventListener('change',draw);draw();
 
 /* the page goes dark, then the game opens on the boat */
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{if(still||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();$('dark').classList.add('on');setTimeout(()=>location.href=a.href,720)}));
