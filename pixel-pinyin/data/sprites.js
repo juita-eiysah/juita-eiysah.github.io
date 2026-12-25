@@ -1,0 +1,4091 @@
+/* Hand-made pixel sprites for Belajar Mandarin.
+   Each sprite is a grid of palette letters ('.' = empty). A 1px maroon outline is added automatically. */
+const SPRITES=(()=>{
+const PAL={o:'#6b2340',x:'#4a1f30',w:'#ffffff',c:'#fff3d6',C:'#f1d29c',r:'#ee5467',R:'#c03553',p:'#f9a8c6',P:'#ffd9e7',m:'#e2508a',
+  y:'#ffd966',Y:'#f5aa3c',n:'#c98a57',N:'#8a5534',g:'#a6d672',G:'#62a84c',l:'#e2f4c4',b:'#94d3f5',B:'#5194dc',s:'#dcf3ff',
+  k:'#dcd2d8',K:'#97899a',z:'#3b3340',v:'#cdaef0',V:'#9470cf',t:'#ffdcbf',T:'#f0b490'};
+const G=s=>s.trim().split('\n').map(r=>r.trim());
+const FONT={0:'xxx x.x x.x x.x xxx',1:'.x. xx. .x. .x. xxx',2:'xxx ..x xxx x.. xxx',3:'xxx ..x .xx ..x xxx',4:'x.x x.x xxx ..x ..x',
+  5:'xxx x.. xxx ..x xxx',R:'xx. x.x xx. x.x x.x',M:'x.x xxx xxx x.x x.x',P:'xxx x.x xxx x.. x..','?':'xxx ..x .xx ... .x.',
+  6:'xxx x.. xxx x.x xxx',7:'xxx ..x .x. .x. .x.',8:'xxx x.x xxx x.x xxx',9:'xxx x.x xxx ..x xxx',L:'x.. x.. x.. x.. xxx',S:'.xx x.. .x. ..x xx.',
+  A:'.x. x.x xxx x.x x.x',B:'xx. x.x xx. x.x xx.',C:'xxx x.. x.. x.. xxx','+':'... .x. xxx .x. ...',
+  '%':'x.x ..x .x. x.. x.x','!':'.x. .x. .x. ... .x.','.':'... ... ... ... x.x'};
+const text=s=>{const rows=['','','','',''];[...s].forEach((ch,i)=>FONT[ch].split(' ').forEach((r,k)=>rows[k]+=(i?'.':'')+r));return rows};
+/* paint glyph (x = ink) onto base at offset, or centred when dx is undefined */
+function stamp(base,glyph,col,dx,dy){
+  const b=base.map(r=>[...r]),gh=glyph.length,gw=glyph[0].length;
+  if(dx==null){dx=Math.floor((b[0].length-gw)/2);dy=Math.floor((b.length-gh)/2)}
+  glyph.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='x'&&b[y+dy]&&b[y+dy][x+dx]!==undefined)b[y+dy][x+dx]=col}));
+  return b.map(r=>r.join(''))}
+const box=(w,h,f)=>Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>((y===0||y===h-1)&&(x===0||x===w-1))?'.':f).join(''));
+const circle=(n,f)=>Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>{const c=(n-1)/2,d=(x-c)**2+(y-c)**2;return d<=(n/2)**2-.5?f:'.'}).join(''));
+const big=g=>g.flatMap(r=>{const x=[...r].map(c=>c+c).join('');return[x,x]});
+const tile=(s,f,ink,w=14,h=12)=>stamp(box(w,h,f),s.length===1?big(text(s)):text(s),ink);
+const coin=s=>stamp(circle(13,'y'),text(s),'Y');
+const BUB=G(`
+  .wwwwwwwwwwww.
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  wwwwwwwwwwwwww
+  .wwwwwwwwwwww.
+  ...ww.........
+  ...w..........`);
+const bubbleAt=(glyph,col)=>stamp(BUB,glyph,col,Math.floor((14-glyph[0].length)/2),Math.floor((9-glyph.length)/2));
+const sign=(glyph,f='B',ink='w')=>stamp(box(12,12,f),glyph,ink);
+const ARROW={l:G(`..x.....
+  .xx.....
+  xxxxxxxx
+  xxxxxxxx
+  .xx.....
+  ..x.....`)};
+ARROW.r=ARROW.l.map(r=>[...r].reverse().join(''));
+ARROW.u=(()=>{const L=ARROW.l,h=L.length,w=L[0].length;return Array.from({length:w},(_,y)=>Array.from({length:h},(_,x)=>L[x][y]).join(''))})();
+ARROW.d=ARROW.u.slice().reverse();
+const HEART=G(`.x...x.
+  xxx.xxx
+  xxxxxxx
+  .xxxxx.
+  ..xxx..
+  ...x...`);
+const CHECK=G(`......x
+  .....xx
+  x...xx.
+  xx.xx..
+  .xxx...
+  ..x....`);
+const SMILE=G(`x....x
+  x....x
+  ......
+  x....x
+  .xxxx.`);
+const DOTS=G(`x.x.x`);
+const cal=(glyph,ink)=>stamp(G(`
+  .x....x.....
+  rrrrrrrrrrrr
+  rrrrrrrrrrrr
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  .wwwwwwwwww.`).map(r=>r.replace(/x/g,'K')),glyph,ink,Math.floor((12-glyph[0].length)/2),4);
+const clock=(face,hand)=>stamp(circle(13,face),G(`x....
+  x....
+  x....
+  xxxx.`),hand,6,3);
+
+const S={
+sun:G(`
+  ......yy......
+  ..y...yy...y..
+  ...y......y...
+  .....YYYY.....
+  ....YyyyyY....
+  yy.YyyyyyyY.yy
+  yy.YyxyyxyY.yy
+  ...YyyyyyyY...
+  ...YypyypyY...
+  ....YyyyyY....
+  .....YYYY.....
+  ...y......y...
+  ..y...yy...y..
+  ......yy......`),
+moon:G(`
+  ......yyyy..
+  ....yyyy....
+  ...yyyy.....
+  ..yyyy......
+  .yyyyy......
+  .yyyyy......
+  yyyyyy......
+  yyyyyyy.....
+  yyypyyyy...y
+  .yyyyyyyyyyy
+  ..yyyyyyyyy.
+  ....yyyyy...`),
+mountain:G(`
+  ......ww........
+  .....wwww.......
+  ....wwgwgw......
+  ...gggggggg..ww.
+  ..ggGgggggggwwww
+  .gggggggGgggggggg
+  gggGgggggggggGgg
+  GGGGGGGGGGGGGGGG`),
+water:G(`
+  .....b.....
+  ....bbb....
+  ...bbbbb...
+  ..bbbbbbb..
+  .bbwbbbbbb.
+  .bwbbbbbbb.
+  bbwbbbbbbbb
+  bbbbbbbbbbb
+  bbbbbbbbBbb
+  .bbbbbbbBb.
+  ..bbbbBBb..
+  ....bbb....`),
+fire:G(`
+  ....r.......
+  ....rr...r..
+  ...rrr..rr..
+  ..rrYrr.rrr.
+  ..rrYYrrrrr.
+  .rrYYyYrrYr.
+  .rrYyyyYYYr.
+  rrYyyyyyyYrr
+  rrYyywyyyyYr
+  rrYyyyyyyYrr
+  .rrYyyyyYrr.
+  ..rrrrrrrr..`),
+tree:G(`
+  ....gggggg....
+  ..gggggggggg..
+  .gggggggglggg.
+  gggGggggggggGg
+  gggggggGgggggg
+  ggggGggggggggg
+  .gggggggggGgg.
+  ..gggggggggg..
+  .....nnNn.....
+  .....nnNn.....
+  ....nnnnnn....`),
+flower:G(`
+  ....ppp.....
+  ...pPPPp....
+  ...pPPPp....
+  .pp.pPp.pp..
+  pPPppyppPPp.
+  pPPpyYypPPp.
+  pPPppyppPPp.
+  .pp.pPp.pp..
+  ...pPPPp....
+  ...pPPPp....
+  ....ppp.....`),
+rain:G(`
+  ....wwww......
+  ..wwwwwwww....
+  .wwwwwwwwwww..
+  wwwwwwwwwwwww.
+  wwwwwwwwwkwwww
+  .wwwwwwwwwwww.
+  ..............
+  ..b...b...b...
+  ..b...b...b...
+  ..............
+  ....b...b...b.
+  ....b...b...b.`),
+cat:G(`
+  .Y........Y.
+  .YY......YY.
+  .YPY....YPY.
+  .YYYYYYYYYY.
+  YYYYYYYYYYYY
+  YYxYYYYYYxYY
+  YYxYYYYYYxYY
+  YpYYYRRYYYpY
+  YYYYxYYxYYYY
+  .YYYYxxYYYY.
+  ..YYYYYYYY..`),
+dog:G(`
+  ...cccccc...
+  .NcccccccN..
+  NNccccccccNN
+  NNcxccccxcNN
+  NNccccccccNN
+  .NcpcxxcpcN.
+  ..ccccxccc..
+  ..cccxcxcc..
+  ...cccccc...`),
+fish:G(`
+  .......YY.......
+  .....YYYYY......
+  ...YYYYYYYY..YY.
+  ..YYxYYYYYYYYYY.
+  .YYYYYYyYYYY.YY.
+  YYYYYYYyYYYYYYY.
+  .YYYYYYyYYYY.YY.
+  ..YYYYYYYYYYYYY.
+  ...YYYYYYYY..YY.
+  .....YYYYY......`),
+bird:G(`
+  ....bbbb....
+  ..bbbbbbbb..
+  .bbbbbbbbbb.
+  .bbxbbbbbbb.
+  YYbbbbbbbbbb
+  .bpbbbbbbbbb
+  .bbbbbsssbbb
+  ..bbbssssbb.
+  ...bbbbbbb..
+  ....Y..Y....`),
+horse:G(`
+  ....NN......
+  ...nnnN.....
+  ..nnnnnNN...
+  .nnxnnnnNN..
+  nnnnnnnnnNN.
+  nnnnnnnnnnN.
+  .Tnn..nnnnNN
+  ......nnnnN.
+  ......nnnnN.
+  .....nnnnnn.`),
+apple:G(`
+  ......NG....
+  .....N.GG...
+  ..rrrNrrr...
+  .rrrrrrrrr..
+  rrwrrrrrrrr.
+  rwrrrrrrrrr.
+  rrrrrrrrrrr.
+  rrrrrrrrrrR.
+  .rrrrrrrrR..
+  ..rrRrRRR...`),
+tea:G(`
+  ...k..k.....
+  ....k..k....
+  ............
+  cccccccccc..
+  cggggggggcccc
+  cccccccccc..c
+  .cccccccc..cc
+  .ccccccccccc.
+  ..cccccccc...
+  .PPPPPPPPPP..`),
+rice:G(`
+  ....www.....
+  ..wwwwwww...
+  .wwwwwwwww..
+  wwwwwwwwwww.
+  bbbbbbbbbbbb
+  bwbbbbbbbbwb
+  .bbbbbbbbbb.
+  ..bbbbbbbb..
+  ....BBBB....`),
+egg:G(`
+  ...wwwww....
+  .wwwwwwwww..
+  wwwwyyywwww.
+  wwwyyYyywww.
+  wwwyyyyywwww
+  .wwwyyywwwww
+  ..wwwwwwwww.
+  ....wwww....`),
+bread:G(`
+  .nnnnnnnnnn.
+  nCCCCCCCCCCn
+  nCccccccccCn
+  nCcccccpccCn
+  .nCccppppCn.
+  .nCccpppcCn.
+  .nCccccccCn.
+  .nCccccccCn.
+  .nnnnnnnnnn.`),
+person:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  ...tptptt...
+  ....tttt....
+  ..rrrrrrrr..
+  .rrrrrrrrrr.
+  .trrrrrrrrt.
+  ..rrrrrrrr..
+  ..bb....bb..`),
+home:G(`
+  .....rr.....
+  ....rrrr....
+  ...rrrrrr...
+  ..rrrrrrrr..
+  .rrrrrrrrrr.
+  rrrrrrrrrrrr
+  .cccccccccc.
+  .cbbccccnnc.
+  .cbbccccnnc.
+  .ccccccccnc.
+  .ccccccccnc.`),
+book:G(`
+  .mmmmmmmmmm.
+  mmmmmmmmmmmw
+  mmPPPPPPmmmw
+  mmmmmmmmmmmw
+  mmmmmmmmmmmw
+  mmmmmmmmmmmw
+  mmmmmmmmmmmw
+  mmmmmmmmmmmw
+  cccccccccccc
+  .cccccccccc.`),
+car:G(`
+  ....bbbbbb......
+  ...bsssbssb.....
+  ..bssssbsssb....
+  .bbbbbbbbbbbbbb.
+  bbbbbbbbbbbbbbyb
+  bbbbbbbbbbbbbbbb
+  bbxxbbbbbbbxxbbb
+  ..xxx.....xxx...
+  ...x.......x....`),
+heart:G(`
+  .rrr...rrr.
+  rrwrr.rrrrr
+  rwrrrrrrrrr
+  rrrrrrrrrrr
+  rrrrrrrrrrr
+  .rrrrrrrrr.
+  ..rrrrrrr..
+  ...rrrrr...
+  ....rrr....
+  .....r.....`),
+mouth:G(`
+  .rr......rr.
+  rrrr....rrrr
+  rrrrrrrrrrrr
+  .rwwwwwwwwr.
+  .rRRRRRRRRr.
+  ..rrPPPPrr..
+  ...rrrrrr...`),
+briefcase:G(`
+  ....NNNN....
+  ...N....N...
+  nnnnnnnnnnnn
+  nnnnnnnnnnnn
+  nnnnnyynnnnn
+  NNNNNyyNNNNN
+  nnnnnnnnnnnn
+  nnnnnnnnnnnn
+  nnnnnnnnnnnn`),
+office:G(`
+  .pppppppppp.
+  .pPPPPPPPPp.
+  .pPbbPPbbPp.
+  .pPbbPPbbPp.
+  .pPPPPPPPPp.
+  .pPbbPPbbPp.
+  .pPbbPPbbPp.
+  .pPPPPPPPPp.
+  .pPPPnnPPPp.
+  .pPPPnnPPPp.
+  gggggggggggg`),
+pair:G(`
+  ..NNN....NNN..
+  .NtttN..NNNNN.
+  .txttx..txttx.
+  .ttttt..tpttp.
+  ..ttt....ttt..
+  .bbbbb..rrrrr.
+  bbbbbbbrrrrrrr
+  bbbbbbbrrrrrrr`),
+crown:G(`
+  y....y....y
+  yy..yyy..yy
+  yyy.yyy.yyy
+  yyyyyyyyyyy
+  yyryyyyyryy
+  yyyyybyyyyy
+  YYYYYYYYYYY`),
+client:G(`
+  ....y.......
+  ...yyy......
+  ....y.NNNN..
+  .....NNNNNN.
+  .....NttttN.
+  .....txttxt.
+  .....tptppt.
+  ......tttt..
+  ....mmmmmmmm
+  ...mmmmmmmmm
+  ...tmmmmmmmt`),
+meeting:G(`
+  KKKKKKKKKKKK
+  KwwwwwwwwwwK
+  KwwwwwwwwrwK
+  KwwwwwgwwrwK
+  KwwbwwgwwrwK
+  KwwbwwgwwrwK
+  KKKKKKKKKKKK
+  .....NN.....
+  ....N..N....
+  ...N....N...`),
+phone:G(`
+  .pppppppppp.
+  pppppppppppp
+  ppp......ppp
+  .p..pppp..p.
+  ...pppppp...
+  ..pppppppp..
+  .ppwpwpwppp.
+  .pppppppppp.
+  .ppwpwpwppp.
+  .pppppppppp.`),
+laptop:G(`
+  ..KKKKKKKKKK..
+  ..KbbbbbbbbK..
+  ..KbsbbbbbbK..
+  ..KbbbbbbbbK..
+  ..KbbbbbbbbK..
+  ..KKKKKKKKKK..
+  .kkkkkkkkkkkk.
+  kkkkkkkkkkkkkk`),
+mail:G(`
+  PPPPPPPPPPPP
+  PpPPPPPPPPpP
+  PPpPPPPPPpPP
+  PPPpPPPPpPPP
+  PPPPprrpPPPP
+  PPPPPrrPPPPP
+  PPPPPPPPPPPP
+  PPPPPPPPPPPP`),
+night:stamp(clock('B','y'),G(`x.x`),'y',2,2),
+alarm:G(`
+  .r.........r.
+  rrr.......rrr
+  .r.........r.`).concat(clock('w','x')),
+beach:G(`
+  ..gg.gg.....
+  .ggggggg....
+  gg.gnngg....
+  ....nn......
+  ....nn......
+  .....nn.....
+  .....nn..r..
+  yyyyyyyyyyyy
+  YyyyyyyyyyyY`),
+doc:G(`
+  wwwwwwww....
+  wwwwwwwww...
+  wkkkkkwwww..
+  wwwwwwwwwww.
+  wkkkkkkkkkw.
+  wwwwwwwwwww.
+  wkkkkkkkkkw.
+  wwwwwwwwwww.
+  wkkkkkkkwww.
+  wwwwwwwwwww.`),
+aid:G(`
+  ....kkkk....
+  ....k..k....
+  wwwwwwwwwwww
+  wwwwwrrwwwww
+  wwwwwrrwwwww
+  wwwrrrrrrwww
+  wwwrrrrrrwww
+  wwwwwrrwwwww
+  wwwwwrrwwwww
+  wwwwwwwwwwww`),
+bulb:G(`
+  ....yyyy....
+  ..yyyyyyyy..
+  .yyywyyyyyy.
+  .yywyyyyyyy.
+  .yyyyyyyyyy.
+  ..yyyyyyyy..
+  ...yyyyyy...
+  ....kkkk....
+  ....KKKK....
+  ....kkkk....
+  .....KK.....`),
+warn:G(`
+  .....yy.....
+  ....yyyy....
+  ....yxxy....
+  ...yyxxyy...
+  ...yyxxyy...
+  ..yyyxxyyy..
+  ..yyyyyyyy..
+  .yyyyxxyyyy.
+  .yyyyyyyyyy.
+  yyyyyyyyyyyy`),
+wave:G(`
+  ...t.t.t....
+  ...t.t.t.t..
+  ...t.t.t.t..
+  ...ttttttt..
+  t..ttttttt..
+  tt.ttttttt..
+  .tttttttt...
+  ..ttttttt...
+  ...ttttt....`),
+smile:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yyyxyyyyxyyy
+  yyyxyyyyxyyy
+  yypyyyyyypyy
+  yyyxyyyyxyyy
+  .yyyxxxxyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+sad:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyxyyyyxyy.
+  yyyxyyyyxyyy
+  yybyyyyyyyyy
+  yybyyyyyyyyy
+  yyyyyxxyyyyy
+  .yyyxyyxyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+yum:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yxyxyyxyxy.
+  yyyxyyyyxyyy
+  yypyyyyyypyy
+  yyyxyyyyxyyy
+  yyyyxxxxyyyy
+  .yyyyrryyyy.
+  .yyyyrryyyy.
+  ...yyyyyy...`),
+busy:G(`
+  ...yyyyyy..b
+  .yyyyyyyyybb
+  .yyyyyyyyyy.
+  yyxxyyyyxxyy
+  yyyyyyyyyyyy
+  yyyxyyyyxyyy
+  yyyyyyyyyyyy
+  .yyyxxxxyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+confused:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yyxxyyyyxxyy
+  yyxyyyyyyxyy
+  yyyyyyyyyyyy
+  yyyyyyyxyyyy
+  .yyyxxxyyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+snail:G(`
+  ......pppp......
+  ....ppPPPPpp....
+  ...pPPppppPPp...
+  ..pPpPPPPPPpPp..
+  ..pPpPpppPPpPp..
+  ..pPpPpPpPPpPp..
+  ..pPPpPPpPpPPp..
+  ...pPPppppPPp.y.
+  y...ppPPPPpp..y.
+  yy.........yyyy.
+  .yyyyyyyyyyyyy..`),
+bag:G(`
+  ...NNNNN.....
+  ..NyyyyyN....
+  ...NNyNN.....
+  ..yyyyyyy....
+  .yyyyyyyyy...
+  yyyyyyyyyyy..
+  yyyyYYYyyyy..
+  yyyyYyyyyyy..
+  yyyyYYYyyyy..
+  yyyyyyYyyyy..
+  .yyyYYYyyy...
+  ..yyyyyyy....`),
+bunting:G(`
+  N............N
+  .NN........NN.
+  ...NNNNNNNNN..
+  ..rr.yy.bb.gg.
+  ..rr.yy.bb.gg.
+  ...r..y..b..g.`),
+cart:G(`
+  NN..........
+  .N..........
+  .Nbbbbbbbbbb
+  .Nbwbwbwbwb.
+  ..bbbbbbbbb.
+  ..bwbwbwbwb.
+  ...bbbbbbb..
+  ...N.....N..
+  ..xx....xx..`),
+stall:G(`
+  rwrwrwrwrwrw
+  rwrwrwrwrwrw
+  .r.w.r.w.r.w
+  .N........N.
+  .N........N.
+  .N.yy.rr..N.
+  nnnnnnnnnnnn
+  nCCCCCCCCCCn
+  nCCCCCCCCCCn`),
+point:G(`
+  ....tt......
+  ....tt......
+  ....tt......
+  ....tttttt..
+  ..ttttttttt.
+  ..ttttttttt.
+  ..ttttttttt.
+  ...ttttttt..
+  ....ttttt...`),
+magnify:G(`
+  ..KKKK......
+  .KssssK.....
+  KsswsssK....
+  KswssssK....
+  KssssssK....
+  KssssssK....
+  .KssssK.....
+  ..KKKKNN....
+  .......NN...
+  ........NN..`),
+diamond:G(`
+  ..bbbbbbbb..
+  .bsbbsbbsbb.
+  bbbbbbbbbbbb
+  .bsbbbbbbsb.
+  ..bbbbbbbb..
+  ...bbbbbb...
+  ....bbbb....
+  .....bb.....`),
+cash:G(`
+  gggggggggggggg
+  glllllgglllllg
+  gllllggggllllg
+  gllllggggllllg
+  glllllgglllllg
+  gggggggggggggg`),
+card:G(`
+  vvvvvvvvvvvvvv
+  vvvvvvvvvvvvvv
+  xxxxxxxxxxxxxx
+  vvvvvvvvvvvvvv
+  vyyvvvvvvvvvvv
+  vyyvvvvvvwwwvv
+  vvvvvvvvvvvvvv`),
+coins:G(`
+  ...yyyyyy...
+  ..yYYYYYYy..
+  ..yyyyyyyy..
+  ...YYYYYY...
+  ..yyyyyyyy..
+  ..yYYYYYYy..
+  ..yyyyyyyy..
+  ...YYYYYY...`),
+receipt:G(`
+  wwwwwwwwww
+  wkkkkkkkkw
+  wwwwwwwwww
+  wkkkkkwwww
+  wwwwwwwwww
+  wkkkkkkkww
+  wwwwwwwwww
+  wwwwwwmmmw
+  wwwwwwwwww
+  w.ww.ww.ww`),
+shopbag:G(`
+  ...N....N...
+  ...N....N...
+  ..NN....NN..
+  pppppppppppp
+  pppppppppppp
+  pppppPPppppp
+  ppppPPPPpppp
+  pppppPPppppp
+  pppppppppppp
+  pppppppppppp`),
+hourglass:G(`
+  NNNNNNNNNN
+  .wwwwwwww.
+  .wyyyyyyw.
+  ..wyyyyw..
+  ...wyyw...
+  ...wwyw...
+  ..wwwyww..
+  .wwwwywww.
+  .wyyyyyyw.
+  NNNNNNNNNN`),
+cutlery:G(`
+  K.K.K....kk.
+  K.K.K...kkkk
+  KKKKK...kkkk
+  .KKK....kkkk
+  ..K......kk.
+  ..K......k..
+  ..K......k..
+  ..K......k..
+  ..K......k..`),
+boba:G(`
+  .......rr...
+  ......rr....
+  .....rr.....
+  ..wwwwwwww..
+  ..CCCCCCCC..
+  ..CCCCCCCC..
+  ...CCCCCC...
+  ...NCNCNC...
+  ...CNCNCN...
+  ....CCCC....`),
+menu:G(`
+  .mmmmmmmmmm.
+  mmccccccccmm
+  mmcmmmmmmcmm
+  mmccccccccmm
+  mmcmmmmcccmm
+  mmccccccccmm
+  mmcmmmmmmcmm
+  mmccccccccmm
+  .mmmmmmmmmm.`),
+notepad:G(`
+  wwwwwwwww..y
+  wkkkkkkkw.yy
+  wwwwwwwwwyy.
+  wkkkkkwwyy..
+  wwwwwwwyy...
+  wkkkkkwNw...
+  wwwwwwwwwk..`),
+takeaway:G(`
+  ..N......N..
+  ...N....N...
+  .wwwwwwwwww.
+  wwwwwwwwwwww
+  .wwwwwwwwww.
+  .wwwrrrrwww.
+  ..wwrwwrww..
+  ..wwwwwwww..`),
+halal:G(`
+  ...GGGGGG...
+  .GGGGGGGGGG.
+  .GGGwwGGGGG.
+  GGGwwGGGGwGG
+  GGwwGGGGwwwG
+  GGwwGGGGGwGG
+  GGwwGGGGGGGG
+  .GGwwGGGGGG.
+  .GGGwwwGGGG.
+  ...GGGGGG...`),
+drumstick:G(`
+  ....nnnn....
+  ...nnnnnn...
+  ..nnYnnnnn..
+  ..nnnnnnnn..
+  ..nnnnnnnn..
+  ...nnnnnn...
+  ....nnnww...
+  .......ww...
+  ......wwww..
+  ......w..w..`),
+noodles:G(`
+  .......N....
+  ......N.....
+  ..yyyyNyyy..
+  .yyyyNyyyyy.
+  rrrrrrrrrrrr
+  rwrrrrrrrrwr
+  .rrrrrrrrrr.
+  ..rrrrrrrr..
+  ....RRRR....`),
+coffee:G(`
+  ...k..k.....
+  ....k..k....
+  ............
+  .wwwwwwww...
+  .wNNNNNNwww.
+  .wwwwwwwww.w
+  .wwwwwwwww.w
+  .wwwwwwwwww.
+  ..wwwwwww...`),
+chili:G(`
+  ..........G.
+  .........GG.
+  ........GG..
+  ......rrr...
+  ....rrrrr...
+  ..rrrrrrr...
+  .rrwrrrr....
+  rrrrrrr.....
+  rrrrr.......
+  .rr.........`),
+ice:G(`
+  ..ssssssss..
+  .sswsssssbs.
+  sswwssssbbs.
+  swssssssbbs.
+  ssssssssbbs.
+  ssssssssbbs.
+  ssssssssbb..
+  .bbbbbbbbb..`),
+thermo:G(`
+  ....ww......
+  ...wrrw.....
+  ...wrrw..k..
+  ...wrrw.k...
+  ...wrrw..k..
+  ...wrrw.....
+  ..wrrrrw....
+  ..rrrrrr....
+  ..rrrrrr....
+  ...rrrr.....`),
+calc:G(`
+  KKKKKKKKKK
+  KggggggggK
+  KggggggggK
+  KKKKKKKKKK
+  KwwKwwKwwK
+  KKKKKKKKKK
+  KwwKwwKwwK
+  KKKKKKKKKK
+  KwwKwwKrrK
+  KKKKKKKKKK`),
+pin:G(`
+  ...rrrrrr...
+  ..rrrrrrrr..
+  .rrrwwwwrrr.
+  .rrwwwwwwrr.
+  .rrwwwwwwrr.
+  .rrrwwwwrrr.
+  ..rrrrrrrr..
+  ...rrrrrr...
+  ....rrrr....
+  .....rr.....`),
+map:G(`
+  lllgggllllgg
+  lrlgggllllgg
+  llrrggllllgg
+  lllgrrrllllg
+  lllgggrrlllg
+  lllgggllrrlg
+  lllgggllllrg`),
+bolt:G(`
+  .....yyyy.
+  ....yyyy..
+  ...yyyy...
+  ..yyyy....
+  .yyyyyyyy.
+  .....yyy..
+  ....yyy...
+  ...yyy....
+  ..yy......
+  .y........`),
+traffic:G(`
+  .KKKKK.
+  KKrrrKK
+  KKrrrKK
+  KKKKKKK
+  KKyyyKK
+  KKyyyKK
+  KKKKKKK
+  KKgggKK
+  KKgggKK
+  .KKKKK.
+  ...K...
+  ...K...`),
+scooter:G(`
+  ..........NN..
+  .........N....
+  .mmmmm...N....
+  .mmmmm..NN....
+  .mmmmmmmmmm...
+  .mmmmmmmmmmm..
+  ..xx.....xx...
+  .xkkx...xkkx..
+  ..xx.....xx...`),
+tower:G(`
+  .PPPPPP.
+  .PbPPbP.
+  .PPPPPP.
+  .PbPPbP.
+  .PPPPPP.
+  .PbPPbP.
+  .PPPPPP.
+  .PbPPbP.
+  .PPnnPP.
+  .PPnnPP.`),
+door:G(`
+  .nnnnnnnn.
+  .nNNNNNNn.
+  .nNnnnnNn.
+  .nNnnnnNn.
+  .nNnnnnNn.
+  .nNnnnyNn.
+  .nNnnnnNn.
+  .nNnnnnNn.
+  .nNNNNNNn.
+  cccccccccc`),
+shirt:G(`
+  ..gggwwggg..
+  .gggggggggg.
+  gggggggggggg
+  gg.gggggg.gg
+  ...gggggg...
+  ...gggggg...
+  ...gggggg...
+  ...gggggg...`),
+dice:G(`
+  .wwwwwwwwww.
+  wwwwwwwwwwww
+  wwmmwwwwwwww
+  wwmmwwwwwwww
+  wwwwwmmwwwww
+  wwwwwmmwwwww
+  wwwwwwwwmmww
+  wwwwwwwwmmww
+  wwwwwwwwwwww
+  .wwwwwwwwww.`),
+stopwatch:G(`
+  .....kk......
+  ....kkkk.....`).concat(clock('b','x'))
+};
+S.n1=tile('1','P','m');S.n2=tile('2','P','m');S.n3=tile('3','P','m');S.n4=tile('4','P','m');S.n5=tile('5','P','m');
+S.n10=tile('10','l','G');S.n100=tile('100','l','G');S.rm=coin('RM');S.clock=clock('w','x');
+S.today=cal(G('xx\nxx'),'r');S.tomorrow=cal(ARROW.r,'G');
+S.left=sign(ARROW.l);S.right=sign(ARROW.r);S.ahead=sign(ARROW.u);S.park=sign(text('P'));
+S.cheap=stamp(G(`
+  ...cccccccccc
+  ..ccccccccccc
+  .cc.ccccccccc
+  .cc.ccccccccc
+  ..ccccccccccc
+  ...cccccccccc`),G(`..x..
+  ..x..
+  xxxxx
+  .xxx.
+  ..x..`),'G',6,0);
+S.sale=stamp(G(`
+  ...pppppppppp
+  ..ppppppppppp
+  .pp.ppppppppp
+  .pp.ppppppppp
+  ..ppppppppppp
+  ...pppppppppp`),text('%'),'m',6,0);
+S.hi=bubbleAt(SMILE,'m');S.thanks=bubbleAt(HEART,'r');S.ok=bubbleAt(CHECK,'G');S.ask=bubbleAt(text('?'),'m');S.talk=bubbleAt(DOTS,'m');
+
+/* ---- set 2 ---- */
+const blank=(w,h)=>Array.from({length:h},()=>'.'.repeat(w));
+const over=(base,g,dx,dy)=>{const b=base.map(r=>[...r]);g.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.'&&b[y+dy]&&b[y+dy][x+dx]!==undefined)b[y+dy][x+dx]=c}));return b.map(r=>r.join(''))};
+const tint=(g,col)=>g.map(r=>r.replace(/x/g,col));
+Object.assign(S,{
+me:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  ...tptptt...
+  ....tttt....
+  ..pppppppp..
+  .pppmpmpppp.
+  .tppmmmpppt.
+  ..pppmpppp..
+  ..bb....bb..`),
+you:G(`
+  ........NNNN...
+  .......NNNNNN..
+  .......NttttN..
+  .......txttxt..
+  .......tptptt..
+  ..m.....tttt...
+  ..mm..gggggggg.
+  mmmmm.gggggggg.
+  ..mm..tggggggt.
+  ..m...gggggggg.
+  .......bb..bb..`),
+no:stamp(circle(12,'r'),G(`xx..xx
+  .xxxx.
+  ..xx..
+  .xxxx.
+  xx..xx`),'w'),
+star:G(`
+  ......y......
+  .....yyy.....
+  .....yyy.....
+  yyyyyyyyyyyyy
+  .yyyyyyyyyyy.
+  ..yyxyyyxyy..
+  ...ypyyypy...
+  ...yyyyyyy...
+  ..yyyyyyyyy..
+  ..yyyy.yyyy..
+  .yyy.....yyy.
+  .yy.......yy.`),
+thumbs:G(`
+  ....tt.......
+  ...tttt......
+  ...tttt......
+  ..ttttt......
+  bb.tttttttt..
+  bbttttttttttt
+  bbtttTTTTTTTt
+  bbttttttttttt
+  bbtttTTTTTTT.
+  bbtttttttttt.
+  bb.tTTTTTTT..
+  ....tttttt...`),
+tick:stamp(box(12,12,'g'),CHECK,'w'),
+nametag:G(`
+  .mmmmmmmmmmmm.
+  mmwmwmwwmwmwmm
+  mmmmmmmmmmmmmm
+  wwwwwwwwwwwwww
+  wwxxwwxwwxxxww
+  wwxwxwxwwxwwww
+  wwwwwwwwwwwwww
+  mmmmmmmmmmmmmm
+  .mmmmmmmmmmmm.`),
+sunrise:G(`
+  ......yy......
+  ..y...yy...y..
+  ...y......y...
+  .....YYYY.....
+  ....YyyyyY....
+  ...YyyyyyyY...
+  ...YyxyyxyY...
+  bbbbbbbbbbbbbb
+  bsbbbbbbbbbsbb
+  bbbbsssbbbbbbb
+  bbbbbbbbbbbbbb`),
+tie:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  ...ttttTt...
+  ....tttt....
+  ..BBBwwBBB..
+  .BBBBrrBBBB.
+  .BBBBrrBBBB.
+  .tBBBrrBBBt.
+  ..BBBBBBBB..
+  ..xx....xx..`),
+payslip:G(`
+  ..gggggggg..
+  ..gllggllg..
+  ..glgggglg..
+  wwwwwwwwwwww
+  wkwwwwwwwwkw
+  wwkwwwwwwkww
+  wwwkwwwwkwww
+  wwwwkkkkwwww
+  wwwwwwwwwwww
+  wwwwwwwwwwww`),
+badge:G(`
+  .....kk.....
+  ....k..k....
+  ..vvvvvvvv..
+  ..vwwwwwwv..
+  ..vwNNNNwv..
+  ..vwNttNwv..
+  ..vwttttwv..
+  ..vwbbbbwv..
+  ..vwwwwwwv..
+  ..vxxxxxxv..
+  ..vvvvvvvv..`),
+sleepy:G(`
+  ..........bbb
+  ...yyyyyy..b.
+  .yyyyyyyyybbb
+  .yyyyyyyyyy..
+  yyxxyyyyxxyy.
+  yyyyyyyyyyyy.
+  yypyyyyyypyy.
+  yyyyyxxyyyyy.
+  .yyyyyyyyyy..
+  ...yyyyyy....`),
+late:stamp(over(blank(17,13),clock('P','x'),0,0),text('!'),'r',14,4),
+chart:G(`
+  wwwwwwwwwwww
+  wwwwwwwwwrrw
+  wwwwwwwwwrrw
+  wwwwwwbbwrrw
+  wwwwwwbbwrrw
+  wwwggwbbwrrw
+  wwwggwbbwrrw
+  wKKKKKKKKKKw
+  wwwwwwwwwwww`),
+printer:G(`
+  ...wwwwww...
+  ...wkkkkw...
+  ...wwwwww...
+  .KKKKKKKKKK.
+  KkkkkkkkkkgK
+  KkkkkkkkkkkK
+  KKKKKKKKKKKK
+  KKwwwwwwwwKK
+  .KwkkkkkwwK.
+  ..wwwwwwww..`),
+pen:G(`
+  ..........mm
+  .........mmm
+  ........mmm.
+  .......mmm..
+  ......mmm...
+  .....mmm....
+  ....ccm.....
+  ....xc......
+  .xx.x.......
+  x..x........
+  KKKKKKKKKKKK`),
+big:stamp(box(14,12,'s'),big(text('L')),'B'),
+small:over(blank(14,12),stamp(box(8,8,'P'),text('S'),'m'),3,4),
+palette:G(`
+  ...ccccccc...
+  .ccrrcccyycc.
+  ccrrrcccyyycc
+  cccccccccccc.
+  cbbbcccc.....
+  cbbbccc......
+  cccccccc.....
+  ccggccccccc..
+  .cgggcppcc...
+  ..cccppcc....`),
+basket:G(`
+  ....NNNN....
+  ...N....N...
+  ..rrygg.y...
+  .rrryggyyy..
+  nnnnnnnnnnnn
+  nNnNnNnNnNnN
+  .nnnnnnnnnn.
+  .nNnNnNnNnN.
+  ..nnnnnnnn..`),
+swap:stamp(stamp(blank(10,13),ARROW.r,'b',1,0),ARROW.l,'m',1,7),
+refund:over(over(blank(17,13),coin('RM'),4,0),tint(ARROW.l,'m'),0,7),
+soup:G(`
+  ...k..k..k..
+  ....k..k..k.
+  ............
+  yYyyyGyyYyyy
+  wwwwwwwwwwww
+  .wwwbwwbwww.
+  .wwwwwwwwww.
+  ..wwwwwwww..
+  ...kkkkkk...`),
+sugar:G(`
+  ...wwwwwk...
+  ...wwwwwk...
+  ...wwwwwk...
+  ...kkkkkk...
+  wwwwwkwwwwwk
+  wwwwwkwwwwwk
+  wwwwwkwwwwwk
+  kkkkkkkkkkkk`),
+less:over(over(blank(15,10),G(`
+  ssssssss
+  ssssssss
+  ssssssss
+  ssssssss
+  ssssssss
+  sYYYYYYs
+  sYYYYYYs
+  .ssssss.`),0,1),tint(ARROW.d,'m'),9,1),
+stop:stamp(circle(14,'r'),G(`..x.x.x..
+  ..x.x.x.x
+  x.x.x.x.x
+  x.xxxxxxx
+  xxxxxxxxx
+  .xxxxxxxx
+  ..xxxxxx.
+  ..xxxxxx.`),'w'),
+soda:G(`
+  .....mm.
+  .....m..
+  ..kkkm..
+  .kkkkkk.
+  .rrrrrr.
+  .rwrrrr.
+  .rwrwwr.
+  .rwwwwr.
+  .rwrrrr.
+  .rrrrrr.
+  .kkkkkk.`),
+steak:G(`
+  ...rrrrrr...
+  .rrrRrrrrr..
+  rrrrrrRrrrrr
+  rrRrrrrrwwrr
+  rrrrrRrrwwrr
+  .rrrrrrrrrr.
+  ..wwrrrrrr..`),
+pig:G(`
+  .pp......pp.
+  .ppp....ppp.
+  ..pppppppp..
+  .pppppppppp.
+  ppxppppppxpp
+  pppppppppppp
+  ppppmmmmpppp
+  pppmxmmxmppp
+  .pppmmmmppp.
+  ..pppppppp..`),
+full:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyxyyyyxyy.
+  yyxyxyyxyxyy
+  yyyyyyyyyyyy
+  yppyyyyyyppy
+  yyyyxxxxyyyy
+  .yyyyxxyyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+here:sign(ARROW.d,'m'),
+there:G(`
+  ........rrr.
+  ........rrrr
+  ........rrr.
+  ........N...
+  ........N...
+  .......gNg..
+  ggg..gggggg.
+  gggggggggggg`),
+turn:sign(G(`.....x..
+  .....xx.
+  xxxxxxxx
+  xxxxxxxx
+  xx...xx.
+  xx...x..
+  xx......
+  xx......`),'G'),
+road:G(`
+  ggg.KKwKK.ggg
+  ggg.KKKKK.ggg
+  gg.KKKwKKK.gg
+  gg.KKKKKKK.gg
+  g.KKKKwKKKK.g
+  g.KKKKKKKKK.g
+  .KKKKKwKKKKK.
+  .KKKKKwKKKKK.
+  KKKKKKKKKKKKK`),
+lift:G(`
+  ..m......m..
+  .mmm....mmm.
+  KKKKKKKKKKKK
+  KssssKssssKK
+  KssssKssssyK
+  KssssKssssKK
+  KssssKssssyK
+  KssssKssssKK
+  KssssKssssKK
+  KKKKKKKKKKKK`),
+parcel:G(`
+  CCCCCnnCCCCC
+  CCCCCnnCCCCC
+  nnnnnnnnnnnn
+  CCCCCnnCCCCC
+  CCCCCnnCCCCC
+  CCCCCnnCwwwC
+  CCCCCnnCwwwC
+  CCCCCnnCCCCC`),
+durian:G(`
+  .....N......
+  .g...N...g..
+  ..ggggggggg.
+  .gGggGggGgg.
+  gggGggGggGgg
+  .gggGyyGgggg
+  gGgggGggGggg
+  .ggGggGggGg.
+  ..ggggggggg.
+  .g...g...g..`),
+banana:G(`
+  ..........N
+  .........yN
+  ........yyY
+  .......yyyY
+  ......yyyY.
+  ....yyyyYY.
+  N.yyyyyYY..
+  NyyyyYYY...
+  .YYYY......`),
+veg:G(`
+  ..gg..gg....
+  .gggggggg...
+  ggGgggGggg..
+  gggGggGgggg.
+  .ggGgGgggg..
+  ..ggwwwgg...
+  ...wwwww....
+  ...wwwww....
+  ....www.....`),
+milk:G(`
+  ...bb...
+  ..bbbb..
+  .bbbbbb.
+  wwwwwwww
+  wwbbwwww
+  wbbbbwww
+  wwwwbbww
+  wwwwwwww
+  wwwwwwww`),
+wind:G(`
+  .......bbb...
+  ..........b..
+  bbbbbbbbbb...
+  .............
+  bbbbbbbbbbbb.
+  ...........b.
+  ........bbb..`),
+cloud:G(`
+  .....www......
+  ....wwwww.....
+  ..wwwwwwwwww..
+  .wwwwwwwwwwww.
+  wwwwwwwwwwwwww
+  wwwwxwwwwxwwww
+  wwwpwwxxwwpwww
+  .ssssssssssss.`),
+sea:G(`
+  ..bbb.....bbb.
+  .bwbbb...bwbbb
+  bbbbbbb.bbbbbb
+  BBBBBBBBBBBBBB
+  bbbbbbbbbbbbbb
+  bbsbbbbbbbsbbb
+  BBBBBBBBBBBBBB`),
+cow:G(`
+  .c........c.
+  .cc......cc.
+  nnwwwNNwwwnn
+  .wwxwwwwxww.
+  .wwwwwwwwww.
+  .PPPPPPPPPP.
+  .PPxPPPPxPP.
+  .PPPPPPPPPP.
+  ..PPPPPPPP..`),
+monkey:G(`
+  ...nnnnnn...
+  ..nnnnnnnn..
+  TnnttnnttnnT
+  TnttxttxttnT
+  .nttttttttn.
+  .nnttttttnn.
+  ..nttxxttn..
+  ...nnnnnn...`),
+mosquito:G(`
+  ..ss..ss.....
+  .ssss.ssss...
+  ..ssssssss...
+  .KKKKKKKxx...
+  KkKkKkKKxxxxx
+  .KKKKKKKxx...
+  ..x..x..x....
+  .x..x..x.....`),
+friends:G(`
+  .....r.r.....
+  .....rrr.....
+  ......r......
+  .yyyy...pppp.
+  yyyyyy.pppppp
+  yxyyxy.pxppxp
+  yyyyyy.pppppp
+  yyxxyy.ppxxpp
+  .yyyy...pppp.
+  bbbbbb.gggggg
+  bbbbbb.gggggg`),
+wallet:G(`
+  ..ggggggg...
+  ..glllllg...
+  nnnnnnnnnnn.
+  nnnnnnnnnnnn
+  nnnnnnnNNNNN
+  nnnnnnnNyyNN
+  nnnnnnnNNNNN
+  nnnnnnnnnnnn
+  .nnnnnnnnnn.`),
+toilet:stamp(box(14,12,'B'),G(`.x..x..x.
+  ....x....
+  xxx.x..x.
+  xxx.x.xxx
+  x.x.x.xxx
+  x.x.x.x.x`),'w'),
+mobile:G(`
+  xxxxxxxx
+  xbbbbbbx
+  xbsbbbbx
+  xbpbgbbx
+  xbbbbbbx
+  xbbbbbbx
+  xbbbbbbx
+  xxxkkxxx
+  xxxxxxxx`)
+});
+S.n6=tile('6','P','m');S.n7=tile('7','P','m');S.n8=tile('8','P','m');S.n9=tile('9','P','m');S.n0=tile('0','P','m');
+S.n1000=tile('1000','l','G',17,12);
+S.half=circle(13,'w').map(r=>[...r].map((c,x)=>c!=='.'&&x>=7?'y':c).join(''));
+S.yesterday=cal(ARROW.l,'B');S.week=cal(text('7'),'m');
+
+/* ---- set 3 ---- */
+const SCHK=G(`....x
+  ...x.
+  x.x..
+  .x...`);
+const SX=G(`x...x
+  .x.x.
+  ..x..
+  .x.x.
+  x...x`);
+/* small round badge in the top-right corner */
+const badge=(base,gl,f,ink='w')=>{const w=Math.max(...base.map(r=>r.length)),h=base.length;
+  return over(over(blank(w+3,h+3),base,0,3),stamp(circle(9,f),gl,ink),w+3-9,0)};
+const PALM=G(`..x.x.x..
+  ..x.x.x.x
+  x.x.x.x.x
+  x.xxxxxxx
+  xxxxxxxxx
+  .xxxxxxxx
+  ..xxxxxx.
+  ..xxxxxx.`);
+const mirror=g=>g.map(r=>[...r].reverse().join(''));
+const ring=(n,f,hole)=>circle(n,f).map((r,y)=>[...r].map((c,x)=>((x-(n-1)/2)**2+(y-(n-1)/2)**2<=hole)?'.':c).join(''));
+const STAR5=G(`..x..
+  .xxx.
+  xxxxx
+  .xxx.
+  .x.x.`);
+Object.assign(S,{
+gift:G(`
+  ..rr...rr..
+  ...rr.rr...
+  .....r.....
+  yyyyyryyyyy
+  yyyyyryyyyy
+  .yyyyryyyy.
+  .yyyyryyyy.
+  .yyyyryyyy.
+  .yyyyryyyy.`),
+openbox:G(`
+  C........C
+  CC......CC
+  .CC....CC.
+  nnnnnnnnnn
+  nNNNNNNNNn
+  CCCCCCCCCC
+  CCCCCCCCCC
+  CCCCCCCCCC
+  CCCCCCCCCC`),
+shrug:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  t...tttt...t
+  tt.rrrrrr.tt
+  .trrrrrrrrt.
+  ..rrrrrrrr..
+  ..rrrrrrrr..
+  ..bb....bb..`),
+love:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  yyryryyryryy
+  yyrrryyrrryy
+  yyyryyyyryyy
+  ypyyyyyyyypy
+  yyyxyyyyxyyy
+  .yyyxxxxyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+think:G(`
+  ..wwww.wwww..
+  .wwwwwwwwwwww
+  wwwwwwwwwwwww
+  wwkwwkwwkwwww
+  wwwwwwwwwwwww
+  .wwwwwwwwwww.
+  ..www..www...
+  .............
+  ..ww.........
+  .............
+  ww...........`),
+cap:G(`
+  ......V......
+  ....VVVVV....
+  ..VVVVVVVVV..
+  VVVVVVVVVVVVV
+  ..VVVVVVVVVy.
+  ...VVVVVVV.y.
+  ...VVVVVVV.y.
+  ...........yy`),
+maru:ring(12,'g',7),
+ban:Array.from({length:13},(_,y)=>Array.from({length:13},(_,x)=>{const d=(x-6)**2+(y-6)**2;return d>41.75?'.':(d<=16&&Math.abs(x+y-12)>1)?'w':'r'}).join('')),
+shoe:G(`
+  .rrrrr.......
+  .rwrwrr......
+  .rrrrrrr.....
+  .rrrrrrrrrr..
+  rrrrrrrrrrrrr
+  wwwwwwwwwwwww
+  .kkkkkkkkkkk.`),
+silhouette:G(`
+  ....KKKK....
+  ...KKKKKK...
+  ...KKKKKK...
+  ...KKKKKK...
+  ....KKKK....
+  ..KKKKKKKK..
+  .KKKKKKKKKK.
+  .KKKKKKKKKK.
+  ..KKKKKKKK..`),
+hmm:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yxyyyyyxyy.
+  yyyyyyyyyyyy
+  yyyxyyyyxyyy
+  yyyxyyyyxyyy
+  yyyyyyyyyyyy
+  yyyyyyxxxyyy
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+zen:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yxyyxyyxyyxy
+  yyxxyyyyxxyy
+  ypyyyyyyyypy
+  yyyyxyyxyyyy
+  .yyyyxxyyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+wowface:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yyyxyyyyxyyy
+  yyyxyyyyxyyy
+  ypyyyyyyyypy
+  yyyyyxxyyyyy
+  yyyyxrrxyyyy
+  .yyyyxxyyyy.
+  ...yyyyyy...`),
+firework:G(`
+  .....y.....
+  ..m..y..m..
+  ...m.y.m...
+  ....m.m....
+  yyyy.p.yyyy
+  ....m.m....
+  ...m.y.m...
+  ..m..y..m..
+  .....y.....`),
+strong:G(`
+  .........ttt.
+  ........ttttt
+  ........ttttt
+  .........ttt.
+  .........tt..
+  ...tttt..tt..
+  ..tttttt.tt..
+  .ttttttttttt.
+  rtttttttttt..
+  rrtttttttt...
+  rr...........`),
+cone:G(`
+  .....Y.....
+  ....YYY....
+  ....www....
+  ...YYYYY...
+  ...YYYYY...
+  ..wwwwwww..
+  ..YYYYYYY..
+  .YYYYYYYYY.
+  KKKKKKKKKKK`),
+tired:G(`
+  ...yyyyyy..b.
+  .yyyyyyyyy.bb
+  .yyyyyyyyyy.b
+  yxxxyyyyxxxy.
+  yyyyyyyyyyyy.
+  ypyyyyyyyypy.
+  yyyyyyyyyyyy.
+  yyyyxyxyxyyy.
+  .yyyyyyyyyy..
+  ...yyyyyy....`),
+trophy:G(`
+  .yyyyyyyyy.
+  yyyyyyyyyyy
+  y.yyyyyyy.y
+  y.yyyYyyy.y
+  .yyyyYyyyy.
+  ..yyyyyyy..
+  ...yyyyy...
+  .....y.....
+  .....Y.....
+  ...YYYYY...
+  ..nnnnnnn..`),
+invite:G(`
+  PPPPPPPPPPPP
+  pPPPPPPPPPPp
+  ppPPPPPPPPpp
+  pppPPrrPPppp
+  pppprrrrpppp
+  ppppprrppppp
+  pppppppppppp
+  pppppppppppp`),
+shake:G(`
+  bbb.........rrr
+  bbbttt...TTTrrr
+  bbbttttTTTTTrrr
+  bbbtttTtTtTTrrr
+  bbb.ttttttt.rrr
+  ......ttt......`),
+megaphone:G(`
+  .........m
+  .......mmm
+  ..k..mmmmm
+  kkkkmmmmmm
+  kkkkmmmmmm
+  ..k..mmmmm
+  .......mmm
+  .........m`),
+ear:G(`
+  ..tttttt..
+  .tttTTTttt
+  ttTTttTTtt
+  ttTttttTtt
+  ttTtttTTtt
+  ttTttTTtt.
+  .ttTttt...
+  .ttTtt....
+  ..tTtt....
+  ...ttt....`),
+eye:G(`
+  ..x.x..x.x..
+  ..wwwwwwww..
+  .wwwbbbbwww.
+  wwwbBxxBbwww
+  wwwbBxxBbwww
+  .wwwbbbbwww.
+  ..wwwwwwww..`),
+clap:over(over(stamp(blank(19,10),G('x.x\n.x.\nx.x'),'y',8,0),tint(PALM,'t'),0,2),tint(mirror(PALM),'t'),10,2),
+repeat:sign(G(`..xxxx.x
+  .x....xx
+  x....xxx
+  x.......
+  .......x
+  xxx....x
+  xx....x.
+  x.xxxx..`),'V'),
+lantern:G(`
+  .....N.....
+  ....yyy....
+  ..rrrrrrr..
+  .rrRrrrRrr.
+  rrrRrrrRrrr
+  rrrRrrrRrrr
+  rrrRrrrRrrr
+  .rrRrrrRrr.
+  ..rrrrrrr..
+  ....yyy....
+  ....y.y....
+  ....y.y....`),
+ketupat:G(`
+  .....g.g.....
+  ......g......
+  ......l......
+  .....lgl.....
+  ....lglgl....
+  ...lglglgl...
+  ..lglglglgl..
+  .lglglglglgl.
+  ..lglglglgl..
+  ...lglglgl...
+  ....lglgl....
+  .....lgl.....
+  ......l......`),
+abc:tile('ABC','s','B'),
+bed:G(`
+  nn...........
+  nn.ww........
+  nnwwwwppppppp
+  nnpPpPpPpPpPp
+  nnppppppppppp
+  nnnnnnnnnnnnn
+  n...........n`),
+cake:G(`
+  ..y...y...y..
+  ..p...p...p..
+  ..p...p...p..
+  .wwwwwwwwwww.
+  wwpwwwpwwwpww
+  PPPPPPPPPPPPP
+  PrPPPrPPPrPPP
+  PPPPPPPPPPPPP
+  ccccccccccccc
+  PPPPPPPPPPPPP
+  .kkkkkkkkkkk.`),
+angpau:G(`
+  rrrrrrrrrr
+  rRRRRRRRRr
+  rrRRRRRRrr
+  rrrRRRRrrr
+  rrrryyrrrr
+  rrryyyyrrr
+  rrrryyrrrr
+  rrrrrrrrrr
+  rrrrrrrrrr
+  rrrrrrrrrr`),
+chair:G(`
+  .nnnnnnn.
+  .nNNNNNn.
+  .nNNNNNn.
+  .nNNNNNn.
+  .nnnnnnn.
+  ppppppppp
+  nnnnnnnnn
+  .n.....n.
+  .n.....n.
+  .n.....n.`),
+dad:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  ...tNNNNt...
+  ....tttt....
+  ..bbbbbbbb..
+  .bbbbybbbbb.
+  .tbbbbbbbbt.
+  ..bbbbbbbb..
+  ..xx....xx..`),
+mom:G(`
+  ....mmmm....
+  ...mmmmmm...
+  ..mmttttmm..
+  ..mtxttxtm..
+  ..mtpttptm..
+  ..mmtxxtmm..
+  .mmmmmmmmmm.
+  .mmmmmmmmmm.
+  .tvvvvvvvvt.
+  ..vvvvvvvv..
+  ..xx....xx..`),
+kid:over(blank(13,13),G(`
+  ..NNNNN..
+  .NNNNNNN.
+  .NtttttN.
+  .txtttxt.
+  .tptttpt.
+  ..ttxtt..
+  ..ggggg..
+  .tgggggt.
+  ..ggggg..
+  ..b...b..`),2,3),
+teacher:stamp(G(`
+  nnnnnnnnnnnnn
+  nGGGGGGGGGGGn
+  nGGGGGGGGGGGn
+  nGGGGGGGGGGGn
+  nGGGGGGGGGGGn
+  nGGGGGGGGGGGn
+  nnnnnnnnnnnnn
+  .n.........n.
+  n...........n`),text('1+2'),'w',1,1),
+doctor:G(`
+  ....NNNN....
+  ...NNNNNN...
+  ...NttttN...
+  ...txttxt...
+  ...tptptt...
+  ....tttt....
+  ..wwwKKwww..
+  .wwwKwwKrww.
+  .twwwKKrrrt.
+  ..wwwwwwrw..
+  ..bb....bb..`),
+hospital:G(`
+  ..wwwwwwww..
+  ..wwwrrwww..
+  ..wwrrrrww..
+  ..wwwrrwww..
+  wwwwwwwwwwww
+  wbbwwbbwwbbw
+  wwwwwwwwwwww
+  wbbwwnnwwbbw
+  wwwwwnnwwwww`),
+school:G(`
+  ......Nmm....
+  ......Nmmm...
+  ......N......
+  .....rrr.....
+  ...rrrrrrr...
+  .rrrrrrrrrrr.
+  rrrrrrrrrrrrr
+  .yyyyyyyyyyy.
+  .ybbyyyyybby.
+  .ybbyynyybby.
+  .yyyyynyyyyy.`),
+wash:G(`
+  ...KKK......
+  ....K.......
+  .KKKKKKKK...
+  .KkkkkkkKK..
+  .KKKKKKKKKK.
+  ........KK..
+  .........b..
+  ........bbb.
+  ........bb..
+  .pppp.......
+  .pPPp...b...`),
+weather:G(`
+  ..y...y.......
+  ...yyyy.......
+  .yyyyyyy......
+  ..yyyyy.www...
+  yyyyyywwwwww..
+  ..yyywwwwwwww.
+  .y.wwwwwwwwwww
+  ...wwwwwwwwwww
+  ....ssssssssss`),
+sick:G(`
+  ...llllll....
+  .llllllllll..
+  .llllllllll..
+  llxxxllxxxll.
+  llllllllllll.
+  llllllllllll.
+  lllllxxwwwwwr
+  .llllllllll..
+  ...llllll....`)
+});
+Object.assign(S,{
+yes:badge(S.person,SCHK,'G'),notme:badge(S.person,SX,'r'),emptybox:badge(S.openbox,SX,'r'),
+know:bubbleAt(text('!'),'G'),what:tint(big(text('?')),'m'),who:badge(S.silhouette,text('?'),'m'),
+why:badge(S.hmm,text('?'),'B'),when:badge(S.clock,text('?'),'m'),where:badge(S.map,text('?'),'m'),
+ate:badge(S.rice,text('?'),'m'),howru:badge(S.smile,text('?'),'m'),dict:badge(S.book,text('?'),'m'),
+wow:badge(S.wowface,text('!'),'m'),
+rate:over(over(over(blank(17,8),tint(STAR5,'y'),0,3),tint(STAR5,'y'),6,0),tint(STAR5,'k'),12,3),
+come:over(over(blank(16,10),S.door,6,0),tint(ARROW.r,'G'),0,2),
+moonzz:stamp(over(blank(16,14),S.moon,0,2),G('xxxx\n..x.\n.x..\nxxxx'),'b',12,0)
+});
+
+/* ---- set 4: tema ---- */
+const recolor=(g,map)=>g.map(r=>[...r].map(c=>map[c]||c).join(''));
+const BLOB=G(`
+  ...ffff.....
+  ..ffffff.ff.
+  .fffffffffff
+  .fhffffffff.
+  ffhfffffff..
+  .ffffffffff.
+  ..fffffffff.
+  .ff.ffffff..
+  .....ff.....`);
+const blobC=(f,h)=>recolor(BLOB,{f,h});
+const HRT5=G(`xx.xx
+  xxxxx
+  .xxx.
+  ..x..`);
+const ZZ=G(`xxxx
+  ..x.
+  .x..
+  xxxx`);
+const CLK=G(`.xxx.
+  x.x.x
+  x.xxx
+  x...x
+  .xxx.`);
+const BACKG=G(`..x..
+  .x...
+  xxxxx
+  .x...
+  ..x..`);
+const SUNG=G(`x.x.x
+  .xxx.
+  xxxxx
+  .xxx.
+  x.x.x`);
+const FOOT=G(`.xx.
+  xxxx
+  xxxx
+  .xx.
+  .xx.`);
+const DROP=G(`..x..
+  .xxx.
+  xxxxx
+  .xxx.`);
+const solid=(w,h,f)=>Array.from({length:h},()=>f.repeat(w));
+const shape=(w,h,fn,f)=>Array.from({length:h},(_,y)=>Array.from({length:w},(_,x)=>fn(x,y)?f:'.').join(''));
+const faceE=(w,h,eyes)=>stamp(shape(w,h,(x,y)=>((x-(w-1)/2)/(w/2))**2+((y-(h-1)/2)/(h/2))**2<=1,'y'),eyes,'x');
+const figP=(h,c)=>['.tt.','tttt','tttt','.tt.'].concat(Array(h).fill(c.repeat(4)));
+const duoP=(A,B)=>{const H=Math.max(A.length,B.length),pad=g=>Array(H-g.length).fill('....').concat(g);const a=pad(A),b=pad(B);return a.map((r,i)=>r+'..'+b[i])};
+const hbar=(a,b,ca,cb)=>[...Array(3).fill(ca.repeat(a)),'',...Array(3).fill(cb.repeat(b))];
+const WHEEL=G(`.KKK.
+  K...K
+  K.k.K
+  K...K
+  .KKK.`);
+Object.assign(S,{
+/* warna */
+cred:blobC('r','w'),cyellow:blobC('y','w'),cblue:blobC('B','s'),cgreen:blobC('G','l'),cwhite:blobC('w','k'),cblack:blobC('z','K'),
+cpurple:blobC('V','v'),cpink:blobC('p','P'),corange:blobC('Y','y'),cgrey:blobC('K','k'),cbrown:blobC('n','C'),
+gold:G(`
+  ....w.......
+  ...www......
+  ....w.......
+  ...yyyyyyy..
+  ..ywwyyyyyy.
+  .ywyyyyyyyyY
+  yyyyyyyyyyYY
+  YYYYYYYYYYY.`),
+/* bentuk */
+circ:circle(12,'b'),square:solid(11,11,'g'),rect:solid(15,8,'p'),
+tri:Array.from({length:8},(_,i)=>'.'.repeat(7-i)+'y'.repeat(2*i+1)),
+oval:shape(15,9,(x,y)=>((x-7)/7.5)**2+((y-4)/4.5)**2<=1,'v'),
+rhombus:shape(13,13,(x,y)=>Math.abs(x-6)+Math.abs(y-6)<=6,'r'),
+starshape:tint(big(STAR5),'y'),heartshape:tint(big(HEART),'p'),
+shapes:over(over(over(blank(14,14),circle(7,'b'),0,0),Array.from({length:5},(_,i)=>'.'.repeat(4-i)+'y'.repeat(2*i+1)),5,1),solid(6,6,'g'),2,7),
+/* ciri-ciri */
+tallp:duoP(figP(9,'m'),figP(3,'k')),shortp:duoP(figP(9,'k'),figP(3,'m')),
+long:hbar(14,6,'m','k'),shortl:hbar(14,6,'k','m'),
+many:(()=>{const a='rr.yy.bb.gg',b='pp.GG.rr.yy',c='bb.rr.yy.pp';return[a,a,'',b,b,'',c,c]})(),
+fat:faceE(15,11,G('x.....x\n.......\n...x...')),thin:faceE(7,14,G('x.x\n...\n.x.')),
+new:stamp(stamp(over(blank(16,15),S.shirt,0,3),G('.x.\nxxx\n.x.'),'y',13,0),G('x'),'y',11,3),
+old:stamp(recolor(S.shirt,{g:'k',w:'K'}),G('xx\nxx'),'n',7,5),
+dirty:stamp(stamp(stamp(S.shirt,G('xx\nxx'),'n',3,4),G('xx\n.x'),'n',7,7),G('x'),'n',5,2),
+handmirror:G(`
+  ...kkkkk...
+  ..ksssssk..
+  .kssswsssk.
+  .ksswssssk.
+  .ksssssssk.
+  .ksssssssk.
+  ..ksssssk..
+  ...kkkkk...
+  .....p.....
+  .....p.....
+  ....ppp....`),
+bunny:G(`
+  ..w....w..
+  .wpw..wpw.
+  .wpw..wpw.
+  .wpw..wpw.
+  ..wwwwww..
+  .wwwwwwww.
+  wwwxwwxwww
+  wpwwwwwwpw
+  wwwwppwwww
+  .wwwwwwww.
+  ..wwwwww..`),
+smart:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  xxxxxxxxxxxx
+  yxssxyyxssxy
+  yxxxxyyxxxxy
+  yyyyyyyyyyyy
+  .yyyxxxxyyy.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+clean:G(`
+  .y....sss...
+  yyy..swsss..
+  .y...sssss..
+  .ss...sss...
+  swss.....y..
+  .ss.....yyy.
+  ...ssss..y..
+  ..swssss....
+  ..ssssss....
+  ...ssss.....`),
+cold:G(`
+  .....b.....
+  ...b.b.b...
+  ....bbb....
+  .b...b...b.
+  ..b..b..b..
+  bbbbbbbbbbb
+  ..b..b..b..
+  .b...b...b.
+  ....bbb....
+  ...b.b.b...
+  .....b.....`),
+elephant:G(`
+  .N......N...
+  ..N....N....
+  ...NNNN.....
+  ..NwNNN..NN.
+  ..NNNN.NNNNN
+  ...NN.NNNNNN
+  ..N.N.N.NN..
+  .N..N..N.N..`),
+feather:G(`
+  ........ww
+  ......wwww
+  .....wwwkw
+  ....wwwkww
+  ...wwwkww.
+  ..wwwkww..
+  ..wwkww...
+  .wwkww....
+  .wkww.....
+  .k........
+  k.........`),
+wall:G(`
+  rrrcrrrcrrrc
+  cccccccccccc
+  rcrrrcrrrcrr
+  cccccccccccc
+  rrrcrrrcrrrc
+  cccccccccccc
+  rcrrrcrrrcrr
+  cccccccccccc
+  rrrcrrrcrrrc`),
+easy:tile('1+1','l','G',13,12),
+happy:badge(S.smile,HRT5,'r'),
+lowbat:G(`
+  KKKKKKKKKKK.
+  KrrwwwwwwwKK
+  KrrwwwwwwwKK
+  KrrwwwwwwwKK
+  KKKKKKKKKKK.`),
+hungry:badge(G(`
+  bbbbbbbbbbbb
+  bkkkkkkkkkkb
+  .bbbbbbbbbb.
+  ..bbbbbbbb..
+  ...kkkkkk...`),text('!'),'r'),
+thirsty:badge(G(`
+  ssssssss
+  ssssssss
+  ssssssss
+  ssssssss
+  ssssssss
+  ssssssss
+  .ssssss.`),DROP,'B'),
+bee:G(`
+  ....ss.ss....
+  ...sss.sss...
+  ....ss.ss....
+  ..yyxxyyxxy..
+  .yxyxxyyxxyy.
+  .yyyxxyyxxyyx
+  ..yyxxyyxxy..`),
+lazycat:badge(S.cat,ZZ,'s','B'),
+shy:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yyyyyyyyyyyy
+  yxxyyyyyyxxy
+  yyyyyyyyyyyy
+  pppyyyyyyppp
+  yyyyyxxyyyyy
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+far:G(`
+  .KKK..KKK.
+  .KKK..KKK.
+  KKKKKKKKKK
+  KKKKKKKKKK
+  KbbK..KbbK
+  KbsK..KbsK
+  KbbK..KbbK
+  .KK....KK.`),
+near:over(over(blank(18,15),S.home,0,3),S.pin,8,0),
+/* perbuatan */
+hammer:G(`
+  .KKKKKK....
+  KKKKKKKK...
+  .KKKKKK....
+  ...nn......
+  ...nn......
+  ...nn......
+  ...nn......
+  ...nn......
+  ...NN......`),
+wrench:G(`
+  .KK.KK.
+  .KK.KK.
+  .KKKKK.
+  ..KKK..
+  ..KKK..
+  ..KKK..
+  ..KKK..
+  ..KKK..
+  .KKKKK.
+  .KK.KK.`),
+feet:G(`
+  ........nn.
+  .......nnnn
+  .......nnnn
+  ........nn.
+  ..nn.......
+  .nnnn......
+  .nnnn...nn.
+  ..nn...nnnn
+  .......nnnn
+  ........nn.`),
+run:stamp(over(blank(17,8),S.shoe,4,1),G('xxx\n...\nxx.\n...\nxxx'),'b',0,2),
+bench:G(`
+  nnnnnnnnnnnn
+  NNNNNNNNNNNN
+  nnnnnnnnnnnn
+  ............
+  nnnnnnnnnnnn
+  NNNNNNNNNNNN
+  .K........K.
+  .K........K.`),
+podium:over(over(blank(12,14),S.person,0,0),solid(12,3,'m'),0,11),
+opendoor:G(`
+  KKKKKKKKKK..
+  KyyyyyynnN..
+  KyyyyyynnnN.
+  KyyyyyynnnN.
+  KyyyyyynnynN
+  KyyyyyynnnN.
+  KyyyyyynnnN.
+  KyyyyyynnN..
+  KKKKKKKKKK..`),
+bulboff:recolor(S.bulb,{y:'k',Y:'K'}),
+claw:G(`
+  ....KK....
+  ....KK....
+  ..KKKKKK..
+  .K......K.
+  K..rrrr..K
+  K.rrwrrr.K
+  .K.rrrr.K.`),
+give:over(over(blank(18,9),tint(ARROW.r,'m'),0,2),S.gift,7,0),
+pencil:G(`
+  .........pp
+  ........yyp
+  .......yyy.
+  ......yyy..
+  .....yyy...
+  ....yyy....
+  ...yyy.....
+  ..ccy......
+  ..cc.......
+  .x.........`),
+openbook:G(`
+  .wwwww.wwwww.
+  wwkkkwwwkkkww
+  wwwwwwwwwwwww
+  wwkkkwwwkkkww
+  wwwwwwwwwwwww
+  wwkkwwwwkkkww
+  BBBBBBwBBBBBB
+  .BBBBBBBBBBB.`),
+backpack:G(`
+  ...vvvvv...
+  ..v.....v..
+  .vvvvvvvvv.
+  vvvvvvvvvvv
+  vvVVVVVVVvv
+  vvVvvvvvVvv
+  vvVVVyVVVvv
+  vvvvvvvvvvv
+  .vvvvvvvvv.`),
+teach:over(over(blank(17,13),S.teacher,0,0),tint(G('x.....\n.x....\n..x...\n...x..\n....x.\n.....x'),'N'),10,6),
+torch:G(`
+  .........yy...
+  KKKKKKKKyyyyy.
+  KrKKKKKKsyyyyy
+  KKKKKKKKsyyyyy
+  KKKKKKKKyyyyy.
+  .........yy...`),
+wait:badge(S.person,CLK,'w','x'),
+live:badge(S.home,HRT5,'r'),
+back:badge(S.home,BACKG,'G'),
+in:over(over(blank(12,17),tint(ARROW.d,'G'),3,0),S.openbox,1,8),
+out:over(over(blank(12,17),tint(ARROW.u,'r'),3,0),S.openbox,1,8),
+hanger:over(over(blank(12,15),G('.....KK.....\n....K..K....\n..KKKKKKKK..'),0,0),recolor(S.shirt,{g:'m'}),0,3),
+laugh:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yxyyyyyyxy.
+  yyyxyyyyxyyy
+  yyxyyyyyyxyy
+  yyyyyyyyyyyy
+  yxxxxxxxxxxy
+  yyxrrrrrrxyy
+  .yyxxxxxxyy.
+  ...yyyyyy...`),
+cry:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yyxxxyyxxxyy
+  ybyyyyyyyyby
+  ybyyyyyyyyby
+  ybyyxxxxyyby
+  .byxyyyyxyb.
+  .yyyyyyyyyy.
+  ...yyyyyy...`),
+wakeup:badge(S.bed,SUNG,'b','y'),
+ringing:stamp(over(blank(16,10),S.mobile,4,0),G('x..............x\n.x............x.\n.x............x.\nx..............x'),'m',0,3),
+steering:Array.from({length:13},(_,y)=>Array.from({length:13},(_,x)=>{const d=Math.hypot(x-6,y-6);
+  return d>6.4?'.':d>=4.3?'K':d<=1.6?'k':(y===6||(x===6&&y>6))?'K':'.'}).join('')),
+hearts:over(over(blank(15,13),S.heart,0,2),tint(HEART,'p'),8,0),
+umbrella:G(`
+  .....N.....
+  ...mmpmm...
+  ..mmmpmmm..
+  .mmmmpmmmm.
+  mmmmmpmmmmm
+  m.m..N..m.m
+  .....N.....
+  .....N.....
+  .....N.....
+  ..N..N.....
+  ...NN......`),
+push:over(over(blank(18,9),tint(ARROW.r,'B'),0,1),box(9,9,'C'),9,0),
+pull:over(over(over(blank(19,9),box(9,9,'C'),0,0),G('nnn'),9,4),tint(ARROW.r,'m'),11,2),
+place:over(over(over(over(blank(14,15),tint(ARROW.d,'m'),4,0),box(6,4,'C'),4,8),solid(14,1,'n'),0,12),G('.n..........n.\n.n..........n.'),0,13),
+/* hobi */
+hobbyheart:badge(S.heart,STAR5,'y'),
+mic:G(`
+  ...kkk...
+  ..kKkKk..
+  ..kkkkk..
+  ..kKkKk..
+  ...kkk...
+  ....m....
+  ....m....
+  ....m....
+  ...mmm...`),
+disco:G(`
+  ....K....
+  ....K....
+  ..kwkwk..
+  .kwkwkwk.
+  wkwkwkwkw
+  kwkwkwkwk
+  wkwkwkwkw
+  .wkwkwkw.
+  ..kwkwk..`),
+swimring:ring(13,'r',8).map((r,y)=>[...r].map((c,x)=>c==='r'&&((x<6&&y<6)||(x>6&&y>6))?'w':c).join('')),
+bookstack:G(`
+  .rrrrrrrrrr.
+  .rwwwwwwwwr.
+  ..gggggggggg
+  ..gwwwwwwwwg
+  BBBBBBBBBBB.
+  BwwwwwwwwwB.`),
+brush:G(`
+  ..........mm
+  .........mmm
+  ........kmm.
+  .......kk...
+  ......nn....
+  .....nn.....
+  ....nn......
+  ...nn.......
+  ..nn........
+  .nn.........`),
+ball:G(`
+  ....wwww....
+  ..wwwxxwww..
+  .wwwxxxxwww.
+  .xwwwxxwwwx.
+  xxwwwwwwwwxx
+  xwwwwwwwwwwx
+  wwwxwwwwxwww
+  wwxxxwwxxxww
+  .wwxwwwwxww.
+  .wwwwwwwwww.
+  ..wwwxxwww..
+  ....wwww....`),
+shuttle:G(`
+  w...w...w
+  ww.www.ww
+  .wwwwwww.
+  .wkwkwkw.
+  ..wwwww..
+  ..kkkkk..
+  ..rrrrr..
+  ..rrrrr..
+  ...rrr...`),
+medal:G(`
+  bb....rr
+  .bb..rr.
+  ..bbrr..
+  ...yy...
+  ..yyyy..
+  .yyYYyy.
+  .yyYYyy.
+  ..yyyy..`),
+rod:G(`
+  ...........n
+  ..........nk
+  .........n.k
+  ........n..k
+  .......n...k
+  ......n....k
+  .....n.....k..
+  ....n....bbbb.
+  ...N....bxbbbb
+  ..N......bbbb.
+  .N............`),
+camera:G(`
+  ..KKK.......
+  pppppppppppp
+  ppppxxxxppyp
+  pppxbbbbxppp
+  pppxbsbbxppp
+  pppxbbbbxppp
+  ppppxxxxpppp
+  pppppppppppp`),
+gamepad:G(`
+  ..vvvvvvvvvv..
+  .vvvvvvvvvvvv.
+  vvxvvvvvvvrvvv
+  vxxxvvvvvgvbvv
+  vvxvvvvvvvyvvv
+  vvvvvvvvvvvvvv
+  vvvv......vvvv
+  .vv........vv.`),
+popcorn:G(`
+  ..w.ww.w..
+  .wwwwwwwww.
+  wwywwwywwww
+  wwwwywwwyww
+  rwrwrwrwrwr
+  rwrwrwrwrwr
+  .rwrwrwrwr.
+  .rwrwrwrwr.
+  ..rwrwrwr..`),
+plane:G(`
+  ......B......
+  .....www.....
+  .....wbw.....
+  ..wwwwwwwww..
+  wwwwwwwwwwwww
+  .....www.....
+  .....www.....
+  ....wwwww....
+  ...w.www.w...`),
+headphones:G(`
+  ...mmmmmm...
+  ..m......m..
+  .m........m.
+  .m........m.
+  mmm......mmm
+  mmm......mmm
+  mmm......mmm`),
+bike:over(over(over(blank(15,10),WHEEL,0,5),WHEEL,10,5),G(`
+  ..NN.....NN.
+  ...r......r.
+  ...rrrrrrrr.
+  ...r....r.r.
+  ...r...r...r
+  ..r.r.r....r
+  ..r..r......`),0,0),
+summit:over(over(blank(16,12),S.mountain,0,4),G('Nmmm\nNmm.\nN...\nN...'),6,0),
+/* aktiviti */
+toothbrush:G(`
+  ..wwww........
+  .wwwwww.......
+  .s.s.s........
+  .sssss........
+  bbbbbbbbbbbbbb
+  .bbbbbbbbbbbbb`),
+bath:G(`
+  ..........s..
+  .KK....s.sss.
+  K..K..sssssss
+  K.wwwwwwwwwww
+  wwwwwwwwwwwww
+  wwwwwwwwwwwww
+  .wwwwwwwwwww.
+  ..K.......K..`),
+breakfast:over(over(blank(14,13),S.bread,0,0),S.egg,2,5),
+pot:G(`
+  ...k..k..k...
+  ....k..k..k..
+  ....KKKKK....
+  .KKKKKKKKKKK.
+  KKrrrrrrrrrKK
+  .rrrrrrrrrrr.
+  .rrrrrrrrrrr.
+  ..rrrrrrrrr..`),
+washer:G(`
+  wwwwwwwwww
+  wKwwwwgrww
+  wwwwwwwwww
+  wwwKKKKwww
+  wwKbbbbKww
+  wwKbsbbKww
+  wwKbbbbKww
+  wwwKKKKwww
+  wwwwwwwwww`),
+dishes:G(`
+  .......s....
+  ..s...sss..s
+  .sss...s....
+  wwwwwwwwwwww
+  .kkkkkkkkkk.
+  wwwwwwwwwwww
+  .kkkkkkkkkk.
+  wwwwwwwwwwww
+  ..kkkkkkkk..`),
+broom:G(`
+  ..........n.
+  .........n..
+  ........n...
+  .......n....
+  ......n.....
+  .....yy.....
+  ...yyyyy....
+  ..yYyYyYy...
+  .yYyYyYyYy..
+  yYyYyYyYyY..`),
+bin:G(`
+  ...KKKK...
+  .KKKKKKKK.
+  ..GGGGGG..
+  ..GgGgGG..
+  ..GgGgGG..
+  ..GgGgGG..
+  ..GgGgGG..
+  ...GGGG...`),
+groceries:G(`
+  ...g.g..Y...
+  ..ggggg.YY..
+  ..ggGgg.YY..
+  .CCCCCCCCCC.
+  .CCCCCCCCCC.
+  .CnnnnnnnnC.
+  .CCCCCCCCCC.
+  .CCCCCCCCCC.
+  .CCCCCCCCCC.`),
+bus:G(`
+  yyyyyyyyyyyyyy
+  ysssysssysssyy
+  ysssysssysssyy
+  yyyyyyyyyyyyyy
+  yyyyyyyyyyyyyy
+  YYYYYYYYYYYYYY
+  ..xx......xx..`),
+stroll:badge(S.tree,FOOT,'n'),
+wifi:G(`
+  ...BBBBBBB...
+  .BBBBBBBBBBB.
+  BB.........BB
+  ....BBBBB....
+  ...BBBBBBB...
+  ..BB.....BB..
+  ......B......
+  .....BBB.....
+  ......B......`),
+chat:over(over(blank(18,14),S.talk,0,0),recolor(mirror(S.talk),{w:'P'}),4,3),
+bags:over(over(blank(16,15),S.shopbag,0,0),S.shopbag,4,3),
+dumbbell:G(`
+  mm.......mm
+  mmm.....mmm
+  mmmKKKKKmmm
+  mmmKKKKKmmm
+  mmm.....mmm
+  mm.......mm`)
+});
+
+/* ---- set 5: rupanya sama ---- */
+const BOWL=['wwwwwwwwwwww','.wwwrwwwrww.','..wwwwwwww..','...kkkkkk...'];
+Object.assign(S,{
+tauke:G(`
+  NNNNNNNNNNNNN
+  NcnccncccnccN
+  NrrrcrrrcrrrN
+  NcnccncccnccN
+  NNNNNNNNNNNNN
+  NcnccncccnccN
+  NyyycyyycyyyN
+  NyyycyyycyyyN
+  NcnccncccnccN
+  NNNNNNNNNNNNN`),
+tofu:G(`
+  .wwwwww.......
+  wwwwwwwk......
+  wwwwwwwk.wwww.
+  wwwwwwwkwwwwwk
+  kkkkkkk.wwwwwk
+  ........kkkkk.
+  bbbbbbbbbbbbbb
+  .bbbbbbbbbbbb.`),
+sprouts:G(`
+  .yy..yy..yy.
+  ..c...c..c..
+  ..c..c...c..
+  ..c..c..c...
+  .cc..c..c...`).concat(BOWL),
+bihun:G(`
+  ..........n.
+  .........n..
+  ....ccccnc..
+  ..cwcwcwcwc.
+  .wcwcwcwcwcw
+  rrrrrrrrrrrr
+  .rrwrrrrwrr.
+  ..rrrrrrrr..
+  ...RRRRRR...`),
+kuetiau:G(`
+  ....YnYnYn....
+  ..YnYgYnYnYg..
+  .nYnYnYnrnYnY.
+  wwwwwwwwwwwwww
+  .kkkkkkkkkkkk.`),
+tanghun:G(`
+  ...ss..ss...
+  ..sssssssss.
+  .ssksssksss.
+  bbbbbbbbbbbb
+  .bBbbbbbbBb.
+  ..bbbbbbbb..
+  ...BBBBBB...`),
+pau:G(`
+  .....ww.....
+  ....wwkw....
+  ..wwkwwkww..
+  .wwwwrwwwww.
+  wwwwwwwwwwww
+  wwwwwwwwwwww
+  .wwwwwwwwww.
+  CCCCCCCCCCCC`),
+capcai:G(`
+  ...gg.YY.....
+  ..gGgYYYww...
+  .gGgGgYwwwg..
+  .YYgwwgGgYYg.
+  wwwwwwwwwwwww
+  .kkkkkkkkkkk.`),
+cup:G(`
+  ..k..k...
+  ...k..k..
+  .........
+  wwwwwwwww
+  bbbbbbbbb
+  wwwwwwwww
+  .wwwwwww.
+  ..wwwww..
+  kkkkkkkkk`),
+kuih:G(`
+  rrrrrr.......
+  PPPPPP.gggggg
+  rrrrrr.gggggg
+  PPPPPP.gggggg
+  rrrrrr.wwwwww
+  PPPPPP.wwwwww
+  GGGGGGGGGGGGG`),
+paint:G(`
+  .kKKKKKKKk.
+  KbbbbbbbbbK
+  kbbbbbbbbbk
+  kkbkkkkkkkk
+  kkbkwwwwkkk
+  kkkkwbbwkkk
+  kkkkwwwwkkk
+  kkkkkkkkkkk
+  .kkkkkkkkk.`),
+loft:badge(S.home,ARROW.u,'B'),
+beca:over(over(G(`
+  ...rrrrrr......
+  ..rr....rr.....
+  ..rcccccrr.....
+  ..rcccccrr.....
+  ..rrrrrrrr..NN.
+  ....r...r...N..
+  ....rrrrrrrrN..`).concat(blank(15,5)),WHEEL,1,7),WHEEL,9,7),
+satay:G(`
+  ...NNN.NNN.NNN..
+  nnnNYNnNYNnNYNnn
+  ...NNN.NNN.NNN..
+  ................
+  ...NNN.NNN.NNN..
+  nnnNYNnNYNnNYNnn
+  ...NNN.NNN.NNN..
+  GGGGGGGGGGGGGGGG`),
+curry:G(`
+  ...k..k..k..
+  ....k..k..k.
+  ............
+  YYYYnYYYYnYY
+  YYnnYYYYYYYY`).concat(BOWL),
+kampung:G(`
+  ......NN......
+  ....NNnnNN....
+  ..NNnnnnnnNN..
+  NNnnnnnnnnnnNN
+  .CCCCCCCCCCCC.
+  .CbbCCCCCCnnC.
+  .CbbCCCCCCnnC.
+  .CCCCCCCCCnnC.
+  .NNNNNNNNNNNN.
+  .N....N.....N.
+  .N....N.....N.
+  GGGGGGGGGGGGGG`),
+rojak:G(`
+  ...g..y.Y...
+  ..YgNyNgNy..
+  .NyNgNYNyNg.`).concat(BOWL),
+sarong:G(`
+  .BBBBBBBBBB.
+  .BbBbBbBbBb.
+  .bBbBbBbBbB.
+  .BBBBBBBBBB.
+  .rrrrrrrrrr.
+  .BbBbBbBbBb.
+  .bBbBbBbBbB.
+  .BbBbBbBbBb.
+  .rrrrrrrrrr.
+  .bBbBbBbBbB.
+  .BbBbBbBbBb.
+  .BBBBBBBBBB.`),
+police:G(`
+  ...BBBBBBB...
+  .BBBBBBBBBBB.
+  BBBBByyyBBBBB
+  BBBByyyyyBBBB
+  .BBBByyyBBBB.
+  ..wwwwwwwww..
+  .zzzzzzzzzzz.
+  ...zzzzzz....`),
+taxi:G(`
+  .....rrrr.....
+  ...yyyyyyyy...
+  ..ysssyysssy..
+  .yysssyysssyy.
+  yyyyyyyyyyyyyy
+  yzyzyzyzyzyzyy
+  YYYYYYYYYYYYYY
+  ..zzz....zzz..`),
+lorry:G(`
+  CCCCCCCCC.....
+  CCCCCCCCC.....
+  CCCCCCCCCrrr..
+  CCCCCCCCCrssr.
+  CCCCCCCCCrrrrr
+  KKKKKKKKKKKKKK
+  .zzz.....zzz..`),
+sofa:G(`
+  ..mmmmmmmmmm..
+  ..mmmmmmmmmm..
+  ..mmmmmmmmmm..
+  mmmmmmmmmmmmmm
+  mmppppppppppmm
+  mmppppppppppmm
+  mmmmmmmmmmmmmm
+  .N..........N.`)
+});
+
+/* ---- set 6: room items (drawn at one shared pixel scale, room = 64 x 48) ---- */
+Object.assign(S,{
+rbed:G(`
+  mm................
+  mmm...............
+  mmmwww............
+  mmmwwwwppppppppppm
+  mmmppppppppppppppm
+  mmmPPPPPPPPPPPPPPm
+  mmnnnnnnnnnnnnnnnm
+  .N..............N.`),
+rchair:G(`
+  .nnnnn.
+  .nNNNn.
+  .nNNNn.
+  .nNNNn.
+  nnnnnnn
+  nnnnnnn
+  .N...N.
+  .N...N.
+  .N...N.`),
+rtable:G(`
+  nnnnnnnnnnnnnn
+  NNNNNNNNNNNNNN
+  .N..........N.
+  .N..........N.
+  .N..........N.
+  .N..........N.`),
+rlamp:G(`
+  .yyyy.
+  yyyyyy
+  yyyyyy
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  ..KK..
+  .KKKK.`),
+rplant:G(`
+  ..g.g...
+  .gGgGg..
+  gGgGgGg.
+  .gGgGgg.
+  ..gGg...
+  ...G....
+  .rrrrr..
+  .rrrrr..
+  ..rrr...`),
+rshelf:G(`
+  nnnnnnnnnnnn
+  nrrbbmyygvvn
+  nrrbbmyygvvn
+  nnnnnnnnnnnn
+  nyygvvrrbbmn
+  nyygvvrrbbmn
+  nnnnnnnnnnnn
+  nbbmmyyrrggn
+  nbbmmyyrrggn
+  nnnnnnnnnnnn
+  .N........N.`),
+rward:G(`
+  NNNNNNNNNNNN
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCYnnYCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  nCCCCnnCCCCn
+  NNNNNNNNNNNN
+  .N........N.`),
+rtv:G(`
+  zzzzzzzzzzzzzz
+  zbbbbbbbbbbbbz
+  zbsbbbbbbbbbbz
+  zbbbbbbbbbbbbz
+  zbbbbbbbbbbbbz
+  zbbbbbbbbbbbbz
+  zzzzzzzzzzzzzz
+  .....zzzz.....
+  ...nnnnnnnn...
+  ...nNNNNNNn...
+  ...nnnnnnnn...`),
+rfan:G(`
+  ..sssss..
+  .ssKKKss.
+  sssKKKsss
+  ssKKKKKss
+  sssKKKsss
+  .ssKKKss.
+  ..sssss..
+  ....K....
+  ....K....
+  ....K....
+  ....K....
+  ....K....
+  ..KKKKK..`),
+rfridge:G(`
+  wwwwwwwww
+  wwwwwwwKw
+  wwwwwwwKw
+  wwwwwwwww
+  kkkkkkkkk
+  wwwwwwwww
+  wwwwwwwKw
+  wwwwwwwKw
+  wwwwwwwKw
+  wwwwwwwww
+  wwwwwwwww
+  wwwwwwwww
+  .K.....K.`),
+rrug:G(`
+  .pppppppppppppppppp.
+  pPpPpPpPpPpPpPpPpPpP
+  PpPpPpPpPpPpPpPpPpPp
+  .pppppppppppppppppp.`),
+rteddy:G(`
+  nn....nn
+  nnnnnnnn
+  .nxnnxn.
+  .nnCCnn.
+  ..nnnn..
+  .nnnnnn.
+  nnnCCnnn
+  .nnnnnn.
+  .nn..nn.`),
+rcat:G(`
+  K....K..
+  KK..KK..
+  KKKKKK..
+  KxKKxK..
+  KKpKKK.K
+  .KKKKK.K
+  .KKKKKKK
+  .KK.KK..`),
+rtank:G(`
+  kkkkkkkkkk
+  kbbbbbbbbk
+  kbbYYYbbbk
+  kbYYYYbbbk
+  kbbbbbgbbk
+  kbbbbgGbbk
+  kCCCCCCCCk
+  kkkkkkkkkk`),
+rwindow:G(`
+  mmmmmmmmmmmmmmmmm
+  ppwwwwwwwwwwwwwpp
+  ppwssssswssssswpp
+  ppwsswwswssssswpp
+  ppwssssswsswwswpp
+  ppwssssswssssswpp
+  ppwwwwwwwwwwwwwpp
+  ppwssssswssssswpp
+  ppwssssswssssswpp
+  ppwssssswssssswpp
+  ppwgggggwgggggwpp
+  ppwwwwwwwwwwwwwpp
+  .p.............p.`),
+rpic:G(`
+  YYYYYYYYYY
+  YssssssyyY
+  YssssssyyY
+  YssssssssY
+  YsssgssssY
+  YssgGgsgsY
+  YgGgGgGgGY
+  YYYYYYYYYY`),
+rclock:G(`
+  ..zzzz..
+  .zwwwwz.
+  zwwzwwwz
+  zwwzwwwz
+  zwwzzzwz
+  zwwwwwwz
+  .zwwwwz.
+  ..zzzz..`),
+rwshelf:G(`
+  ..g.......yy..
+  .gGg..m...yy..
+  .rrr..mm..YY..
+  nnnnnnnnnnnnnn
+  .N..........N.`),
+rmirror:G(`
+  .mmmmmm.
+  mssssssm
+  mswssssm
+  msswsssm
+  mssssssm
+  mssssssm
+  mssssssm
+  mssssssm
+  mssssssm
+  .mmmmmm.`),
+rflags:G(`
+  KKKKKKKKKKKKKKKK
+  rrr.yyy.bbb.ggg.
+  .r...y...b...g..`)
+});
+/* ---- avatar: 14 x 21 layers; t = skin, H = hair colour (both recoloured) ---- */
+const AW=14,AH=21;
+const lay=fn=>Array.from({length:AH},(_,y)=>Array.from({length:AW},(_,x)=>fn(x,y)||'.').join(''));
+const rowsTo=(rows)=>lay((x,y)=>{const r=rows[y];const c=r&&r[x];return c&&c!=='.'?c:''});
+const inTop=(x,y)=>(y>=9&&y<=13&&x>=2&&x<=11)||(y>=14&&y<=15&&x>=5&&x<=8);
+const inLong=(x,y)=>inTop(x,y)||(y===16&&x>=4&&x<=9);
+const inPants=(x,y)=>(y===16&&x>=4&&x<=9)||(y>=17&&y<=19&&[4,5,8,9].includes(x));
+const AV={
+  base:rowsTo(['','....tttttt....','...tttttttt...','...tttttttt...','...ttxttxtt...','...tpttttpt...','...tttRRttt...','....tttttt....','......tt......',
+    '..tttttttttt..','..tttttttttt..','..tttttttttt..','..tttttttttt..','..tttttttttt..','..tt.tttt.tt..','..tt.tttt.tt..','....tttttt....','....tt..tt....','....tt..tt....','....tt..tt....','...zzz..zzz...']),
+  top:{
+    tee:lay((x,y)=>inTop(x,y)?(y===9&&(x===6||x===7)?'P':'p'):''),
+    shirt:lay((x,y)=>inTop(x,y)?(y===9&&(x===5||x===8)?'k':(x===6&&y>=10&&y%2===1)?'K':'w'):''),
+    hoodie:lay((x,y)=>inTop(x,y)?(y===12&&x>=5&&x<=8?'V':'v'):(y===8&&[4,5,8,9].includes(x))?'v':''),
+    jacket:lay((x,y)=>inTop(x,y)?(x===6||x===7?(y===9?'G':'w'):(y===11&&(x===4||x===9))?'G':'g'):''),
+    apron:lay((x,y)=>inTop(x,y)?(x>=4&&x<=9&&y>=10?'w':'r'):(y===16&&x>=4&&x<=9)?'w':''),
+    dress:lay((x,y)=>inTop(x,y)?(y===13?'m':'p'):(y>=16&&y<=18&&x>=(y===16?4:3)&&x<=(y===16?9:10))?(y===18?'m':'p'):''),
+    melayu:lay((x,y)=>(y>=14&&y<=16&&x>=4&&x<=9)?((x+y)%2?'Y':'R'):inLong(x,y)?(y===9&&(x===6||x===7)?'Y':'b'):''),
+    kurung:lay((x,y)=>(inLong(x,y)||(y===17&&x>=4&&x<=9))?((x*2+y)%5===0?'y':'p'):'')},
+  bottom:{
+    jeans:lay((x,y)=>inPants(x,y)?(y===16&&(x===6||x===7)?'b':'B'):''),
+    pants:lay((x,y)=>inPants(x,y)?'z':''),
+    shorts:lay((x,y)=>(y===16&&x>=4&&x<=9)||(y===17&&[4,5,8,9].includes(x))?'C':''),
+    skirt:lay((x,y)=>(y===16&&x>=4&&x<=9)||(y===17&&x>=3&&x<=10)?(x%2?'r':'R'):''),
+    sarong:lay((x,y)=>y>=16&&y<=19&&x>=3&&x<=10?((x+y)%2?'g':'G'):'')},
+  hair:{
+    short:rowsTo(['....HHHHHH....','...HHHHHHHH...','..HHHHHHHHHH..','..HH.HHHH.HH..','..H........H..']),
+    long:rowsTo(['....HHHHHH....','...HHHHHHHH...','..HHHHHHHHHH..','..HH.HHHH.HH..','.HH........HH.','.HH........HH.','.HH........HH.','.HH........HH.','.HH........HH.','.HH........HH.','.HH........HH.']),
+    pony:rowsTo(['....HHHHHH....','...HHHHHHHH...','..HHHHHHHHHHH.','..HH.HHHH.HHH.','..H........HH.','...........HH.','...........HH.','............H.']),
+    buns:rowsTo(['.HH.HHHHHH.HH.','.HHHHHHHHHHHH.','..HHHHHHHHHH..','..HH.HHHH.HH..','..H........H..'])},
+  head:{
+    tudung:rowsTo(['....vvvvvv....','...vvvvvvvv...','..vvvvvvvvvv..','..vv......vv..','..vv......vv..','..vv......vv..','..vv......vv..','..vvv....vvv..','..vvvvvvvvvv..','.vvvvvvvvvvvv.','.VVVVVVVVVVVV.']),
+    cap:rowsTo(['....rrrrrr....','...rrrrrrrr...','...rrrrrrrrrrr']),
+    songkok:rowsTo(['...zzzzzzzz...','...zzzzzzzz...']),
+    bow:rowsTo(['.........rr.rr','..........rrr.'])},
+  face:{glasses:rowsTo(['','','','','....zxzzxz....'])}};
+function avatarGrid(a){
+  let g=recolor(AV.base,{t:a.skin||'t'});
+  const add=l=>{if(l)g=over(g,l,0,0)};
+  if(a.top!=='dress')add(AV.bottom[a.bottom]);
+  add(AV.top[a.top]);
+  if(a.head!=='tudung')add(recolor(AV.hair[a.hair]||AV.hair.short,{H:a.hc||'N'}));
+  add(AV.face[a.face]);add(AV.head[a.head]);
+  return g}
+
+/* ---- set 7: fridge food (fruit, vegetables, meals, drinks, sweets) ---- */
+Object.assign(S,{
+watermelon:G(`
+  rrrrrrrrrrrrr
+  rrxrrrrxrrrxr
+  .rrrrxrrrrrr.
+  ..rrrrrrxrr..
+  ..wwwwwwwww..
+  ...ggggggg...
+  ....GGGGG....`),
+orange:G(`
+  .....G.....
+  ....gG.....
+  ..YYYYYYY..
+  .YyyYYYYYY.
+  YyyYYYYYYYO
+  YyYYYYYYYYO
+  YYYYYYYYYYO
+  YYYYYYYYYOO
+  .YYYYYYYOO.
+  ..OOOOOOO..`),
+grape:G(`
+  .....N....
+  ....Ng....
+  ...vVgg...
+  ..vwvVv...
+  .vVvVwVv..
+  ..vVvVvV..
+  ...vVwV...
+  ....vV....`),
+strawberry:G(`
+  ..gGgGg..
+  ...gGg...
+  .rrrrrrr.
+  rryrrryrr
+  rrrrrrrrr
+  .ryrrryr.
+  .rrrrrrr.
+  ..ryrrr..
+  ...rrr...
+  ....r....`),
+mango:G(`
+  ........Gg.
+  ......YYG..
+  ...YYYyyYY.
+  .YYyyyyyyYO
+  YyyyyyyyyYO
+  YyyyyyyyYOO
+  .YyyyyyYOO.
+  ..OOOOOOO..`),
+pineapple:G(`
+  .g..G..g.
+  ..gGgGg..
+  ...GgG...
+  ..YyYyY..
+  .YyOyOyY.
+  .yOyOyOy.
+  .YyOyOyY.
+  .yOyOyOy.
+  .YyOyOyY.
+  ..YOOOY..`),
+coconut:G(`
+  ...NNNNN...
+  ..NnNNNNN..
+  .NnNNNNNNN.
+  NNnNNxNxNNN
+  NNNNNNxNNNN
+  NNNNNNNNNNN
+  .NNNNNNNNN.
+  ..NNNNNNN..
+  ...NNNNN...`),
+carrot:G(`
+  .......g.g
+  ........gG
+  ......YYg.
+  .....YYYY.
+  ....YYOY..
+  ...YYYY...
+  ..YOYY....
+  .YYY......
+  YY........`),
+tomato:G(`
+  ....gG....
+  ..rgGGgr..
+  .rrrgrrrr.
+  rrwrrrrrrr
+  rwrrrrrrrR
+  rrrrrrrrrR
+  .rrrrrrrR.
+  ..RRRRRR..`),
+corn:G(`
+  .....yy...
+  ....yyyY..
+  ...yYyYy..
+  ...yyyyY..
+  ..gyYyYy..
+  .gGyyyyYg.
+  .gGyYyYgG.
+  ..gGyyGgG.
+  ...gGGGg..
+  ....gGG...`),
+cucumber:G(`
+  ........GG.
+  ......GGgGG
+  ....GGgglGG
+  ..GGgglgGG.
+  GGgglgGG...
+  GglgGG.....
+  .GGG.......`),
+onion:G(`
+  .....g.....
+  .....g.....
+  ....vVv....
+  ..vvvVvvv..
+  .vvVvvvVvv.
+  vvVvvvvvVvv
+  vvVvvvvvVvv
+  .vvVvvvVvv.
+  ..vvvvvvv..
+  ....kkk....`),
+nasilemak:G(`
+  ..gGGGGGGGGg..
+  .gGwwwwwrrRGg.
+  gGwwwwwwrRRRGg
+  gGwwwwwwnnnnGg
+  gGwwwyywnNnNGg
+  gGgwwywwlglgGg
+  .gGGGGGGGGGGg.`),
+friedrice:G(`
+  ....yyyyy....
+  ..yyCygyCyy..
+  .yCyYyyCyYyy.
+  yyyCyyYyyCgyy
+  kwwwwwwwwwwwk
+  .kkkkkkkkkkk.`),
+dumpling:G(`
+  ....w.w.w.....
+  ...wkwkwkw....
+  ..wwwwwwwww...
+  .wwwwwwwwwwk..
+  wwwwwwwwwwwkk.
+  .kkkkkkkkkkk..`),
+roticanai:G(`
+  ...nnnnnn.....
+  .nCcCCcCCn....
+  nCcCcCCcCCn...
+  nCCcCcCcCCn...
+  nCcCCcCCcCnOOO
+  .nCCcCCcCnOYYO
+  ..nnnnnnn.OOO.`),
+prawn:G(`
+  ......rrr.R
+  ...rrrrrrR.
+  ..rrxrrrr..
+  .rrrrRrRr..
+  .rRrrRr....
+  ..rRrr.....
+  ...rrr.....
+  ..r..r.....`),
+juice:G(`
+  ......r...
+  .....r....
+  .wwwwrww..
+  .wYYYYYw..
+  .wYyYYYw..
+  .wYYYYYw..
+  .wYYYYYw..
+  ..wYYYw...
+  ..wwwww...`),
+tehtarik:G(`
+  ..cccccccc..
+  .cccccccccc.
+  .wnnnnnnnnw.
+  .wnCnnnnnnwkk
+  .wnnnnnnnnw.k
+  .wnnnnnnnnwkk
+  .wnnnnnnnnw..
+  ..wwwwwwww...`),
+icecream:G(`
+  ...ppp....
+  ..pPppp...
+  ..ppppp...
+  .qqqqqqq..
+  .qlqqqqq..
+  ..CnCnC...
+  ..nCnCn...
+  ...CnC....
+  ...nC.....
+  ....C.....`),
+donut:G(`
+  ..ppppppp..
+  .pPppyppPp.
+  ppbppppprpp
+  pppp...pppp
+  ppyp...pbpp
+  CpppppppppC
+  .CCpppppCC.
+  ..CCCCCCC..`),
+cendol:G(`
+  ....www....
+  ..wwwwwww..
+  .wwNwwwNww.
+  gwgNgwgNgwg
+  kkkkkkkkkkk
+  .kgkgkgkgk.
+  ..kkkkkkk..`),
+chocolate:G(`
+  rrrrNNNNNN
+  rrrrnNnNnN
+  RRRRNNNNNN
+  rrrrnNnNnN
+  rrrrNNNNNN
+  RRRRnNnNnN
+  rrrrNNNNNN`),
+biscuit:G(`
+  ...CCCCC...
+  .CCnCCCCCC.
+  CCCCCCNCCCC
+  CNCCCCCCCnC
+  CCCCnCCCCCC
+  CCCCCCCNCCC
+  .CCNCCCCCC.
+  ...CCCCC...`)
+});
+/* ---- set 8: more animals (also room pets) and weather ---- */
+Object.assign(S,{
+hamster:G(`
+  .nn......nn.
+  nCnn....nnCn
+  .nnnnnnnnnn.
+  nnnxnnnnxnnn
+  nnpnnppnnpnn
+  ncccnnnncccn
+  .cccccccccc.
+  .cccccccccc.
+  ..nnc..cnn..`),
+tortoise:G(`
+  .....GGGGGG....
+  ...GGgGGGgGGG..
+  ..GgGGGgGGGgGG.
+  .GGGGGGGGGGGGGG
+  llNNNNNNNNNNNN.
+  lxl.l.......l..
+  .ll.ll.....ll..`),
+duck:G(`
+  ...yyyy.....
+  ..yyyyyy....
+  .YYxyyyy....
+  YYYyyyyy....
+  ..yyyyyyy..y
+  ..yyyyyyyyyy
+  ..yyyyYyyyy.
+  ...yyyyyyyY.
+  ....YYYYYY..
+  ....Y...Y...`),
+parrot:G(`
+  ...gggg...
+  ..gggggg..
+  .Yxggggg..
+  YYgggggg..
+  .Ygggggg..
+  ..rggggg..
+  ..rrgggg..
+  ...rrggg..
+  ....rgGG..
+  ....GGGGG.
+  .....bGbb.
+  ......bbb.
+  ......bb..
+  .....Y.Y..`),
+tiger:G(`
+  .YY......YY.
+  YYYYYYYYYYYY
+  YYxYYxxYYxYY
+  YYYYYYYYYYYY
+  YYwxYYYYxwYY
+  YYwwYYYYwwYY
+  .YwwwRRwwwY.
+  .YYwwwwwwYY.
+  ..YxYwwYxY..
+  ...YYYYYY...`),
+panda:G(`
+  .xx......xx.
+  xxwwwwwwwwxx
+  .wwwwwwwwww.
+  wxxwwwwwwxxw
+  wxwxwwwwxwxw
+  wxxwwxxwwxxw
+  .wwwwxxwwww.
+  .wwwwwwwwww.
+  ..wwwwwwww..`),
+goat:G(`
+  ...wwwww......
+  .wwwwwwwww....
+  wwwwwwwwwwwKK.
+  wwwwwwwwwwKxKK
+  wwwwwwwwwwKKKp
+  .wwwwwwwwwwKK.
+  ..K.K..K.K....
+  ..K.K..K.K....`),
+frog:G(`
+  .ww....ww.
+  wxwggggwxw
+  gwwggggwwg
+  gpgggggpgg
+  gGGGGGGGGg
+  .gggggggg.
+  gGg.gg.gGg`),
+butterfly:G(`
+  ...x.x...
+  pp..x..pp
+  pPp.x.pPp
+  pppPxPppp
+  .ppxxxpp.
+  .vvPxPvv.
+  vVv.x.vVv
+  .v.....v.`),
+thunder:G(`
+  ...KKKK.....
+  .KKKKKKKK...
+  KKKzKKKKKKK.
+  KzzzzzzzzKK.
+  .....yy.....
+  ....yy......
+  ...yyyy.....
+  .....yy.....
+  ....yy......
+  ....y.......`),
+rainbow:G(`
+  ....rrrrrr....
+  ..rrYYYYYYrr..
+  .rYYyyyyyyYYr.
+  rYyyggggggyyYr
+  rYygbbbbbbgyYr
+  rYgb......bgYr
+  www........www
+  wwww......wwww`),
+haze:G(`
+  ....yyyy....
+  ..yyYYYYyy..
+  .KKKKKKKKKK.
+  .yyYYYYYYyy.
+  KKKKKKKKKKKK
+  ..KKKKKKKK..
+  .KKKKKKKKKK.`),
+snow:G(`
+  .....b.....
+  ..b..b..b..
+  ...b.b.b...
+  ....bbb....
+  bbbbbsbbbbb
+  ....bbb....
+  ...b.b.b...
+  ..b..b..b..
+  .....b.....`),
+night:G(`
+  zzzzzzzzzzzz
+  zwzzzzzyyzzz
+  zzzzzzyyzzzz
+  zzzwzzyyzzwz
+  zzzzzzzyyzzz
+  zzzzzzzzzzzz
+  zyzzzwzzzzzz
+  zzzzzzzzzzwz
+  zzzzzzzzzzzz`)
+});
+/* ---- set 9: garden, toys, music and actions ---- */
+Object.assign(S,{
+rose:G(`
+  ...rrrrr....
+  ..rRrrrRr...
+  .rrRRrRRrr..
+  .rRrrRrrRr..
+  .rrRRRRRrr..
+  ..rrrRrrr...
+  ...rrrrr....
+  .....g......
+  .gg..g..gg..
+  gGgg.g.gGgg.
+  .gg.gg..gg..
+  ....g.......
+  ....g.......`),
+sunflower:G(`
+  ....y..y..y...
+  ..y.yyyyyyy.y.
+  ..yyyYYYYYyyy.
+  .yyYNNNNNNYyy.
+  ..yYNnNNnNYy..
+  .yyYNNnnNNYyy.
+  ..yYNnNNnNYy..
+  .yyYNNNNNNYyy.
+  ..yyyYYYYYyy..
+  .y..yyyyyyy.y.
+  ......gg......
+  ..ggg.g.......
+  .gGGggg.......
+  ..gg..g.......
+  ......g.......`),
+tulip:G(`
+  .r..rr..r.
+  .rr.rr.rr.
+  .rrrRRrrr.
+  .rRrrrrRr.
+  .rrRRRRrr.
+  ..rrrrrr..
+  ....gg....
+  .gg.g..gg.
+  gGgg.gggGg
+  .ggg.gggg.
+  ....g.....
+  ....g.....`),
+hibiscus:G(`
+  ....rr..rrr...
+  ...rRrr.rRrr..
+  ..rrRrrrrRrr..
+  ..rrrRRRRrr...
+  .rrrrRRyRRrrr.
+  rRrrRRRRyRRrRr
+  rrRrrRRRRyyy..
+  .rrrrRRRRRYy..
+  ..rRrr.rrRr...
+  ..rrr...rrr...
+  ...g.....g....
+  ..gGg...gGg...`),
+orchid:G(`
+  ....vvvv....
+  ...vVvvVv...
+  .vv.vvvv.vv.
+  vVvv.PP.vvVv
+  vvvvPmmPvvvv
+  .vVvvPPvvVv.
+  ..vvv..vvv..
+  ..vVv..vVv..
+  ...v.gg.v...
+  .....g......
+  ..gg.g......
+  .gGggg......`),
+lotus:G(`
+  ......p......
+  .....pPp.....
+  ..p..pPp..p..
+  .pPp.pPp.pPp.
+  .pPPppPppPPp.
+  ..pPPpPpPPp..
+  ...ppPPPpp...
+  .ggGgggggGgg.
+  bbbbbbbbbbbbb
+  .bsbbbbbbbsb.
+  ..bbbbbbbbb..`),
+frangipani:G(`
+  ....www.....
+  ...wwwyw.ww.
+  ..w.wwyywwww
+  .wwwwyYywww.
+  wwwwyyYyw...
+  .wwwyYyyww..
+  ..wwwwyw.ww.
+  ..ww.ww..www
+  .........ww.
+  ....gg......
+  ...gGGg.....`),
+jasmine:G(`
+  ..ww....ww...
+  .wwyw..wyww..
+  ..www..www...
+  ...g..w..g...
+  ...g.wyw.g...
+  ..gGg.w.gGg..
+  ...g..g..g...
+  ....g.g.g....
+  .....ggg.....
+  ......g......`),
+grass:G(`
+  ..g.......g...
+  ..g...g...g.g.
+  .gG..gg..gG.g.
+  .gG.gGg..gGgg.
+  ggGggGgg.gGgG.
+  gGGgGGggggGgGg
+  GGGGGGGGGGGGGG`),
+bamboo:G(`
+  ......gg.g
+  ..g...gGgg
+  .gG...gG..
+  .gGgg.gG..
+  .gG...GG..
+  .GG...gG..
+  .gG...gGgg
+  .gGgg.gG.g
+  .gG...GG..
+  .GG...gG..
+  .gG...gG..
+  .gG...gG..`),
+palm:G(`
+  ...gg...gg....
+  .ggGgg.ggGgg..
+  gGg..ggg..gGg.
+  g...gGnGg...g.
+  ...gG.n.Gg....
+  ..g..nNn..g...
+  .....nN.......
+  .....nN.......
+  ......nN......
+  ......nN......
+  ......nN......
+  .....nnNn.....`),
+mushroom:G(`
+  ....rrrr....
+  ..rrwrrrrr..
+  .rrrrrrwwrr.
+  rwwrrrrwwrrr
+  rwwrrwrrrrwr
+  rrrrrrrrrrrr
+  ....cccc....
+  ....cCcc....
+  ....cccc....
+  ...cccccC...`),
+leaf:G(`
+  .........gg
+  .......ggGg
+  .....gggGgg
+  ...ggggGggg
+  ..gggGGgggg
+  .ggGgggggg.
+  .gGggggggg.
+  ggGgggggg..
+  gGgggggg...
+  G.gggg.....
+  G..........`),
+rock:G(`
+  ....kkkk....
+  ..kkkwkkkk..
+  .kkwkkkkKkk.
+  kkkkkkKkkkkk
+  kkKkkkkkkkKk
+  kKkkkkKKkkkK
+  .KKKKKKKKKK.`),
+pond:G(`
+  ...kkkkkkkk...
+  .kkbbbbbbbbkk.
+  kbbbsbbbbbbbbk
+  kbbbbbbgGgbbbk
+  kbbbbbbbgbbsbk
+  .kkbbbbbbbbkk.
+  ...kkkkkkkk...`),
+garden:G(`
+  .p......y.....r.
+  pPp....yYy...rRr
+  .p..g...y..g..r.
+  .g.gg...g.gg..g.
+  ggGgg.ggggGg.gg.
+  gggggggggggggggg
+  wkwkwkwkwkwkwkwk
+  wwwwwwwwwwwwwwww
+  wkwkwkwkwkwkwkwk
+  wkwkwkwkwkwkwkwk`),
+cactus:G(`
+  ....g.....
+  ...gGg....
+  .g.gGg....
+  gG.gGg.g..
+  gGggGg.Gg.
+  .gGgGggG..
+  ...gGGG...
+  ...gGg....
+  .yccccY...
+  ..ccccC...
+  ..crrcC...
+  ...ccC....`),
+ladybug:G(`
+  ...x..x...
+  ....xx....
+  ..rrxxrr..
+  .rxrrxrxr.
+  rrrrrxrrrr
+  rxrrrxrrxr
+  rrrrrxrrrr
+  .rrxrxxrr.
+  ..rrrxrr..`),
+ant:G(`
+  .x......x...
+  ..x....x....
+  ...xxxx.....
+  ..xwxxx..xx.
+  ..xxxx..xxxx
+  .x.xx.xxxxxx
+  x.x..x.xxxx.
+  ..x.x.x.x...`),
+teddy:G(`
+  .nn......nn.
+  nCnn....nnCn
+  nnnnnnnnnnnn
+  .nnnnnnnnnn.
+  .nnxnnnnxnn.
+  .nnnnCCnnnN.
+  .nnnCxxCnnN.
+  ..nnnCCnnN..
+  ..rRnnnnRr..
+  .nnrrRRrrnn.
+  nnnnnnnnnnnN
+  nnnnCCCCnnnN
+  .nnnCCCCnnN.
+  .CCnnnnnnCC.
+  .CCN....NCC.`),
+blocks:G(`
+  ....yyyy....
+  ....yYYy....
+  ....yYYy....
+  ....yyyy....
+  .rrrrBBBBB..
+  .rwwrBbbbB..
+  .rrwrBbBbB..
+  .rwwrBbbbB..
+  .rrrrBBBBB..
+  gggggpppppp.
+  gGGggpPPPPp.
+  ggGggpPppPp.
+  gGGggpPPPPp.
+  gggggpppppp.`),
+doll:G(`
+  ...NNNNNN...
+  ..NNNNNNNN..
+  .NNttttttNN.
+  .NtxttttxtN.
+  .NttttttttN.
+  .NtpttrtptN.
+  .NNttttttNN.
+  .N.pppppp.N.
+  ..tpPPPPpt..
+  ..tpPPPPpt..
+  ..ppppppppp.
+  .pppppppppp.
+  ..t......t..
+  ..r......r..`),
+robot:G(`
+  .....y......
+  .....k......
+  ..kkkkkkk...
+  ..kbbkbbk...
+  ..kkkkkkk...
+  ..kKrrrKk...
+  ...kkkkk....
+  .bBkkkkkkBb.
+  .b.kyKykk.b.
+  .b.kKKKkk.b.
+  .y.kkkkkk.y.
+  ...kk..kk...
+  ...KK..KK...`),
+toycar:G(`
+  ....rrrrr.....
+  ...rsssrsr....
+  ..rrsssrssr...
+  rrrrrrrrrrrrr.
+  rwrrrrrrrrrRry
+  rrrrrrrrrrrrr.
+  .RRzzRRRRzzR..
+  ...zkz...zkz..
+  ....z.....z...`),
+train:G(`
+  ..k...........
+  .kkk..........
+  .kkk.rrrrrr...
+  .BBBBBrsssr...
+  BBBBBBrsssr...
+  BBBBBBrrrrrr..
+  ByBBBBBBBBBBy.
+  BBBBBBBBBBBBB.
+  .zz..zz..zz...
+  zkz.zkz.zkz...
+  .z...z...z....`),
+kite:G(`
+  ......r.....
+  .....rRr....
+  ....rRrRr...
+  ...rrRrRrr..
+  ..yyyyRyyyy.
+  ...yYyRyYy..
+  ....yyRyy...
+  .....yRy....
+  ......y.....
+  .....x......
+  .....x.r....
+  ....x.rr....
+  ...x..r.....
+  ..x.b.......
+  .x.bb.......`),
+balloon:G(`
+  ..rrr...bbb..
+  .rwrrr.bwbbb.
+  .rrrrr.bbbbb.
+  .rrrrryybbbb.
+  ..rrryywybb..
+  ...r.yyyyy...
+  ....x.yyy....
+  ....x..y.....
+  .....x.x.....
+  ......x......
+  ......x......`),
+puzzle:G(`
+  .yyyy..bbbb..
+  .yyyyybbbbb..
+  .yyyyyybbbb..
+  .yyyyy.bbbb..
+  ..yy...bb....
+  .gggg.rrrrr..
+  .gggggrrrrr..
+  gggggrrrrrr..
+  .ggggrrrrrr..
+  .gggg..rrrr..`),
+rockhorse:G(`
+  ..........nn..
+  ........nnnnn.
+  .......nnxnnnn
+  ......NnnnnnCn
+  ......Nnnnn...
+  ...nnnnnnnn...
+  ..nnnnnnnnn...
+  .Nnn.nnnnn....
+  N..n.n...n....
+  ...n.n...n....
+  rrrrrrrrrrrrr.
+  .rRRRRRRRRRr..`),
+slide:G(`
+  .yk..........
+  .yk..........
+  .ykkk........
+  .yk.rr.......
+  .ykkkrr......
+  .yk...rr.....
+  .ykkk..rr....
+  .yk.....rr...
+  .ykkk....rr..
+  .yk.......rr.
+  .yk........rr`),
+dino:G(`
+  .......ggggg..
+  ......ggxgggg.
+  ......gggggww.
+  .....gggg.....
+  .g..gggg......
+  .gg.ggggg.....
+  ..gggggggg....
+  ...gGgGgGg....
+  ...gggggg.....
+  ...gg..gg.....
+  ...gG..gG.....`),
+spintop:G(`
+  .....k.....
+  .....k.....
+  ..rrrrrrr..
+  .rwwyyyrrr.
+  rrrrrrrrrrr
+  .ryyyrrbbr.
+  ..rrrrrrr..
+  ...rrrrr...
+  ....rrr....
+  .....k.....`),
+cube:G(`
+  zzzzzzzzzzzzz
+  zrrrzyyyzbbbz
+  zrrrzyyyzbbbz
+  zzzzzzzzzzzzz
+  zgggzwwwzrrrz
+  zgggzwwwzrrrz
+  zzzzzzzzzzzzz
+  zbbbzrrrzyyyz
+  zbbbzrrrzyyyz
+  zzzzzzzzzzzzz`),
+swing:G(`
+  NNNNNNNNNNNNN
+  N...k...k...N
+  N...k...k...N
+  N...k...k...N
+  N...k...k...N
+  N...k...k...N
+  N..rrrrrrr..N
+  N..RRRRRRR..N
+  N...........N
+  N...........N`),
+toybox:G(`
+  .......rr....
+  ....bbrrry...
+  ...bbbbyyyy..
+  pppppppppppp.
+  pPPPPPPPPPPp.
+  pPyPPPPPPyPp.
+  pPPPPPPPPPPp.
+  pppppppppppp.
+  pPPPPPPPPPPp.
+  pPPPPyyPPPPp.
+  pPPPPPPPPPPp.
+  pppppppppppp.`),
+piano:G(`
+  zzzzzzzzzzzzzz
+  zwwwwwwwwwwwwz
+  zzzzzzzzzzzzzz
+  zwzwzwwzwzwzwz
+  zwzwzwwzwzwzwz
+  zwwwwwwwwwwwwz
+  zwwwwwwwwwwwwz
+  zzzzzzzzzzzzzz
+  .z..........z.`),
+drum:G(`
+  .x.........x.
+  ..x.......x..
+  ...x.....x...
+  ..wwwwwwwww..
+  .wwwwwwwwwww.
+  .rwwwwwwwwwr.
+  .ryryyryyryr.
+  .rrryrrryrrr.
+  .ryrrryrrryr.
+  .rRRRRRRRRRr.
+  ..RRRRRRRRR..`),
+guitar:G(`
+  ..........NN
+  .........NN.
+  ........NN..
+  .......NN...
+  ..nnn.NN....
+  .nnnnNN.....
+  nnnnNnnn....
+  nnnxxnnn....
+  nnnxxnnn....
+  .nnnnnnnn...
+  nnnnnnnnn...
+  nNnnnnnNn...
+  .nnnnnnn....`),
+violin:G(`
+  .........NN
+  ........NN.
+  .......NN..
+  ......NN...
+  ..NNNNN....
+  .NNNNNN.x..
+  NNNyNNN.x..
+  .NNyNN...x.
+  NNNNNNN...x
+  NNNNNNN....
+  .NNNNN.....`),
+flute:G(`
+  ..............xx
+  .............xx.
+  ...........kkk..
+  ..........kzk...
+  ........kkk.....
+  .......kzk......
+  .....kkk........
+  ....kzk.........
+  ..kkk...........
+  .kkk............`),
+hide:G(`
+  ..NNNNNN....
+  .NNNNNNNN...
+  .NttttttN...
+  .NtxttxtN...
+  .nnnnnnnnnnn
+  .nNNNNNNNNNn
+  .nNnnnnnnnNn
+  .nNnnnnnnnNn
+  .nNNNNNNNNNn
+  .nnnnnnnnnnn`),
+chess:G(`
+  ....z.....w..
+  ...zzz...www.
+  ....z....w.w.
+  ...zzz...www.
+  ..zzzzz.wwwww
+  zkzkzkzkzkzkz
+  kzkzkzkzkzkzk
+  zkzkzkzkzkzkz
+  kzkzkzkzkzkzk`),
+rope:G(`
+  ..rrrrrrrr..
+  .r........r.
+  r..........r
+  r...xxxx...r
+  r...xttx...r
+  r...xttx...r
+  r....tt....r
+  .r.pppppp.r.
+  .rt.pppp.tr.
+  ..r.pppp.r..
+  ..yr.bb.ry..
+  ..y.b..b.y..
+  ..y.b..b.y..`),
+jumpkid:G(`
+  .t...xxxx...t.
+  .t..xttttx..t.
+  ..t.xtxxtx.t..
+  ..t.xttttx.t..
+  ...t.tttt.t...
+  ....ppppppp...
+  .....ppppp....
+  .....ppppp....
+  .....bb.bb....
+  ....bb...bb...
+  ...yy.....yy..
+  ..............
+  .k..........k.
+  ..k........k..`),
+yoga:G(`
+  .....tt.....
+  .....tt.....
+  ....xxxx....
+  ...xtttt....
+  ...xtxtx....
+  ....tttt....
+  ..t.vvvv.t..
+  ...tvvvvt...
+  ....vvvv....
+  ..vvvvvvvv..
+  .vvVVVVVVvv.
+  pppppppppppp
+  PPPPPPPPPPPP`),
+taichi:G(`
+  ....zzzz....
+  ..zzzzzwww..
+  .zzzzzwwwww.
+  .zzwzzwwwww.
+  zzzzzwwwwwww
+  zzzzzwwwzwww
+  zzzzzzwwwwww
+  .zzzzzzwwww.
+  .zzzzzzzwww.
+  ..zzzzzzww..
+  ....zzzz....`),
+spin:G(`
+  ....BBBBB...
+  ..BB.....B..
+  .B........BB
+  B.......BBBB
+  B.....tt..BB
+  B....xttx...
+  B.....tt....
+  .B...pppp...
+  ..B..pppp...
+  .....b..b...`),
+stretch:G(`
+  .t........t.
+  .t........t.
+  ..t.xxxx.t..
+  ..txttttxt..
+  ...xtxxtx...
+  ...xttttx...
+  ....tRRt....
+  ....bbbb....
+  ....bbbb....
+  ....bbbb....
+  ....BB.BB...
+  ....BB.BB...`),
+yawn:G(`
+  ...yyyyyy...
+  .yyyyyyyyyy.
+  .yyyyyyyyyy.
+  yxxxyyyyxxxy
+  yyyyyyyyyyyy
+  yyyyyRRyyyyy
+  yyyyRrrRyyyy
+  .yyyRrrRyy..
+  ..yyyRRyyy.w
+  ...yyyyyy.ww
+  ..........w.`),
+angry:G(`
+  ...rrrrrr...
+  .rrrrrrrrrr.
+  .rxrrrrrrxr.
+  rrrxrrrrxrrr
+  rrrwxrrxwrrr
+  rrrrrrrrrrrr
+  rrrrrrrrrrrr
+  rrrrxxxxrrrr
+  .rrxrrrrxrr.
+  ..rrrrrrrr..
+  ...rrrrrr...`),
+sneeze:G(`
+  ...yyyyyy.....
+  .yyyyyyyyyy...
+  .yyxxyyxxyy.b.
+  yyyyyyyyyyyyb.
+  yyyyyyyyyyy..b
+  yyyyyyyyyyy...
+  yyyyyRRRyy.b.b
+  .yyyRrrrR.b...
+  ..yyyyyyyy..b.
+  ...yyyyyy.....`),
+wateringcan:G(`
+  .....bbbbb.....
+  ....b.....b....
+  ....b.....b.b.s
+  ..bbbbbbbbbbbs.
+  .bbBbbbbbbbbs.s
+  .bBbbbbbbbbbs..
+  ..bbbbbbbbbbs.s
+  ..bbbbbbbbbb...
+  ..BBBBBBBBBB...`),
+action:G(`
+  ....xxxx....
+  ...xttttx...
+  ...xtxxtx...
+  .t.xttttx.t.
+  ..t.tRRt.t..
+  ...yyyyyyy..
+  ....yyyyy...
+  ....yyyyy...
+  ...bb...bb..
+  ..bb.....bb.
+  .yy.......yy`),
+key:G(`
+  ..YYYY........
+  .YyyyyY.......
+  YyY..YyY......
+  YyY..YyYYYYYYY
+  YyY..YyyyyyyyY
+  .YyyyyYYYYyYyY
+  ..YYYY....YYYY`),
+socks:G(`
+  .www.....www...
+  .BBB.....BBB...
+  .bbb.....bbb...
+  .BBB.....BBB...
+  .bbb.....bbb...
+  .bbbb....bbbb..
+  .bbbbbb..bbbbbb
+  ..bbbbb...bbbbb`),
+ticket:G(`
+  mmmmmmmmmmmmmm
+  mPPPPPmPPPPPPm
+  .PPyyPmPPPPPP.
+  .PPyyPmPkkkkP.
+  .PPPPPmPPPPPP.
+  mPPPPPmPkkkPPm
+  mmmmmmmmmmmmmm`),
+tseed:G(`
+  .....YY.....
+  ....YyYY....
+  ..nnnnnnnn..
+  .nNnnnnnnNn.
+  NNNNNNNNNNNN`),
+tsprout:G(`
+  .gg....gg.
+  gllg..gllg
+  .gggGGggg.
+  ...gGGg...
+  ....GG....
+  ....GG....
+  ..nnnnnn..
+  .nNNNNNNn.`),
+tsmall:G(`
+  .....gggggG.....
+  ...gglllggggG...
+  ..gglllgggggGG..
+  .ggllggggggggGG.
+  .gglgggggggggGG.
+  .gggggggggggggG.
+  ggggggggggggggGG
+  .gggggggggggggG.
+  .GgggggggggggGG.
+  ..GGgggggggGGG..
+  ...GGGGGGGGGG...
+  ......nnNN......
+  ......nnNN......
+  ......nnNN......
+  ......nnNN......
+  ......nnNN......
+  ......nnNN......
+  .....nnnnNN.....
+  ....NNNnnNNN....`),
+chopsticks:G(`
+  ..........N..N
+  .........N..N.
+  ........N..N..
+  .......N..N...
+  ......N..N....
+  .....n..n.....
+  ....n..n......
+  ...n..n.......
+  ..n..n........
+  .n..n.........`)
+});
+/* each word's sprite */
+const BY={'日':'sun','月':'moon','山':'mountain','水':'water','火':'fire','树':'tree','花':'flower','雨':'rain','猫':'cat','狗':'dog','鱼':'fish','鸟':'bird','马':'horse',
+  '苹果':'apple','茶':'tea','米饭':'rice','鸡蛋':'egg','面包':'bread','人':'person','家':'home','书':'book','车':'car','心':'heart','口':'mouth',
+  '工作':'briefcase','公司':'office','同事':'pair','老板':'crown','客户':'client','开会':'meeting','电话':'phone','电脑':'laptop','邮件':'mail','加班':'night',
+  '上班':'alarm','下班':'home','请假':'beach','文件':'doc','帮忙':'aid','明白':'bulb','忙':'busy','问题':'warn',
+  '你好':'hi','谢谢':'thanks','不客气':'smile','对不起':'sad','没关系':'ok','请问':'ask','多少钱':'bag','听不懂':'confused','慢一点':'snail','再见':'wave',
+  '一':'n1','二':'n2','三':'n3','四':'n4','五':'n5','十':'n10','百':'n100','块':'rm','点':'clock','几':'dice','今天':'today','明天':'tomorrow',
+  '欢迎光临':'bunting','买':'cart','卖':'stall','要':'point','有没有':'magnify','便宜':'cheap','贵':'diamond','打折':'sale','现金':'cash','刷卡':'card','找钱':'coins','收据':'receipt','袋子':'shopbag','等一下':'hourglass',
+  '吃':'cutlery','喝':'boba','菜单':'menu','点菜':'notepad','打包':'takeaway','清真':'halal','鸡':'drumstick','面':'noodles','咖啡':'coffee','辣':'chili','冰':'ice','热':'thermo','好吃':'yum','买单':'calc',
+  '左':'left','右':'right','前面':'ahead','到了':'pin','地址':'map','停车':'park','快':'bolt','堵车':'traffic','分钟':'stopwatch','外卖':'scooter','楼':'tower','门口':'door',
+  '我':'me','你':'you','好':'star','不':'no','对':'tick','名字':'nametag','早上好':'sunrise','没问题':'thumbs',
+  '经理':'tie','工资':'payslip','打卡':'badge','休息':'sleepy','迟到':'late','报告':'chart','打印':'printer','签名':'pen',
+  '大':'big','小':'small','颜色':'palette','一共':'basket','换':'swap','退钱':'refund',
+  '汤':'soup','糖':'sugar','少':'less','不要':'stop','饮料':'soda','牛肉':'steak','猪肉':'pig','饱':'full',
+  '这里':'here','那里':'there','转':'turn','一直':'road','电梯':'lift','送货':'parcel',
+  '六':'n6','七':'n7','八':'n8','九':'n9','零':'n0','千':'n1000','半':'half','昨天':'yesterday','星期':'week',
+  '榴莲':'durian','香蕉':'banana','菜':'veg','牛奶':'milk','风':'wind','云':'cloud','海':'sea','牛':'cow','猴子':'monkey','蚊子':'mosquito',
+  '朋友':'friends','钱':'wallet','厕所':'toilet','手机':'mobile',
+  '是':'yes','不是':'notme','有':'gift','没有':'emptybox','知道':'know','不知道':'shrug','喜欢':'love','想':'think','会':'cap',
+  '可以':'maru','不可以':'ban','去':'shoe','来':'come','哪里':'where','什么':'what','谁':'who','为什么':'why','什么时候':'when',
+  '怎么样':'rate','吃饭了吗':'ate','你好吗':'howru','没事':'zen','真的吗':'wow','太好了':'firework','加油':'strong','小心':'cone',
+  '辛苦了':'tired','恭喜':'trophy','请':'invite','认识你很高兴':'shake','说':'megaphone','听':'ear','看':'eye','一起':'clap',
+  '再说一遍':'repeat','什么意思':'dict','中文':'lantern','马来语':'ketupat','英文':'abc','晚安':'moonzz','生日快乐':'cake',
+  '新年快乐':'angpau','请坐':'chair',
+  '爸爸':'dad','妈妈':'mom','孩子':'kid','老师':'teacher','医生':'doctor','医院':'hospital','学校':'school','衣服':'shirt',
+  '睡觉':'bed','洗手':'wash','天气':'weather','生病':'sick',
+  '做':'hammer','走':'feet','跑':'run','坐':'bench','站':'podium','开':'opendoor','关':'bulboff','拿':'claw','给':'give','写':'pencil',
+  '读':'openbook','学':'backpack','教':'teach','用':'wrench','找':'torch','等':'wait','住':'live','回':'back','进':'in','出':'out',
+  '穿':'hanger','笑':'laugh','哭':'cry','起床':'wakeup','打电话':'ringing','开车':'steering','爱':'hearts','带':'umbrella','推':'push','拉':'pull','放':'place',
+  '红色':'cred','黄色':'cyellow','蓝色':'cblue','绿色':'cgreen','白色':'cwhite','黑色':'cblack','紫色':'cpurple','粉红色':'cpink','橙色':'corange',
+  '灰色':'cgrey','咖啡色':'cbrown','金色':'gold',
+  '形状':'shapes','圆形':'circ','方形':'square','长方形':'rect','三角形':'tri','椭圆形':'oval','菱形':'rhombus','星形':'starshape','心形':'heartshape',
+  '高':'tallp','矮':'shortp','胖':'fat','瘦':'thin','长':'long','短':'shortl','新':'new','旧':'old','多':'many','漂亮':'handmirror','可爱':'bunny',
+  '聪明':'smart','干净':'clean','脏':'dirty','冷':'cold','重':'elephant','轻':'feather','难':'wall','容易':'easy','开心':'happy','累':'lowbat',
+  '饿':'hungry','渴':'thirsty','勤劳':'bee','懒':'lazycat','害羞':'shy','远':'far','近':'near',
+  '爱好':'hobbyheart','唱歌':'mic','跳舞':'disco','游泳':'swimring','看书':'bookstack','画画':'brush','踢足球':'ball','打羽毛球':'shuttle',
+  '跑步':'medal','钓鱼':'rod','拍照':'camera','玩游戏':'gamepad','看电影':'popcorn','旅行':'plane','听音乐':'headphones','骑自行车':'bike','爬山':'summit',
+  '刷牙':'toothbrush','洗澡':'bath','吃早餐':'breakfast','做饭':'pot','洗衣服':'washer','洗碗':'dishes','扫地':'broom','倒垃圾':'bin',
+  '买菜':'groceries','坐巴士':'bus','散步':'stroll','上网':'wifi','聊天':'chat','购物':'bags','运动':'dumbbell',
+  '头家':'tauke','豆腐':'tofu','豆芽':'sprouts','米粉':'bihun','果条':'kuetiau','冬粉':'tanghun','包子':'pau','杂菜':'capcai','灯笼':'lantern',
+  '茶碗':'cup','糕':'kuih','漆':'paint','楼顶':'loft','马车':'beca','沙爹':'satay','咖喱':'curry','巴刹':'stall','甘榜':'kampung','罗惹':'rojak',
+  '纱笼':'sarong','马打':'police','巴士':'bus','的士':'taxi','罗里':'lorry','沙发':'sofa',
+  talk2:'friends',talk3:'ate',talk4:'angpau',talk5:'ketupat',daily1:'doctor',act1:'wakeup',hobby1:'shuttle',
+  work2:'sick',work3:'late',work4:'phone',shop2:'swap',shop3:'groceries',shop4:'cake',fnb2:'boba',fnb3:'halal',drive2:'parcel',drive3:'map',
+  shop1:'shirt',fnb1:'noodles',drive1:'car',work1:'office',talk1:'talk',
+  bank1:'card',post1:'mail',mrt1:'ticket',phone1:'mobile',dobi1:'washer',barber1:'handmirror',fnb4:'soup',fnb5:'cutlery',fnb6:'takeaway',drive4:'plane',drive5:'pin',work5:'meeting',work6:'tie',work7:'payslip',talk6:'gift',talk7:'umbrella',daily2:'aid',hobby2:'popcorn',act2:'beach',shop5:'satay',
+  '西瓜':'watermelon','橙子':'orange','葡萄':'grape','草莓':'strawberry','芒果':'mango','菠萝':'pineapple','椰子':'coconut',
+  '胡萝卜':'carrot','番茄':'tomato','玉米':'corn','黄瓜':'cucumber','洋葱':'onion','辣椒':'chili',
+  '椰浆饭':'nasilemak','炒饭':'friedrice','饺子':'dumpling','印度煎饼':'roticanai','虾':'prawn',
+  '果汁':'juice','拉茶':'tehtarik','奶茶':'boba','蛋糕':'cake','冰淇淋':'icecream','甜甜圈':'donut','煎蕊':'cendol','巧克力':'chocolate','饼干':'biscuit',
+  '晴天':'sun','多云':'cloud','下雨':'rain','打雷':'thunder','刮风':'wind','彩虹':'rainbow','烟雾':'haze','下雪':'snow','晚上':'night','太阳':'sun','月亮':'moon','星星':'star',
+  '兔子':'bunny','仓鼠':'hamster','乌龟':'tortoise','鸭子':'duck','鹦鹉':'parrot','老虎':'tiger','大象':'elephant','熊猫':'panda','羊':'goat','青蛙':'frog','蝴蝶':'butterfly',
+  '玫瑰':'rose','向日葵':'sunflower','郁金香':'tulip','大红花':'hibiscus','兰花':'orchid','莲花':'lotus','鸡蛋花':'frangipani','茉莉花':'jasmine',
+  '草':'grass','竹子':'bamboo','椰子树':'palm','蘑菇':'mushroom','叶子':'leaf','石头':'rock','池塘':'pond','花园':'garden','仙人掌':'cactus',
+  '蜜蜂':'bee','瓢虫':'ladybug','蜗牛':'snail','蚂蚁':'ant',
+  '玩具':'teddy','玩具熊':'teddy','球':'ball','积木':'blocks','洋娃娃':'doll','机器人':'robot','玩具车':'toycar','火车':'train','飞机':'plane','风筝':'kite','放风筝':'kite',
+  '气球':'balloon','拼图':'puzzle','摇摇马':'rockhorse','滑梯':'slide','恐龙':'dino','陀螺':'spintop','魔方':'cube','秋千':'swing','玩具箱':'toybox','玩具房':'toybox',
+  '钢琴':'piano','鼓':'drum','吉他':'guitar','弹吉他':'guitar','小提琴':'violin','笛子':'flute','捉迷藏':'hide','下棋':'chess','跳绳':'rope',
+  '跳':'jumpkid','拍手':'clap','挥手':'wave','做瑜伽':'yoga','打太极':'taichi','转圈':'spin','伸懒腰':'stretch','打哈欠':'yawn','生气':'angry','打喷嚏':'sneeze','浇花':'wateringcan','玩':'blocks','动作':'action',
+  '办公室':'office','办公桌':'o_rodesk','白板':'o_whiteboard','饮水机':'o_water','文件柜':'o_cabinet','咖啡机':'o_coffee','椅子':'chair','飞':'bird',
+  '哥哥':'pgege','姐姐':'pjiejie','弟弟':'pdidi','妹妹':'pmeimei','爷爷':'pyeye','奶奶':'pnainai'};
+
+/* grid -> SVG with auto outline, cached */
+const cache={};
+function paths(g,W,H,ox,oy){
+  const at=(x,y)=>{const r=g[y-oy];const c=r&&r[x-ox];return c&&c!=='.'?c:null};
+  const by={};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let c=at(x,y);
+    if(!c&&(at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)))c='o';
+    if(c)(by[c]=by[c]||[]).push(`M${x} ${y}h1v1h-1z`)}
+  return Object.entries(by).map(([c,d])=>`<path fill="${PAL[c]||PAL.o}" d="${d.join('')}"/>`).join('')}
+function render(name){
+  if(cache[name])return cache[name];
+  const g=S[name]||S.talk,h=g.length,w=Math.max(...g.map(r=>r.length));
+  const n=Math.max(w,h)+2,ox=Math.floor((n-w)/2),oy=Math.floor((n-h)/2);
+  return cache[name]={n,body:paths(g,n,n,ox,oy)}}
+const lbl=label=>label?`role="img" aria-label="${label}"`:'aria-hidden="true"';
+/* exact-size render: viewBox = grid + 1px outline, so every sprite shares one pixel scale */
+const rawCache={};
+function raw(k,label){const g=typeof k==='string'?(S[k]||S.talk):k,key=typeof k==='string'?k:g.join('|');
+  const r=rawCache[key]||(rawCache[key]={w:Math.max(...g.map(x=>x.length))+2,h:g.length+2,body:null});
+  if(!r.body)r.body=paths(g,r.w,r.h,1,1);
+  return`<svg class="spr" viewBox="0 0 ${r.w} ${r.h}" shape-rendering="crispEdges" ${lbl(label)}>${r.body}</svg>`}
+const size=k=>{const g=typeof k==='string'?(S[k]||S.talk):k;return[Math.max(...g.map(x=>x.length))+2,g.length+2]};
+return{key:k=>BY[k],svg:(k,label)=>{const r=render(BY[k]||k);return`<svg class="spr" viewBox="-1 -1 ${r.n+2} ${r.n+2}" shape-rendering="crispEdges" ${lbl(label)}>${r.body}</svg>`},
+  names:()=>Object.keys(S),grid:k=>S[k],add:(k,g)=>{S[k]=g;delete cache[k]},raw,size,avatar:avatarGrid,pal:PAL}
+})();
