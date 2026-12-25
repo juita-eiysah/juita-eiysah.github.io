@@ -191,7 +191,7 @@ header,#hall,#tip,#turn,#trip,#rise{transition:opacity .6s,color 1s}.calmui head
     <button id="air" aria-label="Season and weather" title="Season and weather" aria-expanded="false" aria-controls="bag"></button>
     <button id="sound" aria-label="Sound" title="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg><span>Sound</span></button>
     <button id="fsb" aria-label="Full screen" title="Full screen" aria-pressed="false"></button>
-    <button id="reset" aria-label="Start over" title="Start over"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"/></svg><span>Start over</span></button>
+    <button id="reset" aria-label="Save island or start over" title="Save island or start over"><svg viewBox="0 0 24 24"><path d="M12 4v10.500M7.500 10.500 12 15l4.500-4.500M4.500 16v4h15v-4"/></svg><span>Save</span></button>
   </div>
 </header>
 <button id="turn" hidden><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v4.500h-4.500"/></svg>Turn</button>
@@ -622,7 +622,7 @@ const SINGS=[
 const tidyFour=d=>{const o=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},w=o(d.wed),c=o(d.cafe),f=o(d.farm),m=[...new Set((Array.isArray(c.m)?c.m:CAFEM).filter(k=>typeof k=='string'&&Object.hasOwn(FD,k)&&FD[k].g==2))].slice(0,6),ok=k=>WEDOK.includes(k);return{
  farm:Object.fromEntries(Object.entries(f).filter(([k,v])=>/^\w{1,20}$/.test(k)&&Number.isFinite(v)&&v>0).slice(-60)),
  cafe:{n:txt(c.n,24)||'',m:m.length?m:CAFEM.slice(),c:Number.isInteger(c.c)&&c.c>0?Math.min(c.c,99999):0,b:(Array.isArray(c.b)?c.b:[]).filter(q=>Array.isArray(q)&&typeof q[0]=='string'&&Object.hasOwn(FK,q[0])&&typeof q[1]=='string').slice(-10).map(q=>[q[0],q[1].slice(0,120)])},
- wed:{a:ok(w.a)?w.a:'theo',b:ok(w.b)&&w.b!=(ok(w.a)?w.a:'theo')?w.b:'melur',oa:among(w.oa,5,3),ob:among(w.ob,5,2),f:among(w.f,6,0),c:among(w.c,4,0),t:among(w.t,3,1),s:among(w.s,4,0),m:(Array.isArray(w.m)?w.m:[]).filter(q=>Array.isArray(q)&&ok(q[0])&&ok(q[1])&&q[0]!=q[1]).slice(-6).map(q=>[q[0],q[1]])}}};
+ wed:{a:ok(w.a)?w.a:'theo',b:ok(w.b)&&w.b!=(ok(w.a)?w.a:'theo')?w.b:'melur',oa:among(w.oa,5,3),ob:among(w.ob,5,2),f:among(w.f,6,0),c:among(w.c,4,0),t:among(w.t,3,1),s:among(w.s,4,0),d:/^\d{4}-\d\d-\d\d$/.test(w.d)?w.d:'',m:(Array.isArray(w.m)?w.m:[]).filter(q=>Array.isArray(q)&&ok(q[0])&&ok(q[1])&&q[0]!=q[1]).slice(-6).map(q=>[q[0],q[1]])}}};
 
 /* ---------- the moon, the ice, the mountain, the potions, the scents and the buried tin: what they are made of ---------- */
 /* petals: key, names, colours, the flowers that give them, how they smell */
@@ -2437,7 +2437,7 @@ function skyClick(d){const y=$('bag').scrollTop;if(d.lo){S.nook={...S.nook,w:+d.
 $('air').onclick=()=>{wake();$('bag').hidden||book2!='sky'?openBag('sky'):shutBag()};
 $('sound').onclick=()=>{mute=!mute;showMute();try{localStorage.setItem(KEY+'-mute',mute?1:0)}catch(e){}if(mute)ac&&ac.suspend();else wake()};
 const oldKeep=()=>JSON.parse(JSON.stringify({here:S.here,land:S.land,items:S.items,rooms:S.rooms,tend:S.tend,hill:S.hill,ground:S.ground}));
-$('reset').onclick=()=>{wake();shutBag();const no=['Keep it',()=>{}];if(inside){say('Start this room over?');return offer([no,['Start over',freshStart]],true)}const o=S.old&&S.old.here==S.here;say(o?'Start over, or bring the old island back?':'Clear this whole island?');offer([no,['Start over',freshStart],...(o?[['Bring the old one back',oldBack]]:[])],true)};
+const askOver=()=>{const no=['Keep it',()=>{}];if(inside){say('Start this room over?');return offer([no,['Start over',freshStart]],true)}const o=S.old&&S.old.here==S.here;say(o?'Start over, or bring the old island back?':'Clear this whole island?');offer([no,['Start over',freshStart],...(o?[['Bring the old one back',oldBack]]:[])],true)};
 const oldBack=()=>{const o=S.old;if(!o||o.here!=S.here||inside)return;S.old=oldKeep();commit(()=>{S.land=o.land;S.items=o.items;S.rooms=o.rooms;S.tend=o.tend;S.hill=o.hill;S.ground=o.ground});say('Welcome back. Everything is where you left it.')};
 const freshStart=()=>{if(inside){indoor(null);commit(()=>{const q={...S.rooms};if(subOf(inside))q[inside]=starterAt(inside);else delete q[inside];S.rooms=q});say('A fresh room. Press Undo to get the old one back.');return}S.old=oldKeep();commit(()=>{const f=newIsle(S.here);S.land=f.land;S.items=f.items;S.ground=f.ground;S.rooms={};S.hill={}});say('A fresh island. The old one is kept under Start over.')};
 $('name').value=S.name;$('name').oninput=e=>{S.name=e.target.value;save()};$('name').onkeydown=e=>{if(e.key=='Enter')e.target.blur()};
@@ -2595,7 +2595,7 @@ const MONTH=['January','February','March','April','May','June','July','August','
 function drawDays(){const d=dayFest(),b=born(),opt=(n,cur,f)=>Array.from({length:n},(_,i)=>`<option value="${i+1}"${cur==i+1?' selected':''}>${f(i)}</option>`).join('');
  $('bag').innerHTML=fairTop()+`<p>Special days</p>${d?`<small>Today is ${dayName(d)}.</small>`:''}${b.length?`<small>It is ${b.map(f=>plain(mine(f).name||f.n)).join(' and ')}’s birthday today.</small>`:''}<div class="sky"><button data-fe="" aria-pressed="${!S.fest}">${iconOf(SEASONS[''][1])}<span>Ordinary day</span></button>${Object.keys(FESTS).map(k=>`<button data-fe="${k}" aria-pressed="${S.fest==k}">${iconOf(FESTS[k].i)}<span>${FESTS[k].n}</span></button>`).join('')}</div><button class="wide" data-fw="1">Set off fireworks</button><p>My birthday</p><div class="date"><select id="bd" aria-label="Day"><option value="0">Day</option>${opt(31,S.bday&&S.bday[1],i=>i+1)}</select><select id="bm" aria-label="Month"><option value="0">Month</option>${opt(12,S.bday&&S.bday[0],i=>MONTH[i])}</select></div><p>Neighbours’ birthdays</p><small>${FOLK.map(f=>[BORN[f.k],plain(mine(f).name||f.n)]).sort((a,b)=>a[0][0]*40+a[0][1]-b[0][0]*40-b[0][1]).map(([q,n])=>`${n}, ${q[1]} ${MONTH[q[0]-1]}`).join('<br>')}</small>`;
  $('bd').onchange=$('bm').onchange=()=>{const m=+$('bm').value,q=+$('bd').value;if(m&&q&&q<=new Date(2024,m,0).getDate()){S.bday=[m,q];say('Saved. We will remember.')}else{S.bday=null;if(m&&q)say('That month is shorter than that')}save()}}
-function dayClick(d){if(d.fair)return d.fair=='market'?openBag('stalls'):d.fair=='wed'?openBag('wed'):hostFair(d.fair);if(d.fw){shutBag();showT=14;boom=0;return}if(d.fe==null)return;S.fest=d.fe;dressUp();save();drawDays();$('bag').querySelector(`[data-fe="${d.fe}"]`).focus({preventScroll:true});if(d.fe){say(FESTS[d.fe].w);chime();if(FESTS[d.fe].f){showT=6;boom=.4}}}
+function dayClick(d){if(d.fair)return d.fair=='market'?openBag('stalls'):hostFair(d.fair);if(d.fw){shutBag();showT=14;boom=0;return}if(d.fe==null)return;S.fest=d.fe;dressUp();save();drawDays();$('bag').querySelector(`[data-fe="${d.fe}"]`).focus({preventScroll:true});if(d.fe){say(FESTS[d.fe].w);chime();if(FESTS[d.fe].f){showT=6;boom=.4}}}
 
 /* ---------- the quiet corner: breathing, a timer, sounds, sleep ---------- */
 const AMB={waves:'Waves',rain:'Rain',wind:'Wind',stream:'Stream',fire:'Fire',crickets:'Crickets',birds:'Birds',hush:'Deep hush'};
@@ -2877,7 +2877,7 @@ function stargazing(dt){if(starG){const u=starG.userData;u.t+=dt;const k=Math.mi
  if(!gz.on||cam2.on||night<.6||W.cl>.6||wetV>.4||!$('breath').hidden||starG||(starT-=dt)>0)return;starT=24;const l=CONST.map((_,i)=>i),un=l.filter(i=>!foundN('c'+i)),i=pick(un.length?un:l),P=CONST[i].map(([x,y])=>V((x-55)*.42,(55-y)*.42,-100)),q=starG=new THREE.Group(),m={transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false};
  q.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineBasicMaterial({color:0xaab8ff,...m})));q.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(P),new THREE.PointsMaterial({color:0xfff6d8,size:2.6,map:dotT,...m})));q.children.forEach(c=>{c.frustumCulled=false;c.renderOrder=-7});q.rotation.order='YXZ';q.rotation.set(Math.max(.42,gz.e+.08),yaw+(Math.random()-.5)*.25,0);q.userData.t=0;sc.add(q);found('c'+i)}
 /* everything small that goes on by itself */
-function roam(dt,t){roamNew(dt,t);petsNow(dt,t);partyNow(dt);poseNow(t);stargazing(dt);if(!inside&&!dive.on){trove.forEach(q=>{q.g.position.y=.02+(calm?0:Math.max(0,Math.sin(t*1.6+q.t*3))*.05);if(!calm&&!cam2.on&&(q.t+=dt)>5){q.t=Math.random()*2;bit(0,V(q.g.position.x,.25,q.g.position.z),V(0,.35,0),0,.9,.02,glow('#fff2b0'))}});if((troveT-=dt)<0){troveT=100;if(trove.length<4)drop1()}}
+function roam(dt,t){roamNew(dt,t);surNow(dt);petsNow(dt,t);partyNow(dt);poseNow(t);stargazing(dt);if(!inside&&!dive.on){trove.forEach(q=>{q.g.position.y=.02+(calm?0:Math.max(0,Math.sin(t*1.6+q.t*3))*.05);if(!calm&&!cam2.on&&(q.t+=dt)>5){q.t=Math.random()*2;bit(0,V(q.g.position.x,.25,q.g.position.z),V(0,.35,0),0,.9,.02,glow('#fff2b0'))}});if((troveT-=dt)<0){troveT=100;if(trove.length<4)drop1()}}
  if(cam2.on)me.wait=Math.max(me.wait,cam2.v?9:me.wait)}
 function friendNow(){if(bestAt==S.here)return;bestAt=S.here;const b=pets.filter(p=>p.g.visible&&!p.mum&&heartsOf(bondOf(p))==5).sort((a,b)=>bondOf(b)-bondOf(a))[0];if(b)b.follow=true}
 setTimeout(mail,3500);setInterval(mail,6e4);
@@ -3093,7 +3093,7 @@ const NEWBAG={seed:drawSeed,craft:drawCraft,floors:drawFloors,rain:drawNook,shop
 const HINT={plot:'Tap the bed to plant something',shop:'Tap your shop to open it',station:'A little train is on its way. Tap to ride.',worktable:'Tap the table to make something'};
 const calmTop=()=>healTop()+`<p>Somewhere quiet</p><div class="sky"><button data-nw="drift">${iconOf('M3 8c3-3 6-3 9 0s6 3 9 0M3 13c3-3 6-3 9 0s6 3 9 0M3 18c3-3 6-3 9 0s6 3 9 0')}<span>Drift</span></button><button data-nw="rain">${iconOf('M7 15a4 4 0 0 1 0-8 5 5 0 0 1 9.500-1A4.500 4.500 0 0 1 17 15M8 18l-1 2.500M12 18l-1 2.500M16 18l-1 2.500')}<span>Rain room</span></button><button data-nw="rgarden">${iconOf('M12 21v-9M12 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM12 6V3M9 9H6M15 9h3M12 18c-3 0-5-1.500-5-4 3 0 5 1.500 5 4zM12 18c3 0 5-1.500 5-4-3 0-5 1.500-5 4z')}<span>Rain garden</span></button>${calmMore()}<button data-nw="m">${iconOf(TIMES[4])}<span>Morning</span></button><button data-nw="e">${iconOf(TIMES[3])}<span>Evening</span></button></div>`;
 const calmNew=k=>{if(!/^(rain|m|e)$/.test(k))return calmGo(k);if(k!='rain'){routEdit=false;return openBag('routine',k)}shutBag();if(!inside)comeIn(NOOK)};
-const fairTop=()=>`<p>Gather everyone</p><div class="sky two">${Object.keys(FAIRS).map(k=>`<button data-fair="${k}"><b>${FAIRS[k][0]}</b><span>${FAIRS[k][1]}</span></button>`).join('')}</div>`;
+const fairTop=()=>`<p>Gather everyone</p><div class="sky two">${Object.keys(FAIRS).filter(k=>k!='wed'&&k!='song').map(k=>`<button data-fair="${k}"><b>${FAIRS[k][0]}</b><span>${FAIRS[k][1]}</span></button>`).join('')}</div>`;
 const newJobs=(i,l)=>{const k=i[0];moreJobs(i,l);if(k=='shop')l.push(['Open the shop',()=>openShop(i)],['Style shop',()=>openBag('shop',i)]);if(k=='station')l.push(['Ride the train',()=>rideOn('train',i)]);if(k=='bicycle')l.push(['Ride',()=>goTo(i,()=>rideOn('bike',i))]);if(k=='worktable')l.push(['Make something',()=>openBag('craft')])};
 const giveTo=k=>{const f=folk.filter(f=>f.g.visible&&indoors(f)==!!inside&&!f.meal).sort((a,b)=>Math.hypot(a.x-me.x,a.z-me.z)-Math.hypot(b.x-me.x,b.z-me.z))[0];return f?[['Give to '+called(f),()=>giveCraft(f,k)]]:[]};
 const craftOps=k=>[...(inside?[['Put down',()=>choose(k)]]:[]),...giveTo(k),['Make another',()=>{craftK=k;stopAct();openBag('craft')}]];
@@ -3557,9 +3557,6 @@ const seaOps=()=>inside=='sea'?[['Feed the fish',()=>{seaFeed=9;say(pick(['Here 
 FAIRS.wed=['Wedding','Two neighbours, one good day'];FAIRS.parade=['Lantern parade','Walk the island together'];FAIRS.song=['Song night','A small stage by the water'];
 const maj={fix:new Map(),sit:new Map(),tag:[],was:[]};
 const marriedTo=k=>{const q=S.wed.m.find(q=>q.includes(k));return q&&(q[0]==k?q[1]:q[0])};
-let wedN=0;
-function drawWed(){const w=S.wed,nm=k=>plain(called2(k)),row=(a,l,cur)=>`<div class="sky two tunes">${l.map((q,i)=>`<button data-${a}="${i}" aria-pressed="${cur==i}"><b>${q[0]}</b></button>`).join('')}</div>`;$('bag').innerHTML=`<p>The happy couple</p><small>Pick two. ${nm(w.a)} and ${nm(w.b)} for now.</small><div class="sky">${WEDOK.map(k=>`<button data-wn="${k}" aria-pressed="${k==w.a||k==w.b}"><b>${nm(k)}</b></button>`).join('')}</div><p>${nm(w.a)} wears</p>${row('wo',WEDO,w.oa)}<p>${nm(w.b)} wears</p>${row('wp',WEDO,w.ob)}<p>Flowers</p>${row('wf',WEDF,w.f)}<p>Cake</p>${row('wc',WEDC,w.c)}<p>When</p>${row('wt',WEDT,w.t)}<p>First dance</p>${row('ws',SINGS,w.s)}<button class="wide" data-wg="1">Begin the wedding</button>`}
-function wedClick(d){const y=$('bag').scrollTop,w={...S.wed};if(d.wg)return hostFair('wed');if(d.wn){if(d.wn==w.a||d.wn==w.b)return;wedN^=1;if(wedN)w.a=d.wn;else w.b=d.wn}else if(d.wo)w.oa=+d.wo;else if(d.wp)w.ob=+d.wp;else if(d.wf)w.f=+d.wf;else if(d.wc)w.c=+d.wc;else if(d.wt)w.t=+d.wt;else if(d.ws)w.s=+d.ws;else return;S.wed=w;save();drawWed();$('bag').scrollTop=y;pluck()}
 /* a wooden stage in the shallows, so nothing on the island has to move */
 /* the emptiest bit of shore gets the stage */
 const edgeOf=(a,w)=>{const dx=-Math.sin(a),dz=-Math.cos(a);let e=1;for(const c of land){const [x,z]=c.split(',').map(Number),f=(x+.5-home.x)*dx+(z+.5-home.z)*dz,s=Math.abs((x+.5-home.x)*dz-(z+.5-home.z)*dx);if(s<w*.75+.6)e=Math.max(e,f+.7)}return e};
@@ -3599,7 +3596,7 @@ function setSong(){const g=stageAt(3,1.8),W3=M('#fffaf0');[-1,1].forEach(s=>add(
 const songBar=()=>barFor([['Next singer',nextSinger],['I will sing',()=>nextSinger(me)],['Change song',()=>{maj.song=(maj.song+1)%SINGS.length;maj.n=0;maj.mu=.6;say('Next: '+SINGS[maj.song][0])}],['Clap',clapNow],['Photo',()=>photo(true)],['Go home',()=>fade(endShow)]]);
 const clapNow=()=>{for(let i=0;i<14;i++)tone(900+Math.random()*900,.025,.05,Math.random()*1.4,'triangle');maj.sit.forEach((on,f)=>love(f.g.position,f.fig?1.2:f.top))};
 function offStage(){const w=maj.who;if(!w)return;maj.who=null;maj.fix.delete(w);const c=maj.back;w.x=c[0];w.z=c[1];w.g.position.set(w.x,gyOut(w.x,w.z),w.z);look(w,maj.X,maj.Z);if(w==me)maj.fix.set(me,{x:c[0],z:c[1],yaw:maj.a+Math.PI,pose:'sit'});else{maj.sit.set(w,1);w.pose='sit'}}
-function nextSinger(v){offStage();const l=[...maj.sit].filter(([f,on])=>on&&f.fig).map(q=>q[0]),w=v==me?me:pick(l.filter(f=>f!=maj.last))||l[0];if(!w)return say('They are still finding their seats');maj.last=w;maj.who=w;maj.back=[w.x,w.z];maj.sit.delete(w);putOn(w,0,.12,0);maj.n=0;maj.mu=.8;if(v!=me)maj.song=Math.floor(Math.random()*SINGS.length);say((w==me?'You sing':called(w)+' sings')+' “'+SINGS[maj.song][0]+'”');if(w!=me){voice(w);warm(w.k,1)}}
+function nextSinger(v){offStage();const l=[...maj.sit].filter(([f,on])=>on&&f.fig).map(q=>q[0]),w=v==me?me:pick(l.filter(f=>f!=maj.last))||l[0];if(!w){clearTimeout(maj.soon);maj.soon=setTimeout(()=>{if(fair.k=='song'&&!maj.who)nextSinger()},1500);if(!maj.wait9){maj.wait9=1;say('They are still finding their seats')}return}maj.wait9=0;maj.last=w;maj.who=w;maj.back=[w.x,w.z];maj.sit.delete(w);putOn(w,0,.12,0);maj.n=0;maj.mu=.8;if(v!=me)maj.song=Math.floor(Math.random()*SINGS.length);say((w==me?'You sing':called(w)+' sings')+' “'+SINGS[maj.song][0]+'”');if(w!=me){voice(w);warm(w.k,1)}}
 const DEG=d=>[0,2,4,5,7,9,11][(d%7+7)%7]+12*Math.floor(d/7);
 function singOn(s,dt,beat2,words,v=.07){if((maj.mu-=dt)>0)return false;maj.mu+=beat2;const m=SINGS[s][1],n=maj.n++%m.length;if(!(n&&m[n]==m[n-1]&&n%2)){tone(329.6*2**(DEG(m[n])/12),v,.8,0,'triangle');tone(329.6*2**(DEG(m[n])/12)*2,v*.25,.5)}if(n%8==0)tone(164.8*2**(DEG(m[n]>4?3:m[n]>2?0:4)/12)/1,v*.8,2.4);if(words&&n%8==0){say('♪ '+SINGS[s][2][n/8]);clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),6000)}return maj.n%m.length==0}
 function majNow(dt,t){const k=fair.k;if(!/^(wed|parade|song)$/.test(k)||inside)return;
@@ -4050,7 +4047,7 @@ Object.assign(NEWBAG,{film:drawBig,cellar:drawCellar,lamp:drawLamp,cosy:drawCosy
 Object.assign(NEWCLK,{film:bigClick,cellar:cellarClick,lamp:lampClick,cosy:cosyClick,night:nightClick,dream:dreamClick,gallery:galleryClick,play:playClick,build:buildClick,tales:talesClick,petcare:petcareClick});
 Object.assign(BAGN,{film:'Films',cellar:'Basement',lamp:'Lighthouse lamp',cosy:'Cosy things',night:'Bedtime stories',dream:'Dreams',gallery:'Your paintings',play:'Play',build:'Build something',tales:'A story',petcare:'Looking after an animal'});
 Object.assign(HINT,{cavern:'Tap the cave to see what glows inside',glassh:'Tap the greenhouse to go in',lighthouse:'Tap the lighthouse to climb it'});
-Object.assign(NEWBAG,{cafe:drawCafe,wed:drawWed});Object.assign(NEWCLK,{cafe:cafeClick,wed:wedClick});Object.assign(BAGN,{cafe:'Your café',wed:'Wedding'});
+Object.assign(NEWBAG,{cafe:drawCafe});Object.assign(NEWCLK,{cafe:cafeClick});Object.assign(BAGN,{cafe:'Your café'});
 Object.assign(HINT,{ferris:'Tap the wheel to ride it',carousel:'Tap the carousel to ride it',teacups:'Tap the teacups to ride them',barn:'Farm animals will find their way here',coop:'The hens will leave eggs here',trough:'Tap it to feed the animals',cafe:'Tap the café to go in',sealift:'Tap the lift to go down'});
 Object.assign(PICK,{coop:['egg',3]});
 Object.assign(NEWBAG,{cons:drawCons,brew:drawBrew,scent:drawScent,capsule:drawCap});Object.assign(NEWCLK,{cons:consClick,brew:brewClick,scent:scentClick,capsule:capClick});Object.assign(BAGN,{cons:'Your constellations',brew:'Mix a potion',scent:'Make a scent',capsule:'Time capsule'});
@@ -4450,6 +4447,53 @@ $('fsb').onclick=()=>{const on=!wideOn,d=document;wideGo(on);if(!on){if(d.fullsc
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&wideOn)wideGo(false)});
 for(const k of ['pointermove','pointerdown','keydown','wheel'])addEventListener(k,stirUi,{passive:true,capture:true});
 wideGo(false);
+
+/* ---------- weddings and song nights come by themselves: nobody plans them, you only hear them start ---------- */
+const SUR={t:150+Math.random()*200,b:null,in:0,last:''};
+addEventListener('pointerdown',()=>SUR.in=performance.now(),true);addEventListener('keydown',()=>SUR.in=performance.now(),true);
+const surFree=()=>{const still=performance.now()-SUR.in;return !busyNow()&&!inside&&!HELLO.on&&!TOUR.on&&!DRF.on&&!GDN.on&&!dream.on&&!tale&&!party&&!act&&!dressing&&!plot&&!fit&&!pal&&!haul&&!carry&&!sleepEnd&&!quietEnd&&!me.path.length&&still>(tool=='walk'?2500:12000)&&['bag','book','care','pic'].every(k=>$(k).hidden)&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')};
+/* who it is, what they wear and what cake there is stays a secret until you get there */
+function surWed(){const any=a=>Math.floor(Math.random()*a.length),wed2=S.wed.m.flat(),one=WEDOK.filter(k=>!wed2.includes(k)).sort(()=>Math.random()-.5),[a,b]=one.length>1?one:pick(S.wed.m);S.wed={...S.wed,a,b,oa:any(WEDO),ob:any(WEDO),f:any(WEDF),c:any(WEDC),t:any(WEDT),s:any(SINGS),d:dayKey()};save()}
+function surNow(dt){if((SUR.t-=dt)>0)return;
+ if(SUR.b){if(!SUR.b.isConnected||$('care').hidden){SUR.b=null;SUR.t=720+Math.random()*600}else{$('care').hidden=true;SUR.b=null;SUR.t=360+Math.random()*300;say('The music drifts away. There will be another one.')}return}
+ if(!surFree()){SUR.t=3;return}
+ const wed=S.wed.d!=dayKey()&&(SUR.last=='song'||Math.random()<.5);SUR.last=wed?'wed':'song';wake();
+ if(wed){[784,659.3,784,1046.5,784,1046.5].forEach((f,i)=>{tone(f,.07,2,i*.42);tone(f*2,.02,1.4,i*.42)});if(!calm)for(let i=0;i<30;i++)bit(0,V(me.x+(Math.random()-.5)*4,2.2+Math.random()*1.6,me.z+(Math.random()-.5)*4),V((Math.random()-.5)*.3,-.5-Math.random()*.3,(Math.random()-.5)*.3),0,3.6,.04+Math.random()*.02,M(i%2?'#f7b6c8':'#fffaf0'))}
+ else [0,2,4,7,4,2,4].forEach((d,i)=>tone(329.6*2**(DEG(d)/12),.06,1,i*.4,'triangle'));
+ const go=()=>{SUR.b=null;SUR.t=900+Math.random()*600;if(wed)surWed();hostFair(wed?'wed':'song')},no=()=>{SUR.b=null;SUR.t=720+Math.random()*600;say(wed?'Another day, then. They will save you some cake.':'You hum along from here')};
+ offer([[wed?'Go and see':'Follow the song',go],['Not now',no]],true);SUR.b=$('care').firstChild;SUR.t=25;
+ say(wed?'Do you hear bells? Something is happening by the water.':'Somebody is singing by the water.');clearTimeout(sayT);sayT=setTimeout(()=>$('say').classList.remove('on'),9000)}
+
+/* ---------- an island you can keep in a file, and open again anywhere ---------- */
+const BEFORE=KEY+'-before';let keepBusy=false,keepNew=null;
+const hasBefore=()=>{try{return !!localStorage.getItem(BEFORE)}catch(e){return false}};
+function drawKeep(){$('bag').innerHTML=keepNew?`<p>Open ${plain(keepNew.d.name)}?</p><small>${keepNew.when?'Saved: '+plain(keepNew.when)+'. ':''}It takes the place of the island you have now. You can bring this one back from here afterwards.</small><button class="wide" data-kp="yes">Open it</button><button class="wide" data-kp="no">Keep what I have</button>`
+ :`<p>Keep your island safe</p><small>Your island lives in this browser. Save it to a file now and then, so a new phone or a cleared browser cannot lose it. Letters, journal and photos come along, so keep the file somewhere private.</small><button class="wide" data-kp="save">Save to a file</button><button class="wide" data-kp="open">Open a saved file</button>${hasBefore()?'<button class="wide" data-kp="back">Bring back the island from before</button>':''}<p>${inside?'This room':'This island'}</p><button class="wide" data-kp="over">Start over</button>`}
+const photosOf=d=>[...d.album,...Object.values(d.caps).flatMap(q=>q.p)].filter((q,i,l)=>l.findIndex(z=>z.i==q.i)==i);
+const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+async function keepSave(){if(keepBusy)return;keepBusy=true;say('Packing your island');try{const pics={};let lost=0;for(const q of photosOf(S))try{const u=await picOf(q);if(!u)throw 0;const r=memory[q.i]||await(await fetch(u)).blob();if(!/^image\/jpeg/.test(r.type))throw 0;pics[q.i]=await toData(r)}catch(e){lost++}
+  const b=new Blob([JSON.stringify({app:'little-lull',saved:dayKey(),island:S,photos:pics})],{type:'application/json'}),name='little-lull-'+dayKey()+'.json',d=await cap2('downloads');
+  if(d)await d.save({filename:name,data:b});else{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+  chime();say(lost?`Saved, but ${lost} photo${lost>1?'s were':' was'} on another device`:'Saved. Keep the file somewhere safe.')}catch(e){if(!e||e.code!='declined')say('It could not be saved here. Try from a browser.')}keepBusy=false}
+function keepOpen(){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.hidden=true;document.body.append(f);f.oncancel=()=>f.remove();f.onchange=()=>{const q=f.files[0];f.remove();if(q)keepRead(q)};f.click()}
+async function keepRead(q){try{const o=JSON.parse(await q.text());if(o?.app!='little-lull'||!o.island||!Array.isArray(o.island.land)||!Array.isArray(o.island.items))throw 0;const d=valid(o.island);if(!d)throw 0;keepNew={d,when:/^\d{4}-\d\d-\d\d$/.test(o.saved)?nice(o.saved):'',pics:o.photos&&typeof o.photos=='object'?o.photos:{}};openBag('keep')}catch(e){keepNew=null;say('That file is not a Little Lull island')}}
+/* the island you had is put aside first, so opening a file can always be taken back */
+async function keepSwap(d,pics){if(keepBusy)return;keepBusy=true;const was=JSON.stringify(S);d.at=Date.now();
+ try{localStorage.setItem(BEFORE,was);localStorage.setItem(KEY,JSON.stringify(d))}catch(e){try{localStorage.setItem(KEY,was)}catch(_){}keepBusy=false;return say('There is no room to open it in this browser. Nothing was changed.')}
+ for(const q of photosOf(d)){const u=pics[q.i];if(typeof u=='string'&&/^data:image\/jpeg;base64,/.test(u))try{const w=atob(u.slice(23)),n=new Uint8Array(w.length);for(let i=0;i<w.length;i++)n[i]=w.charCodeAt(i);const b=new Blob([n],{type:'image/jpeg'});await shelve('readwrite',s=>s.put(b,q.i))}catch(e){}}
+ clearTimeout(saveT);S=d;if(cloud)await Promise.race([push(),new Promise(r=>setTimeout(r,4000))]);
+ try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}location.reload()}
+function keepClick(d){const k=d.kp;if(!k)return;pluck();if(k=='save')return keepSave();if(k=='open')return keepOpen();if(k=='over'){shutBag();return askOver()}if(k=='no'){keepNew=null;return drawKeep()}if(k=='yes'&&keepNew)return keepSwap(keepNew.d,keepNew.pics);
+ if(k=='back')try{const b=valid(JSON.parse(localStorage.getItem(BEFORE)));if(b){keepNew={d:b,when:'',pics:{}};drawKeep()}}catch(e){}}
+Object.assign(NEWBAG,{keep:drawKeep});Object.assign(NEWCLK,{keep:keepClick});Object.assign(BAGN,{keep:'Keep or start over'});
+$('reset').onclick=()=>{wake();if(!$('bag').hidden&&book2=='keep')return shutBag();keepNew=null;openBag('keep')};
+
+/* ---------- quiet when you look away. Only a sleep timer plays on, and then stops on time ---------- */
+let awayT=0,awayQ=false;
+const hush2=()=>{awayQ=true;ac&&ac.suspend().catch(()=>{})};
+const away=()=>{clearTimeout(awayT);if(!ac||ac.state!='running')return;const left=sleepEnd-Date.now();if(left>0)awayT=setTimeout(()=>{if(document.hidden)hush2()},left);else hush2()};
+const awayBack=()=>{clearTimeout(awayT);if(awayQ&&!mute&&ac)ac.resume().catch(()=>{});awayQ=false};
+document.addEventListener('visibilitychange',()=>document.hidden?away():awayBack());addEventListener('pagehide',()=>{clearTimeout(awayT);if(ac&&ac.state=='running')hush2()});addEventListener('pageshow',()=>{if(!document.hidden)awayBack()});
 
 /* somebody new: wait a moment in case their island is on its way from another device */
 {stopHello=()=>{if(HELLO.on&&S.you?.ok!==0)helloStop()};Promise.race([join(),new Promise(r=>setTimeout(r,3000))]).then(()=>{if(!hadLocal||S.you&&!S.you.ok)helloGo();else if(S.you&&S.you.d&&!TOUR.on&&!inside&&!busyNow()){TOUR.f=tourWho();if(TOUR.f)tourStep(S.you.d-1)}})}
